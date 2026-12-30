@@ -203,7 +203,7 @@ Don't name the end clients of WrkPod, Stoop Studios or Kent's freelance work unl
 
 ### Add a project
 
-1. Put its pictures in `src/assets/work/<id>/`. WebP at about 2200px wide is enough for a full-width picture.
+1. Put its pictures in `src/assets/work/<id>/`. Sharp screens need twice the size a picture is shown at: about 2240px wide for the large one at the top, 1100px for the ones in pairs, and 660px for a phone screen. Use WebP, and start from the original capture, since enlarging a small one doesn't help.
 2. Import them in `src/models/projects.ts` and add an entry where it belongs in the order:
 
    ```ts
@@ -241,6 +241,7 @@ The Databricks and Neo4j certificates are plain text because the repo has no sca
 | --- | --- |
 | Name and introduction | `src/components/home/hero.tsx` |
 | Portrait | `src/assets/work/portrait.webp`, a cleaned-up cutout of `src/assets/me.png`. The link preview uses the original. |
+| Phone screenshots | `app-*.webp` in `src/assets/work/pahapos/` and `cliemb/`. Every one gets the same iOS status bar, drawn on: 9:41, full signal, Wi-Fi and battery. The Pahapos screens are cut from the captures in the Pahapos marketing project. |
 | Services and technologies | `src/components/home/intro.tsx` |
 | Jobs, education and awards | `src/components/home/experience.tsx` |
 | About text | `src/components/home/about.tsx` |
@@ -280,12 +281,27 @@ Each part of the page acts out what it describes: the thesis pages fan out and t
 | --- | --- | --- |
 | On load | `.enter`, with `--i` for order and `--after` for a delay | Plays once as the page opens |
 | On arrival | `data-anim=''` on a container, then `.rise`, `.unmask` or a class of its own inside | `scroll-motion.tsx` sets the attribute to `wait` while it's below the screen, then to `play` once it arrives or is scrolled past |
-| With the scroll | `.settle`, `.lit`, `.scene` with `.from-below` or `.from-right` | Needs scroll-driven animations (Chrome, Edge, Safari 26). Other browsers show the finished state. |
+| With the scroll | `.settle`, `.lit`, `.scene` with `.from-below` or `.from-right`, and the [parallax](#parallax) | Needs scroll-driven animations (Chrome, Edge, Safari 26). Other browsers show the finished state. |
 
 - **Everything is visible by default.** Only the script hides things, and only while they're below the screen. If it doesn't run, nothing is missing.
 - **Don't nest `data-anim`.** The outer one would hide and start what's inside the inner one.
 - **A card that clips its content is a scroll container**, so `view()` inside it measures against the card and never moves. Put `.scene` on the card and use the `from-*` classes inside.
+- **Parallax moves with `translate`, everything else with `transform`,** so the two add up. An element with an arrival animation and a parallax one needs both named in one rule, like `[data-anim="play"] .rise.plane`, or the second replaces the first.
 - **Reduced motion** turns off everything in the file. Links jump instead of scrolling, the bar's marker moves without gliding, and the gradient descent demo's "Run again" goes straight to the result.
+
+### Parallax
+
+The home page is a stack of planes at different depths. Everything passes its designed place at mid-screen, so a layout only has to be right once.
+
+| Class | What it does |
+| --- | --- |
+| `.plane` with `--depth` | Drifts by `--depth` either way. More than 0 is near and runs ahead of the page (phones, app windows, art). Less than 0 is far and lags (headings, years). `.near` and `.far` set the usual depths. Inside a `.scene` it follows the card. |
+| `.lag` with `--i` | Items side by side start staggered and line up by mid-screen |
+| `.deck` on a section, `.under` on its content | The content slows down as it leaves, so the next section slides over it |
+| `.uncovered` | The contact section, uncovered as the page lifts off it |
+| `.behind`, `.ahead` | The hero's portrait and its text |
+
+A picture that has to reach the bottom of its card needs to be taller than the card by at least its `--depth`, or a gap opens under it.
 
 ## Logo and icons
 

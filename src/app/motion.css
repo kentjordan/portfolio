@@ -7,7 +7,7 @@
  *                  it scrolls in. Without the attribute's value (no script, or
  *                  already on screen) everything looks finished.
  *   3. With the scroll: tied to the scroll position, in browsers that can. The
- *                  others show the finished state.
+ *                  others show the finished state. The parallax is here.
  *
  * Everything that moves is inside the no-preference query below, so reduced
  * motion turns it all off. Order children with style={{ "--i": n }}.
@@ -203,6 +203,104 @@
     .from-right {
       animation-name: from-right;
     }
+
+    /* ---- Parallax: the page is a stack of planes at different depths.
+     *
+     * A .plane passes its designed place exactly at mid-screen. Before and
+     * after, it's off by --depth: more than 0 is near and runs ahead of the
+     * page, less than 0 is far and lags behind. These move with `translate`,
+     * so they add to the `transform` of everything above. An element that has
+     * one of those animations too needs both named together, as below. */
+    .far {
+      --depth: clamp(-36px, -2.6cqw, -10px);
+    }
+    .near {
+      --depth: clamp(8px, 2cqw, 28px);
+    }
+    .plane {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .scene .plane {
+      animation-timeline: --scene;
+    }
+    .scene .plane.from-below {
+      animation-name: from-below, drift;
+      animation-range:
+        entry 25% cover 46%,
+        cover;
+    }
+    .scene .plane.from-right {
+      animation-name: from-right, drift;
+      animation-range:
+        entry 25% cover 46%,
+        cover;
+    }
+    [data-anim="play"].unmask.plane {
+      animation:
+        unmask 1s var(--ease-out) backwards,
+        drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+    [data-anim="play"] .rise.plane {
+      animation:
+        rise 0.8s var(--ease-out) backwards,
+        drift linear both;
+      animation-delay: calc(var(--i, 0) * 80ms), 0s;
+      animation-timeline: auto, view();
+      animation-range: normal, cover;
+    }
+
+    /* Items side by side start staggered, by --i, and line up by mid-screen. */
+    .lag {
+      animation: catch-up linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 45%;
+    }
+    [data-anim="play"].rise.lag,
+    [data-anim="play"] .rise.lag {
+      animation:
+        rise 0.8s var(--ease-out) backwards,
+        catch-up linear both;
+      animation-delay: calc(var(--i, 0) * 80ms), 0s;
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        cover 0% cover 45%;
+    }
+
+    /* Each section slides over the one before it: a .deck's content slows down
+       as it leaves, and the next section covers it. It clips with `clip`,
+       because `hidden` would make it the thing that view() measures against. */
+    .deck {
+      view-timeline: --deck block;
+      overflow: clip;
+    }
+    .under {
+      animation: under linear both;
+      animation-timeline: --deck;
+      animation-range: exit;
+    }
+    /* The last one is uncovered instead, as the page above lifts off it. */
+    .uncovered {
+      animation: uncovered linear both;
+      animation-timeline: --deck;
+      animation-range: entry;
+    }
+
+    /* The hero: the portrait lags, together with the fade over it, and the
+       text in front of it runs ahead. */
+    .behind,
+    .ahead {
+      animation: behind linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 820px;
+    }
+    .ahead {
+      animation-name: ahead;
+    }
   }
 
   /* ---- Feedback -------------------------------------------------------- */
@@ -356,6 +454,39 @@
 @keyframes from-right {
   from {
     transform: translateX(14%);
+  }
+}
+@keyframes drift {
+  from {
+    translate: 0 var(--depth);
+  }
+  to {
+    translate: 0 calc(var(--depth) * -1);
+  }
+}
+@keyframes catch-up {
+  from {
+    translate: 0 calc(var(--i, 0) * clamp(20px, 3.2cqw, 44px));
+  }
+}
+@keyframes under {
+  to {
+    translate: 0 calc(theme(spacing.section) * 1.5);
+  }
+}
+@keyframes uncovered {
+  from {
+    translate: 0 -45%;
+  }
+}
+@keyframes behind {
+  to {
+    translate: 0 9%;
+  }
+}
+@keyframes ahead {
+  to {
+    translate: 0 -84px;
   }
 }
 @keyframes swap {

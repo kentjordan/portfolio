@@ -11,14 +11,14 @@ const summary =
  */
 export default function About() {
   return (
-    <section id='about' className='bg-paper px-gutter pb-section pt-anchor'>
-      <div className='mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-[72px] gap-y-9'>
+    <section id='about' className='deck bg-paper px-gutter pb-section pt-anchor'>
+      <div className='under mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-[72px] gap-y-9'>
         <h2
           data-anim=''
-          className='unmask text-balance text-[clamp(40px,5cqw,72px)] font-semibold leading-[1.04] tracking-[-0.042em]'>
+          className='unmask plane far text-balance text-[clamp(40px,5cqw,72px)] font-semibold leading-[1.04] tracking-[-0.042em]'>
           I’m not a typical full&#8209;stack developer.
         </h2>
-        <div className='flex flex-col gap-6 pt-2'>
+        <div className='plane near flex flex-col gap-6 pt-2'>
           <p
             style={{ "--n": countWords(summary) } as CSSProperties}
             className='lit text-[clamp(21px,1.9cqw,26px)] font-semibold leading-[1.36] tracking-[-0.02em]'>

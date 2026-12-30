@@ -7,8 +7,8 @@ export default function ContactFooter() {
   return (
     <footer
       id='contact'
-      className='bg-black px-gutter pb-8 pt-[clamp(80px,7cqw,120px)] text-paper'>
-      <div className='mx-auto flex max-w-[1200px] flex-col gap-8'>
+      className='deck bg-black px-gutter pb-8 pt-[clamp(80px,7cqw,120px)] text-paper'>
+      <div className='uncovered mx-auto flex max-w-[1200px] flex-col gap-8'>
         <h2 data-anim='' className='unmask text-balance text-section'>
           Tell me what you want to build.
         </h2>

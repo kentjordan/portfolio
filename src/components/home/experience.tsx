@@ -19,7 +19,7 @@ const linkClass = "hit font-semibold text-link";
 function Year({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div data-anim='' className='row'>
-      <div className='rise text-[44px] font-semibold leading-[1.05] tracking-[-0.04em] narrow:text-[28px]'>
+      <div className='rise plane text-[44px] [--depth:-20px] narrow:[--depth:0px] font-semibold leading-[1.05] tracking-[-0.04em] narrow:text-[28px]'>
         {label}
       </div>
       <div
@@ -44,11 +44,11 @@ function Role({ title, children }: { title: string; children: ReactNode }) {
 
 export default function Experience() {
   return (
-    <section id='experience' className='px-gutter pb-section pt-anchor'>
-      <div className='mx-auto max-w-[1200px]'>
+    <section id='experience' className='deck px-gutter pb-section pt-anchor'>
+      <div className='under mx-auto max-w-[1200px]'>
         <h2
           data-anim=''
-          className='unmask mb-[clamp(32px,3.6cqw,56px)] text-section'>
+          className='unmask plane far mb-[clamp(32px,3.6cqw,56px)] text-section'>
           Experience
         </h2>
 
@@ -103,7 +103,7 @@ export default function Experience() {
         </Year>
 
         <div data-anim='' className='row'>
-          <h3 className='rise text-title'>Education and awards</h3>
+          <h3 className='rise plane text-title [--depth:-20px] narrow:[--depth:0px]'>Education and awards</h3>
           <div className={smallColumns}>
             <div style={{ "--i": 1 } as CSSProperties} className='rise'>
               <h4 className='font-semibold'>University of St. La Salle</h4>
@@ -134,7 +134,7 @@ export default function Experience() {
         </div>
 
         <div data-anim='' className='row pb-0'>
-          <h3 className='rise text-title'>Certificates</h3>
+          <h3 className='rise plane text-title [--depth:-20px] narrow:[--depth:0px]'>Certificates</h3>
           <ul className={smallColumns}>
             {certificates.map(({ title, detail, field }, i) => (
               <li

@@ -1,9 +1,9 @@
 import type { Project } from "@/types/projects";
 
-import PahaposWebsite from "@/assets/work/pahapos/website.jpg";
-import PahaposHome from "@/assets/work/pahapos/app-home.jpg";
-import PahaposOrder from "@/assets/work/pahapos/app-order.jpg";
-import PahaposPasugo from "@/assets/work/pahapos/app-pasugo.jpg";
+import PahaposWebsite from "@/assets/work/pahapos/website.webp";
+import PahaposHome from "@/assets/work/pahapos/app-home.webp";
+import PahaposOrder from "@/assets/work/pahapos/app-order.webp";
+import PahaposPasugo from "@/assets/work/pahapos/app-pasugo.webp";
 import WolabDiff from "@/assets/work/wolab/diff.webp";
 import WolabChart from "@/assets/work/wolab/chart.webp";
 import WolabSpreadsheet from "@/assets/work/wolab/spreadsheet.webp";
@@ -15,8 +15,8 @@ import KleenerAnalyzer from "@/assets/work/kleener/analyzer.webp";
 import KleenerDuplicates from "@/assets/work/kleener/duplicates.webp";
 import KleenerApplications from "@/assets/work/kleener/applications.webp";
 import CliembLogin from "@/assets/work/cliemb/admin-login.webp";
-import CliembEmergency from "@/assets/work/cliemb/app-emergency.jpg";
-import CliembLevels from "@/assets/work/cliemb/app-levels.jpg";
+import CliembEmergency from "@/assets/work/cliemb/app-emergency.webp";
+import CliembLevels from "@/assets/work/cliemb/app-levels.webp";
 import GoExploreHome from "@/assets/work/go-explore/home.webp";
 import GoExploreInterests from "@/assets/work/go-explore/interests.webp";
 import GoExploreFestivals from "@/assets/work/go-explore/festivals.webp";

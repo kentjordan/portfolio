@@ -7,8 +7,9 @@ import Donuts from "@/components/illustrations/donuts";
 import ThesisPages from "@/components/illustrations/thesis-pages";
 import ProjectLink from "./project-link";
 
-const card = "rise flex min-w-0 flex-col overflow-hidden rounded-card";
-const smallCard = `${card} flex-[1_1_340px]`;
+// Each card is a scene, so the art inside follows it. The small ones lag too.
+const card = "rise scene flex min-w-0 flex-col overflow-hidden rounded-card";
+const smallCard = `${card} lag flex-[1_1_340px]`;
 const smallTitle = "text-[26px] font-semibold leading-[1.15] tracking-[-0.028em]";
 const links = "flex flex-wrap gap-x-[22px]";
 const underlined = "underline underline-offset-[.25em]";
@@ -17,9 +18,9 @@ export default function AI() {
   return (
     <section
       id='ai'
-      className='bg-black px-[clamp(12px,2.4cqw,32px)] pb-section pt-anchor text-paper'>
-      <div className='mx-auto flex max-w-[1320px] flex-col gap-5'>
-        <div className='mb-[clamp(24px,3cqw,44px)] flex flex-col gap-[18px] px-[clamp(8px,4.2cqw,60px)]'>
+      className='deck bg-black px-[clamp(12px,2.4cqw,32px)] pb-section pt-anchor text-paper'>
+      <div className='under mx-auto flex max-w-[1320px] flex-col gap-5'>
+        <div className='plane far mb-[clamp(24px,3cqw,44px)] flex flex-col gap-[18px] px-[clamp(8px,4.2cqw,60px)]'>
           <h2 data-anim='' className='unmask max-w-[12em] text-balance text-section'>
             AI and machine learning
           </h2>
@@ -54,7 +55,7 @@ export default function AI() {
             style={{ "--i": 1 } as CSSProperties}
             className={`${card} flex-[5_1_420px] bg-link text-white [--focus:#fff] narrow:basis-full`}>
             <div className='flex flex-[1_0_300px] items-center justify-center bg-white p-7'>
-              <div className='relative w-full max-w-[576px]'>
+              <div className='plane near relative w-full max-w-[576px]'>
                 <Image
                   src={SentimentCard}
                   alt='The app page: a sentence about Monday traffic is labeled negative'
@@ -98,7 +99,7 @@ export default function AI() {
           <article
             data-anim=''
             className={`${smallCard} bg-[#f0d3ad] text-[#33190c]`}>
-            <Donuts className='h-[300px] w-full px-5 pb-1.5 pt-[18px]' />
+            <Donuts className='plane near h-[300px] w-full px-5 pb-1.5 pt-[18px]' />
             <div className='flex flex-1 flex-col gap-2 px-[34px] pb-[30px] pt-[26px]'>
               <h3 className={smallTitle}>
                 Donut counting for a donut chain’s dispatch
@@ -116,12 +117,14 @@ export default function AI() {
             style={{ "--i": 1 } as CSSProperties}
             className={`${smallCard} bg-night-card text-white`}>
             <div className='flex h-[300px] items-center justify-center bg-white p-[22px]'>
-              <Image
-                src={RegressionCard}
-                alt='The visualizer page: a scatter plot with a fitted line and the equation y = 0.83x + 27.3'
-                sizes='221px'
-                className='plot max-h-full w-auto'
-              />
+              <div className='plane near flex h-full items-center'>
+                <Image
+                  src={RegressionCard}
+                  alt='The visualizer page: a scatter plot with a fitted line and the equation y = 0.83x + 27.3'
+                  sizes='221px'
+                  className='plot max-h-full w-auto'
+                />
+              </div>
             </div>
             <div className='flex flex-1 flex-col gap-2 px-[34px] pb-6 pt-[26px]'>
               <h3 className={smallTitle}>Linear Regression Visualizer</h3>
@@ -147,29 +150,31 @@ export default function AI() {
             data-anim=''
             style={{ "--i": 2 } as CSSProperties}
             className={`${smallCard} bg-night-card text-white shadow-[0_0_0_1px_#2c2c2e]`}>
-            <div className='relative flex h-[300px] items-center justify-center bg-black p-[22px]'>
-              <Image
-                src={DigitsCard}
-                alt='A handwritten digit 5 drawn in white'
-                sizes='256px'
-                className='max-h-full w-auto'
-              />
-              {/* Follows the pen, in percent of the picture. See motion.css. */}
-              <svg
-                viewBox='0 0 100 100'
-                aria-hidden
-                fill='none'
-                stroke='#000'
-                strokeWidth='21'
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                className='absolute size-64'>
-                <path
-                  className='uncover'
-                  pathLength={1}
-                  d='M72 20.5L40 14.5L37.5 47L62 47C82 49 82 72 67 78L49 78.5L20 61'
+            <div className='flex h-[300px] items-center justify-center bg-black p-[22px]'>
+              <div className='plane near relative flex size-full items-center justify-center'>
+                <Image
+                  src={DigitsCard}
+                  alt='A handwritten digit 5 drawn in white'
+                  sizes='256px'
+                  className='max-h-full w-auto'
                 />
-              </svg>
+                {/* Follows the pen, in percent of the picture. See motion.css. */}
+                <svg
+                  viewBox='0 0 100 100'
+                  aria-hidden
+                  fill='none'
+                  stroke='#000'
+                  strokeWidth='21'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  className='absolute size-64'>
+                  <path
+                    className='uncover'
+                    pathLength={1}
+                    d='M72 20.5L40 14.5L37.5 47L62 47C82 49 82 72 67 78L49 78.5L20 61'
+                  />
+                </svg>
+              </div>
             </div>
             <div className='flex flex-1 flex-col gap-2 px-[34px] pb-6 pt-[26px]'>
               <h3 className={smallTitle}>Digits Classification</h3>

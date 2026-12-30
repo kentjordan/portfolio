@@ -17,7 +17,7 @@ export default function Hero() {
       </h1>
       {/* The portrait overlaps the name. Centered with left/translate so it
           stays centered on phones narrower than its smallest size. */}
-      <div className='relative left-1/2 mt-[-3.6cqw] w-[clamp(430px,46cqw,920px)] -translate-x-1/2'>
+      <div className='behind relative left-1/2 mt-[-3.6cqw] w-[clamp(430px,46cqw,920px)] -translate-x-1/2'>
         <div className='recede'>
           <Image
             src={Portrait}
@@ -34,7 +34,7 @@ export default function Hero() {
       </div>
       <div
         style={{ "--after": "650ms" } as CSSProperties}
-        className='relative mt-[clamp(-250px,-10.6cqw,-96px)] flex flex-col items-center gap-7'>
+        className='ahead relative mt-[clamp(-250px,-10.6cqw,-96px)] flex flex-col items-center gap-7'>
         <p className='enter max-w-[23em] text-balance text-[clamp(22px,2.3cqw,34px)] font-semibold leading-[1.2] tracking-[-0.025em]'>
           A full-stack developer and AI engineer turning ideas into software
           customers love.{" "}

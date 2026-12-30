@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CliembEmergency from "@/assets/work/cliemb/app-emergency.jpg";
-import CliembLevels from "@/assets/work/cliemb/app-levels.jpg";
+import CliembEmergency from "@/assets/work/cliemb/app-emergency.webp";
+import CliembLevels from "@/assets/work/cliemb/app-levels.webp";
 import KleenerCleanup from "@/assets/work/kleener/smart-cleanup.webp";
-import PahaposHome from "@/assets/work/pahapos/app-home.jpg";
-import PahaposOrder from "@/assets/work/pahapos/app-order.jpg";
+import PahaposHome from "@/assets/work/pahapos/app-home.webp";
+import PahaposOrder from "@/assets/work/pahapos/app-order.webp";
 import WolabDiff from "@/assets/work/wolab/diff.webp";
 import PhoneFrame from "@/components/phone-frame";
 import ProjectLink from "./project-link";
@@ -30,11 +30,11 @@ export default function Work() {
   return (
     <section
       id='work'
-      className='bg-paper px-[clamp(12px,2.4cqw,32px)] pb-section pt-anchor'>
-      <div className='mx-auto flex max-w-[1320px] flex-col gap-5'>
+      className='deck bg-paper px-[clamp(12px,2.4cqw,32px)] pb-section pt-anchor'>
+      <div className='under mx-auto flex max-w-[1320px] flex-col gap-5'>
         <h2
           data-anim=''
-          className='unmask mb-[clamp(24px,3cqw,44px)] px-[clamp(8px,4.2cqw,60px)] text-section'>
+          className='unmask plane far mb-[clamp(24px,3cqw,44px)] px-[clamp(8px,4.2cqw,60px)] text-section'>
           Recent work
         </h2>
 
@@ -69,7 +69,7 @@ export default function Work() {
                 alt: "Pahapos app home screen with nearby restaurants in Hinigaran",
               }}
               sizes='270px'
-              className='phone-back from-below rounded-[42px] [--travel:210px] [--turn:-7deg] p-[9px] [&>img]:rounded-[33px]'
+              className='phone-back from-below plane rounded-[42px] [--depth:-20px] [--travel:210px] [--turn:-7deg] p-[9px] [&>img]:rounded-[33px]'
             />
             <PhoneFrame
               screen={{
@@ -77,7 +77,7 @@ export default function Work() {
                 alt: "Pahapos app screen for ordering Ensaladang Talong at 230 pesos",
               }}
               sizes='326px'
-              className='phone-front from-below rounded-[48px] [--travel:130px] [--turn:5deg] [&>img]:rounded-[38px]'
+              className='phone-front from-below plane rounded-[48px] [--depth:48px] narrow:[--depth:30px] [--travel:130px] [--turn:5deg] [&>img]:rounded-[38px]'
             />
           </div>
         </article>
@@ -107,7 +107,7 @@ export default function Work() {
               src={WolabDiff}
               alt='wolab with a notebook open and Claude Code changes shown as a diff with Accept and Revert'
               sizes='(min-width: 1000px) 820px, 95vw'
-              className='from-right h-full w-full rounded-tl-2xl object-cover object-left-top shadow-[0_0_0_1px_#45464c]'
+              className='from-right plane h-[calc(100%+40px)] w-full rounded-tl-2xl [--depth:clamp(10px,2.6cqw,36px)] object-cover object-left-top shadow-[0_0_0_1px_#45464c]'
             />
           </div>
         </article>
@@ -136,7 +136,7 @@ export default function Work() {
             <div className='mt-auto h-[clamp(220px,22cqw,320px)] overflow-hidden pl-[clamp(24px,3.4cqw,48px)]'>
               <div
                 data-anim=''
-                className='from-below relative h-full overflow-hidden rounded-tl-[14px]'>
+                className='from-below plane relative h-[calc(100%+40px)] overflow-hidden rounded-tl-[14px] [--depth:36px]'>
                 <Image
                   src={KleenerCleanup}
                   alt='Kleener Smart Cleanup showing 5.1 gigabytes of space to recover'
@@ -171,17 +171,17 @@ export default function Work() {
                 className='self-start text-link'
               />
             </div>
-            <div className='mt-auto flex h-[clamp(300px,22cqw,320px)] items-start gap-[22px] overflow-hidden pl-[clamp(24px,3.4cqw,48px)]'>
+            <div className='mt-auto flex h-[325px] items-start gap-[22px] pl-[clamp(24px,3.4cqw,48px)]'>
               {/* Only the top of each phone shows, so the frames have no bottom. */}
-              <div className='from-below w-[282px] flex-none rounded-t-[48px] bg-device px-2.5 pt-2.5'>
+              <div className='from-below plane w-[282px] flex-none [--depth:14px] rounded-t-[48px] bg-device px-2.5 pt-2.5'>
                 <div
                   data-anim=''
-                  className='relative h-[330px] overflow-hidden rounded-t-[38px] bg-white'>
+                  className='relative h-[360px] overflow-hidden rounded-t-[38px] bg-white'>
                   <Image
                     src={CliembEmergency}
                     alt='CLIEMB app screen with one large red emergency button'
                     sizes='262px'
-                    className='-mt-[58px] w-full'
+                    className='w-full'
                   />
                   {/* Two rings, centered on the emergency button. */}
                   {[0, 1].map((i) => (
@@ -189,12 +189,12 @@ export default function Work() {
                       key={i}
                       aria-hidden
                       style={{ "--i": i } as CSSProperties}
-                      className='ring absolute left-1/2 top-[171px] -ml-[78px] -mt-[78px] size-[156px] rounded-full border-4 border-[#f0201c]'
+                      className='ring absolute left-1/2 top-[229px] -ml-[78px] -mt-[78px] size-[156px] rounded-full border-4 border-[#f0201c]'
                     />
                   ))}
                 </div>
               </div>
-              <div className='from-below mt-11 w-[262px] flex-none rounded-t-[46px] [--travel:200px] bg-device px-2.5 pt-2.5'>
+              <div className='from-below plane mt-11 w-[262px] flex-none rounded-t-[46px] [--depth:42px] [--travel:200px] bg-device px-2.5 pt-2.5'>
                 <div className='h-[330px] overflow-hidden rounded-t-[36px]'>
                   <Image
                     src={CliembLevels}

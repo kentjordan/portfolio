@@ -40,11 +40,11 @@ const columns = "grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] g
 /** What Kent does and the tools he uses. */
 export default function Intro() {
   return (
-    <section className='px-gutter py-section'>
-      <div className='mx-auto flex max-w-[1200px] flex-col gap-[clamp(44px,4.4cqw,68px)]'>
+    <section className='deck px-gutter py-section'>
+      <div className='under mx-auto flex max-w-[1200px] flex-col gap-[clamp(44px,4.4cqw,68px)]'>
         <h2
           style={{ "--n": countWords(headline, aside) } as CSSProperties}
-          className='lit max-w-[14.5em] text-balance text-[clamp(38px,5.4cqw,78px)] font-semibold leading-[1.05] tracking-[-0.042em]'>
+          className='lit plane far max-w-[14.5em] text-balance text-[clamp(38px,5.4cqw,78px)] font-semibold leading-[1.05] tracking-[-0.042em]'>
           <LitWords>{headline}</LitWords>{" "}
           <em className='not-italic text-muted'>
             <LitWords start={countWords(headline)}>{aside}</LitWords>
@@ -52,7 +52,7 @@ export default function Intro() {
         </h2>
         <div data-anim='' className={`${columns} gap-y-10`}>
           {services.map(({ title, text }, i) => (
-            <div key={title} style={{ "--i": i } as CSSProperties} className='rise'>
+            <div key={title} style={{ "--i": i } as CSSProperties} className='rise lag'>
               <h3 className='mb-2.5 text-title'>{title}</h3>
               <p className='text-muted'>{text}</p>
             </div>
