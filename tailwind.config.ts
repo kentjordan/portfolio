@@ -1,80 +1,79 @@
-import type { Config } from "tailwindcss"
+import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
-const config = {
-  darkMode: ["class"],
-  content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
-	],
-  prefix: "",
+/**
+ * The design's tokens. Type sizes and gaps are fluid: `cqw` is 1% of the width
+ * of the `page` container (the wrapper in src/app/layout.tsx), so they scale
+ * with the page between the two fixed ends of each clamp().
+ */
+const config: Config = {
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
+        ink: "#1d1d1f",
+        muted: "#6e6e73",
+        paper: "#f5f5f7",
+        rule: { DEFAULT: "#d2d2d7", soft: "#e3e3e8", dark: "#38383a" },
+        action: "#0071ec",
+        link: { DEFAULT: "#0062ce", dark: "#3f9eff" },
+        // Surfaces and secondary text on the black sections.
+        night: { card: "#1c1c1e", button: "#2c2c2e", text: "#a1a1a6" },
+        device: { DEFAULT: "#111112", edge: "#4a4a4d" },
+      },
+      fontFamily: {
+        // San Francisco on Apple devices, Inter everywhere else.
+        sans: [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Display",
+          "var(--font-inter)",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif",
+        ],
+      },
+      fontSize: {
+        section: [
+          "clamp(40px, 5.6cqw, 80px)",
+          { lineHeight: "1.04", letterSpacing: "-0.042em", fontWeight: "600" },
+        ],
+        // Titles of the full-width project cards.
+        feature: [
+          "clamp(38px, 4.4cqw, 62px)",
+          { lineHeight: "1.05", letterSpacing: "-0.04em", fontWeight: "600" },
+        ],
+        title: [
+          "26px",
+          { lineHeight: "1.2", letterSpacing: "-0.025em", fontWeight: "600" },
+        ],
+        // The sentence under a card's title.
+        lead: [
+          "21px",
+          { lineHeight: "1.3", letterSpacing: "-0.018em", fontWeight: "600" },
+        ],
+      },
+      spacing: {
+        // Side padding of a section, and the space above and below one.
+        gutter: "clamp(20px, 5cqw, 72px)",
+        section: "clamp(64px, 4.9cqw, 96px)",
+        // Space above a section the nav links to, so its heading clears the
+        // floating nav, which ends 68px from the top.
+        anchor: "clamp(88px, 4.9cqw, 96px)",
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
+        card: "32px",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-} satisfies Config
+  plugins: [
+    // narrow:… applies on phones and tiny:… on the smallest ones, by the width
+    // of the page container.
+    plugin(({ addVariant }) => {
+      addVariant("narrow", "@container page (max-width: 640px)");
+      addVariant("tiny", "@container page (max-width: 359px)");
+    }),
+  ],
+};
 
-export default config
+export default config;

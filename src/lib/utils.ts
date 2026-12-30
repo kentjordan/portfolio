@@ -1,9 +1,14 @@
-import { type ClassValue, clsx } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { type ClassValue, clsx } from "clsx";
+import { extendTailwindMerge } from "tailwind-merge";
 
+const twMerge = extendTailwindMerge({
+  extend: {
+    // The sizes in tailwind.config.ts, so they aren't mistaken for text colors.
+    classGroups: { "font-size": [{ text: ["section", "feature", "title", "lead"] }] },
+  },
+});
+
+/** Joins class names; a later Tailwind class wins over an earlier conflicting one. */
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
-
-/** Side padding for page content: home sections, the other pages and the footer. */
-export const pagePaddingX = "px-6 sm:px-10 lg:px-16 xl:px-20"

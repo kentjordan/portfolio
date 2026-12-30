@@ -1,24 +1,25 @@
-"use client";
-import HomeAboutMe from "@/components/home/about_me";
-import HomeCertificates from "@/components/home/certificates";
-import HomeLanding from "@/components/home/landing";
-import HomeOffer from "@/components/home/offer";
-import HomePortfolio from "@/components/home/portfolio";
-import HomeTechnologies from "@/components/home/technologies";
-import HomeTestimonials from "@/components/home/testimonials";
-import HomeTimeline from "@/components/home/timeline";
+import ContactFooter from "@/components/contact-footer";
+import HomeNav from "@/components/home-nav";
+import About from "@/components/home/about";
+import AI from "@/components/home/ai";
+import Experience from "@/components/home/experience";
+import Hero from "@/components/home/hero";
+import Intro from "@/components/home/intro";
+import Work from "@/components/home/work";
 
 export default function Home() {
   return (
-    <main className='w-full select-none'>
-      <HomeLanding />
-      <HomeOffer />
-      <HomeTechnologies />
-      <HomePortfolio />
-      <HomeTestimonials />
-      <HomeCertificates />
-      <HomeTimeline />
-      <HomeAboutMe />
-    </main>
+    <>
+      <HomeNav />
+      <Hero />
+      <main>
+        <Intro />
+        <Work />
+        <AI />
+        <Experience />
+        <About />
+      </main>
+      <ContactFooter />
+    </>
   );
 }

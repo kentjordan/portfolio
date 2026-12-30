@@ -3,83 +3,231 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+  html {
+    scroll-behavior: smooth;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-white font-sans text-[17px] leading-[1.47] tracking-[-0.011em] text-ink antialiased;
+  }
+
+  /* Avoids a single word alone on a paragraph's last line. */
+  p {
+    text-wrap: pretty;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* --focus lets colored cards swap the blue ring for one that shows on them. */
+  :focus-visible {
+    outline: 3px solid var(--focus, #0a84ff);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #0071ec;
+    color: #ffffff;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer components {
+  /* The container that every cqw unit and @container rule below measures. */
+  .page {
+    container: page / inline-size;
+    overflow-x: clip;
+  }
 
-/* Keeps the page from scrolling behind an open modal dialog (the timeline's details). */
-html:has(dialog[open]:modal) {
-  overflow: hidden;
+  .btn {
+    @apply flex min-h-12 items-center justify-center rounded-3xl px-6 font-semibold;
+    transition:
+      transform 0.15s,
+      filter 0.15s;
+  }
+  .btn:hover {
+    text-decoration: none;
+    filter: brightness(1.12);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Text links in cards, 44px tall so they're easy to tap. */
+  .card-link {
+    @apply inline-flex min-h-11 items-center font-semibold;
+  }
+
+  /* Extends a short link's tap area to 44px without moving anything. */
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  }
+
+  /*
+   * Liquid glass, for the floating bars. The element holds the colors, and
+   * glass-surface.tsx puts the glass behind its content and sets data-tone.
+   */
+  .glass {
+    --glass-ink: #ffffff;
+    --glass-tint: rgb(24 24 27 / 0.6);
+    --glass-sheen: rgb(255 255 255 / 0.1);
+    --glass-rim: rgb(255 255 255 / 0.75);
+    --glass-marker: rgb(255 255 255 / 0.17);
+    --glass-pill: #f5f5f7;
+    --glass-pill-ink: #1d1d1f;
+    position: relative;
+    isolation: isolate;
+    color: var(--glass-ink);
+  }
+  .glass[data-tone="light"] {
+    --glass-ink: #1d1d1f;
+    --glass-tint: rgb(252 252 254 / 0.56);
+    --glass-sheen: rgb(255 255 255 / 0.35);
+    --glass-rim: rgb(255 255 255 / 0.95);
+    --glass-marker: rgb(0 0 0 / 0.09);
+    --glass-pill: #1d1d1f;
+    --glass-pill-ink: #f5f5f7;
+  }
+  .glass-surface {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    /* Only the standard name: the build adds -webkit- itself, and drops the
+       standard one when both are written here. */
+    backdrop-filter: blur(16px) saturate(1.8);
+    background-color: var(--glass-tint);
+    background-image: linear-gradient(var(--glass-sheen), transparent 70%);
+    box-shadow:
+      inset 0 1px 2px rgb(255 255 255 / 0.18),
+      inset 0 -8px 14px -8px rgb(255 255 255 / 0.22),
+      0 1px 2px rgb(0 0 0 / 0.1),
+      0 10px 30px rgb(0 0 0 / 0.16);
+  }
+  /* The rim, brightest where light from the top left enters and leaves. */
+  .glass-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      115deg,
+      var(--glass-rim),
+      rgb(255 255 255 / 0.16) 30%,
+      rgb(255 255 255 / 0.1) 65%,
+      var(--glass-rim)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  /* On a white page the rim needs an outline to be seen at all. */
+  .glass[data-tone="light"] .glass-surface {
+    outline: 0.5px solid rgb(0 0 0 / 0.12);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .glass {
+      transition: color 0.3s;
+    }
+    .glass-surface {
+      transition: background-color 0.3s;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      --glass-tint: #1c1c1e;
+    }
+    .glass[data-tone="light"] {
+      --glass-tint: #f5f5f7;
+    }
+    .glass-surface {
+      backdrop-filter: none;
+    }
+  }
+
+  /* The two overlapping phones on the Pahapos card. */
+  .phones {
+    position: relative;
+    flex: 1 1 480px;
+    min-width: 0;
+    min-height: 548px;
+    overflow: hidden;
+  }
+  .phone-front {
+    position: absolute;
+    width: 326px;
+    top: 48px;
+    right: 4%;
+  }
+  .phone-back {
+    position: absolute;
+    width: 270px;
+    top: 128px;
+    left: 4%;
+  }
+
+  /* An Experience row: its year or label, then the details. */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+    gap: 32px;
+    padding: 25px 0 24px;
+    position: relative;
+  }
+  /* The line above it, as its own box so it can be drawn across. */
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: #d2d2d7;
+    transform-origin: left;
+  }
+
+  @container page (max-width: 1020px) {
+    .phones {
+      flex-basis: 100%;
+    }
+    .phone-front {
+      right: 12%;
+    }
+    .phone-back {
+      left: 12%;
+    }
+  }
+
+  @container page (max-width: 640px) {
+    .phones {
+      min-height: 424px;
+    }
+    .phone-front {
+      width: 226px;
+      top: 32px;
+      right: 16px;
+    }
+    .phone-back {
+      width: 190px;
+      top: 120px;
+      left: 16px;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
 }

@@ -1,137 +1,88 @@
-import { pagePaddingX } from "@/lib/utils";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import PageFooter from "@/components/page-footer";
+import { PageNav } from "@/components/site-nav";
+import { certificatePages } from "@/models/certificates";
 
-const Cert = async ({ params }: { params: Promise<{ field: string }> }) => {
+type Props = { params: Promise<{ field: string }> };
+
+// Every certificate page is built ahead of time; any other field is a 404.
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  certificatePages.map(({ field }) => ({ field }));
+
+const findPage = async (params: Props["params"]) => {
   const { field } = await params;
-
-  return (
-    <div className={`w-full max-w-[1280px] pt-28 flex justify-center select-none ${pagePaddingX}`}>
-      {field === "ml" && (
-        <div className='flex flex-col items-center'>
-          <div className='flex flex-col items-center max-w-[600px] mb-8 p-2'>
-            <h1 className='text-2xl sm:text-3xl font-bold text-center'>
-              Machine Learning Certifications
-            </h1>
-            <p className='mt-4 text-center text-sm sm:text-base leading-7 text-neutral-300'>
-              These certifications were offered by DeepLearning.AI and Stanford
-              University on Coursera. This is Machine Learning Specialization.
-              The specialization consists of 3 courses. Each course has
-              theorical discussion and its applicatoin in Jupyter Notebook. I
-              took the specialization in almost 4 months. I have learned
-              everything of machine learning fundamentals, starting from Linear
-              Regression (how to get its fitted weights and biases into the
-              data) to Neural Networks and Deep-Q learning algorithm of
-              Reinforcement Learning.
-            </p>
-          </div>
-          <div className='flex flex-col gap-8 p-2'>
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-3.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-4.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-5.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-6.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-          </div>
-        </div>
-      )}
-      {field === "math-ml-ds" && (
-        <div className='flex flex-col items-center'>
-          <div className='flex flex-col items-center max-w-[600px] mb-8 p-2'>
-            <h1 className='text-2xl sm:text-3xl font-bold text-center'>
-              Mathematics for Machine Learning and Data Science Specialization
-            </h1>
-            <p className='mt-4 text-center text-sm sm:text-base leading-7 text-neutral-300'>
-              These certifications were offered by DeepLearning.AI on Coursera.
-              The specialization consists of 3 courses. Each course has
-              theorical discussion and its applicatoin in Jupyter Notebook.
-            </p>
-          </div>
-          <div className='flex flex-col gap-8 p-2'>
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-7.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-          </div>
-        </div>
-      )}
-      {field === "nlp" && (
-        <div className='flex flex-col items-center'>
-          <div className='flex flex-col items-center max-w-[600px] mb-8 p-2'>
-            <h1 className='text-2xl sm:text-3xl font-bold text-center'>
-              Natural Language Processing Specialization
-            </h1>
-            <p className='mt-4 text-center text-sm sm:text-base leading-7 text-neutral-300'>
-              These certifications were offered by DeepLearning.AI on Coursera.
-              The specialization consists of 3 courses. Each course has
-              theorical discussion and its applicatoin in Jupyter Notebook.
-            </p>
-          </div>
-          <div className='flex flex-col gap-8 p-2'>
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-8.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-          </div>
-        </div>
-      )}
-      {field === "others" && (
-        <div className='flex flex-col items-center'>
-          <div className='flex flex-col items-center max-w-[600px] mb-8 p-2'>
-            <h1 className='text-2xl sm:text-3xl font-bold text-center'>
-              Other Certifications
-            </h1>
-            <p className='mt-4 text-center text-sm sm:text-base leading-7 text-neutral-300'>
-              Random Certifications I have earned in the past years.
-            </p>
-          </div>
-          <div className='flex flex-col gap-8 p-2'>
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-2.png")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-            <Image
-              alt='Certificate'
-              src={require("@/assets/certificates/cert-1.jpg")}
-              className='w-full p-[-2px] bg-white'
-              width={800}
-              height={400}
-            />
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  return certificatePages.find((page) => page.field === field);
 };
 
-export default Cert;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const page = await findPage(params);
+  return { title: page?.title, description: page?.lead };
+}
+
+export default async function CertificatesPage({ params }: Props) {
+  const page = await findPage(params);
+  if (!page) notFound();
+
+  const { title, lead, scans } = page;
+  // A page with one certificate doesn't repeat its title under the scan.
+  const single = scans.length === 1;
+
+  return (
+    <>
+      <PageNav />
+
+      <header className='bg-black px-gutter pb-[clamp(48px,5cqw,80px)] pt-[clamp(120px,11.5cqw,180px)] text-paper'>
+        <div className='mx-auto flex max-w-[1120px] flex-col gap-6'>
+          <h1 className='enter max-w-[14em] text-balance text-[clamp(40px,5.6cqw,80px)] font-semibold leading-[1.04] tracking-[-0.042em]'>
+            {title}
+          </h1>
+          <p
+            style={{ "--i": 1 } as CSSProperties}
+            className='enter max-w-[36em] text-pretty text-[21px] leading-[1.4] text-night-text'>
+            {lead}
+          </p>
+        </div>
+      </header>
+
+      <main className='px-gutter py-section'>
+        <ul
+          className={`mx-auto grid max-w-[1120px] gap-x-8 gap-y-14 ${
+            single
+              ? "justify-center"
+              : "grid-cols-[repeat(auto-fit,minmax(min(460px,100%),1fr))]"
+          }`}>
+          {scans.map((scan, i) => (
+            <li
+              key={scan.title}
+              data-anim=''
+              className={`rise ${single ? "max-w-[900px]" : ""}`}>
+              <Image
+                src={scan.src}
+                alt={`Certificate: ${scan.title}`}
+                preload={i === 0}
+                sizes={
+                  single
+                    ? "(min-width: 980px) 900px, 92vw"
+                    : "(min-width: 1100px) 544px, 92vw"
+                }
+                className='w-full rounded-xl shadow-[0_0_0_1px_rgb(120_120_128/.28)]'
+              />
+              <div className='pt-4'>
+                {!single && <h2 className='font-semibold'>{scan.title}</h2>}
+                <p className='text-muted'>{scan.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </main>
+
+      <PageFooter label='See the work behind it' href='/#ai'>
+        AI and machine learning
+      </PageFooter>
+    </>
+  );
+}
