@@ -45,6 +45,7 @@ export const projects: Project[] = [
     {
         id: "pahapos",
         name: "Pahapos",
+        title: "Pahapos, a local food delivery app",
         ground: "#d32f2f",
         ink: "#ffffff",
         lead: "A local food delivery app, live on the App Store and Google Play.",
@@ -68,6 +69,7 @@ export const projects: Project[] = [
     {
         id: "wolab",
         name: "wolab",
+        title: "wolab, an AI data workspace for Mac",
         ground: "#131417",
         ink: "#f5f5f7",
         lead: "An agentic-first working environment for data, made for Mac.",
@@ -88,6 +90,7 @@ export const projects: Project[] = [
     {
         id: "kleener",
         name: "Kleener",
+        title: "Kleener, a free disk cleaner for Mac",
         ground: "#cfe2fb",
         ink: "#1d1d1f",
         lead: "See what’s taking up space on your Mac, and safely get it back.",
@@ -108,6 +111,7 @@ export const projects: Project[] = [
     {
         id: "cliemb",
         name: "CLIEMB",
+        title: "CLIEMB, a campus clinic emergency app",
         ground: "#8c0f07",
         ink: "#ffffff",
         lead: "One tap tells the campus clinic who needs help, where, and how urgently, in real time.",
@@ -129,6 +133,7 @@ export const projects: Project[] = [
     {
         id: "go-explore",
         name: "Go Explore Batangas",
+        title: "Go Explore Batangas, a local travel guide",
         ground: "#1d1d1f",
         ink: "#f5f5f7",
         lead: "Your guide to the best of Batangas: beaches, resorts, nature trips, and festivals all year round.",
@@ -150,6 +155,7 @@ export const projects: Project[] = [
     {
         id: "ptd",
         name: "Peach Tree Designs",
+        title: "Peach Tree Designs, a studio site and CMS",
         ground: "#1b4332",
         ink: "#ffffff",
         lead: "A self-managed portfolio for a US level-design studio, so new work goes live without waiting on a developer.",
@@ -166,6 +172,7 @@ export const projects: Project[] = [
     {
         id: "sent",
         name: "Sent",
+        title: "Sent, a social app with real-time chat",
         ground: "#f5f5f7",
         ink: "#1d1d1f",
         lead: "Follow friends, share what’s on your mind, and chat in real time, all in one clean social app.",
@@ -184,6 +191,7 @@ export const projects: Project[] = [
     {
         id: "kabsahi-cart",
         name: "Kabsahi Cart",
+        title: "Kabsahi Cart, a restaurant ordering concept",
         ground: "#a00053",
         ink: "#ffffff",
         lead: "A concept ordering experience that takes hungry customers from craving to checkout in a few clicks.",
@@ -202,6 +210,7 @@ export const projects: Project[] = [
     {
         id: "bs-visualizer",
         name: "Binary Search Visualizer",
+        title: "Binary Search Visualizer, step by step",
         ground: "#000000",
         ink: "#f5f5f7",
         lead: "Watch binary search close in on any number by cutting the list in half at every step.",
@@ -219,6 +228,7 @@ export const projects: Project[] = [
     {
         id: "calculator",
         name: "Calculator",
+        title: "Calculator with order of operations",
         ground: "#f5f5f7",
         ink: "#1d1d1f",
         lead: "A distraction-free calculator that follows the order of operations, so 2 + 3 × 4 gives you 14, not 20.",
@@ -233,6 +243,7 @@ export const projects: Project[] = [
     {
         id: "covid-tracker",
         name: "COVID 19 Data Tracker",
+        title: "COVID 19 Data Tracker, an Android app",
         ground: "#1f5a2a",
         ink: "#ffffff",
         lead: "Global case counts, vaccine progress, and trusted health answers, all in one Android app.",
@@ -249,6 +260,7 @@ export const projects: Project[] = [
     {
         id: "sentiment-analysis",
         name: "Sentiment Analysis",
+        title: "Sentiment Analysis, an NLP app in PyTorch",
         ground: "#0062ce",
         ink: "#ffffff",
         lead: "Type any sentence and an AI model tells you whether it sounds positive or negative.",
@@ -266,6 +278,7 @@ export const projects: Project[] = [
     {
         id: "lr-visualizer",
         name: "Linear Regression Visualizer",
+        title: "Linear Regression Visualizer, step by step",
         ground: "#000000",
         ink: "#f5f5f7",
         lead: "See machine learning in action as gradient descent fits a line to the data, one step at a time.",
@@ -283,6 +296,7 @@ export const projects: Project[] = [
     {
         id: "digits-classification",
         name: "Digits Classification",
+        title: "Digits Classification, a neural network demo",
         ground: "#000000",
         ink: "#f5f5f7",
         lead: "Sketch any digit from 0 to 9 and watch a neural network read your handwriting.",

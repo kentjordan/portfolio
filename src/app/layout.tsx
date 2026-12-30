@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import ScrollMotion from "@/components/scroll-motion";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./motion.css";
 
@@ -14,12 +15,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  // The address people share. Link previews load their image from here, so it
-  // has to be one that works.
-  metadataBase: new URL("https://kjordan.vercel.app"),
-  title: { default: "Kent Jordan", template: "%s | Kent Jordan" },
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Kent Jordan | Full-Stack Developer and AI Engineer",
+    template: "%s | Kent Jordan",
+  },
   description:
-    "Kent John Jordan, a full-stack developer and AI engineer turning ideas into software customers love.",
+    "Kent John Jordan is a full-stack developer and AI engineer. See the web, mobile, and Mac apps, machine learning projects, and award-winning AI thesis.",
+  // Lets Google show a page's pictures large in its results.
+  robots: { "max-image-preview": "large" },
   // Link previews show the name, on the image from opengraph-image.tsx. Pages
   // shouldn't set their own openGraph: it would replace this one and its image.
   openGraph: {

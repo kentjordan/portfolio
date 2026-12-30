@@ -4,9 +4,11 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import BinarySearch from "@/components/demos/binary-search";
 import GradientDescent from "@/components/demos/gradient-descent";
+import JsonLd from "@/components/json-ld";
 import PageFooter from "@/components/page-footer";
 import PhoneFrame from "@/components/phone-frame";
 import { PageNav } from "@/components/site-nav";
+import { pageData } from "@/lib/structured-data";
 import { projects } from "@/models/projects";
 import type { Project } from "@/types/projects";
 
@@ -23,7 +25,12 @@ const findProject = async (params: Props["params"]) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await findProject(params);
-  return { title: project?.name, description: project?.lead };
+  if (!project) return {};
+  return {
+    title: project.title,
+    description: project.lead,
+    alternates: { canonical: `/works/${project.id}` },
+  };
 }
 
 const pictureEdge = "shadow-[0_0_0_1px_rgb(120_120_128/.28)]";
@@ -49,6 +56,8 @@ export default async function WorkPage({ params }: Props) {
 
   const { ground, ink, live, links, quote, phones, more } = project;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  // A page that opens with a demo is pictured by its first screenshot.
+  const picture = typeof project.top === "string" ? more?.[0] : project.top;
   const facts = [
     ["When", project.when],
     ["Type", project.kind],
@@ -57,6 +66,14 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={pageData({
+          path: `/works/${project.id}`,
+          name: project.name,
+          description: project.lead,
+          image: picture?.src.src,
+        })}
+      />
       <PageNav />
 
       <header

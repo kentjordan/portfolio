@@ -2,6 +2,7 @@ import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import GlassSurface from "@/components/glass-surface";
+import Logo from "@/components/logo";
 
 export const barClass =
   "glass flex h-[54px] items-center rounded-full p-[5px] pl-2 text-[15px]";
@@ -26,10 +27,11 @@ export function PageNav() {
       <Link
         href='/'
         data-tone='dark'
-        className='glass flex h-[54px] items-center gap-1.5 rounded-full pl-4 pr-6 text-[15px] font-semibold'>
+        className='glass flex h-[54px] items-center gap-2.5 rounded-full pl-4 pr-6 text-[15px] font-semibold'>
         <GlassSurface />
         <ChevronLeft aria-hidden size={20} />
         <span className='sr-only'>Back to </span>
+        <Logo className='h-[18px]' />
         Kent Jordan
       </Link>
     </FloatingNav>

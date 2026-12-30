@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import GlassSurface from "@/components/glass-surface";
+import Logo from "@/components/logo";
 import { FloatingNav, barClass, pillClass } from "@/components/site-nav";
 
 const links = [
@@ -80,7 +81,8 @@ export default function HomeNav() {
         )}
         <a
           href='#top'
-          className='relative flex h-11 items-center pl-3.5 pr-7 font-semibold narrow:hidden'>
+          className='relative flex h-11 items-center gap-2.5 pl-3.5 pr-7 font-semibold narrow:hidden'>
+          <Logo className='h-[18px]' />
           Kent Jordan
         </a>
         {links.map(({ id, label }) => (

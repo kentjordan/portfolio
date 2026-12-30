@@ -2,8 +2,10 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/json-ld";
 import PageFooter from "@/components/page-footer";
 import { PageNav } from "@/components/site-nav";
+import { pageData } from "@/lib/structured-data";
 import { certificatePages } from "@/models/certificates";
 
 type Props = { params: Promise<{ field: string }> };
@@ -20,7 +22,13 @@ const findPage = async (params: Props["params"]) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await findPage(params);
-  return { title: page?.title, description: page?.lead };
+  if (!page) return {};
+  return {
+    title: page.title,
+    // Two pages have the same lead, and each needs a description of its own.
+    description: `${page.title}: ${page.lead}`,
+    alternates: { canonical: `/certs/${page.field}` },
+  };
 }
 
 export default async function CertificatesPage({ params }: Props) {
@@ -33,6 +41,14 @@ export default async function CertificatesPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={pageData({
+          path: `/certs/${page.field}`,
+          name: title,
+          description: lead,
+          image: scans[0].src.src,
+        })}
+      />
       <PageNav />
 
       <header className='bg-black px-gutter pb-[clamp(48px,5cqw,80px)] pt-[clamp(120px,11.5cqw,180px)] text-paper'>

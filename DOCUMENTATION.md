@@ -14,6 +14,8 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 - [Common tasks](#common-tasks)
 - [Styling](#styling)
 - [Motion](#motion)
+- [Logo and icons](#logo-and-icons)
+- [Search engines](#search-engines)
 - [Configuration](#configuration)
 - [Known issues](#known-issues)
 
@@ -66,6 +68,8 @@ src/
 │   ├── globals.css             Tailwind layers, shared classes (.btn, .glass, .hit…), container queries
 │   ├── motion.css              Every animation, and what reduced motion turns off
 │   ├── opengraph-image.tsx     The link-preview image: the portrait, with "Kent John B. Jordan" below it
+│   ├── favicon.ico, icon.svg, apple-icon.png   The logo in browser tabs, search results and on phones
+│   ├── robots.ts, sitemap.ts   /robots.txt and /sitemap.xml
 │   ├── page.tsx                /              home page
 │   ├── works/[id]/page.tsx     /works/:id     project page
 │   ├── certs/[field]/page.tsx  /certs/:field  certificate and award scans
@@ -73,6 +77,8 @@ src/
 ├── components/
 │   ├── home-nav.tsx            The home page's floating bar, with the marker that follows the section being read (browser)
 │   ├── site-nav.tsx            PageNav, every other page's bar (one link back to the home page), and the parts both bars share
+│   ├── logo.tsx                The KJ mark, shown in both bars
+│   ├── json-ld.tsx             Puts structured data in a page
 │   ├── glass-surface.tsx       The glass behind a bar: bends the page at its edges, and switches between light and dark (browser)
 │   ├── scroll-motion.tsx       Starts each animation when it scrolls into view (browser)
 │   ├── lit-words.tsx           Text whose words light up as it scrolls in
@@ -90,12 +96,15 @@ src/
 ├── types/projects.d.ts         Project, Picture
 ├── lib/
 │   ├── contact.ts              Email address and social links
+│   ├── site.ts                 The site's address
+│   ├── structured-data.ts      What each page is about, for search engines
 │   ├── glass-map.ts            Draws the map that tells the glass which way to bend the page
 │   ├── backdrop-tone.ts        Measures how bright the page is behind an element
 │   └── utils.ts                cn()
 ├── assets/
 │   ├── work/                   Every picture the pages use, one folder per project, plus the hero portrait
 │   ├── certificates/           Certificate scans
+│   ├── logo/                   The logo as files, for use outside the site
 │   ├── fonts/                  Inter for opengraph-image.tsx, and its license
 │   ├── who-am-i.mp3            The recording
 │   └── (everything else)       Original screenshots. Nothing imports them; see Known issues.
@@ -112,7 +121,7 @@ src/
 
 Both dynamic routes set `dynamicParams = false` and list their pages in `generateStaticParams`, so an unknown id returns a real 404 with the page from `not-found.tsx`. `next start` logs `NoFallbackError` when that happens. That's Next.js's own message, not a fault.
 
-Each project and certificate page has its own title and description, from `generateMetadata`. They don't set `openGraph`, because that would replace the shared link preview and its image.
+Each project and certificate page has its own title, description and canonical link, from `generateMetadata`. They don't set `openGraph`, because that would replace the shared link preview and its image.
 
 **Redirects** (`next.config.js`) keep addresses from the previous site working:
 
@@ -175,6 +184,7 @@ Projects appear in this order. "Next project" follows it and wraps around.
 `src/models/projects.ts` is an array of `Project` objects. Each field is described in [src/types/projects.d.ts](src/types/projects.d.ts). The ones that need care:
 
 - **`id`** is the address. Changing one breaks links people have already shared.
+- **`title`** is the page's title in browser tabs and search results: the name, then what it is. Google cuts titles at about 60 letters, and " | Kent Jordan" takes 14.
 - **`ground`** and **`ink`** are the page's top color and its text color. Keep at least 4.5:1 contrast between them.
 - **`top`** is the large picture, or `"gradient-descent"` or `"binary-search"` to show that demo instead.
 - **`quote`** is a client's testimonial, word for word. Don't shorten or correct it here. The home page's CLIEMB card shows one sentence of its quote.
@@ -200,6 +210,7 @@ Don't name the end clients of WrkPod, Stoop Studios or Kent's freelance work unl
    {
        id: "my-app",
        name: "My App",
+       title: "My App, what it is in a few words",
        ground: "#131417",
        ink: "#f5f5f7",
        lead: "One sentence that says what it does.",
@@ -237,7 +248,8 @@ The Databricks and Neo4j certificates are plain text because the repo has no sca
 | Email address and social links | `src/lib/contact.ts` |
 | Links in the bar | `links` in `src/components/home-nav.tsx`. Each needs a section with the same `id`, with `pt-anchor` so its heading clears the bar. |
 | Site title and description | `metadata` in `src/app/layout.tsx` |
-| Link preview | The image is `src/app/opengraph-image.tsx`; its title is `openGraph.title` in `src/app/layout.tsx`. Social networks load the image from the address in `metadataBase`, in the same file. If the site moves to another domain, change it there, or previews lose their image. Facebook caches previews: after a deploy, paste the address into the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again". |
+| Site address | `siteUrl` in `src/lib/site.ts`. If the site moves to another domain, change it there: link previews, canonical links, the sitemap and the structured data all use it. |
+| Link preview | The image is `src/app/opengraph-image.tsx`; its title is `openGraph.title` in `src/app/layout.tsx`. Social networks load the image from the address in `src/lib/site.ts`. Facebook caches previews: after a deploy, paste the address into the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again". |
 
 ## Styling
 
@@ -274,6 +286,30 @@ Each part of the page acts out what it describes: the thesis pages fan out and t
 - **Don't nest `data-anim`.** The outer one would hide and start what's inside the inner one.
 - **A card that clips its content is a scroll container**, so `view()` inside it measures against the card and never moves. Put `.scene` on the card and use the `from-*` classes inside.
 - **Reduced motion** turns off everything in the file. Links jump instead of scrolling, the bar's marker moves without gliding, and the gradient descent demo's "Run again" goes straight to the result.
+
+## Logo and icons
+
+The logo is the letters KJ drawn as one shape: the K's leg runs on and becomes the J. The K is black or white, and the J is blue.
+
+| File | Use |
+| --- | --- |
+| `src/components/logo.tsx` | The mark on the site. The K takes the text color. The J takes `--logo-accent`, which `.glass` switches between the two blues. |
+| `src/app/icon.svg` | Browser tabs |
+| `src/app/favicon.ico` | Older browsers and search results: 16, 32 and 48px |
+| `src/app/apple-icon.png` | iPhone and iPad home screens, 180px. Its corners are square because iOS rounds them. |
+| `src/assets/logo/mark-on-light.svg`, `mark-on-dark.svg` | The mark alone |
+| `src/assets/logo/name-on-light.svg`, `name-on-dark.svg` | The mark with "Kent Jordan". The letters are outlines, so no font is needed. |
+| `src/assets/logo/avatar.png` | 1024px square, for profile pictures |
+
+The blue is `#0071ec` on light backgrounds and `#3f9eff` on dark ones. Nothing generates these files from each other, so a change to the drawing has to be made in each.
+
+## Search engines
+
+- **Titles and descriptions.** The home page's are in `layout.tsx`. A project's are its `title` and `lead`, and a certificate page's come from its `title` and `lead`. No two pages should have the same one.
+- **Canonical links** tell search engines which address is the real one when a page can be reached at several, such as Vercel's own addresses for each deployment. A new page needs `alternates: { canonical: "/its-path" }`.
+- **`/sitemap.xml`** lists the home page and every project and certificate page. New ones are added on their own; a new kind of page has to be added in `sitemap.ts`.
+- **Structured data** (`src/lib/structured-data.ts`) says who Kent is, with the job, awards and profiles, and where each page sits. It repeats facts from the page, so update it when a job or award changes. Check it with the [Rich Results Test](https://search.google.com/test/rich-results).
+- **The 404 page** is left out of search results by Next.js.
 
 ## Configuration
 

@@ -11,6 +11,8 @@ export interface Project {
     /** URL slug. Changing it breaks links people have already shared. */
     id: string,
     name: string,
+    /** Its name and what it is, for the browser tab and search results. Up to about 45 letters. */
+    title: string,
     /** Background and text color of the top of its page. */
     ground: string,
     ink: string,
