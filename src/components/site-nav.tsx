@@ -27,12 +27,11 @@ export function PageNav() {
       <Link
         href='/'
         data-tone='dark'
-        className='glass flex h-[54px] items-center gap-2.5 rounded-full pl-4 pr-6 text-[15px] font-semibold'>
+        className='glass flex h-[54px] items-center gap-2.5 rounded-full pl-4 pr-6'>
         <GlassSurface />
         <ChevronLeft aria-hidden size={20} />
-        <span className='sr-only'>Back to </span>
-        <Logo className='h-[18px]' />
-        Kent Jordan
+        <Logo className='h-5' />
+        <span className='sr-only'>Back to Kent Jordan</span>
       </Link>
     </FloatingNav>
   );

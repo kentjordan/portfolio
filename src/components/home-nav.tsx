@@ -81,9 +81,9 @@ export default function HomeNav() {
         )}
         <a
           href='#top'
-          className='relative flex h-11 items-center gap-2.5 pl-3.5 pr-7 font-semibold narrow:hidden'>
-          <Logo className='h-[18px]' />
-          Kent Jordan
+          className='relative flex h-11 items-center pl-3.5 pr-5 narrow:hidden'>
+          <Logo className='h-5' />
+          <span className='sr-only'>Kent Jordan</span>
         </a>
         {links.map(({ id, label }) => (
           <a

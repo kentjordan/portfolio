@@ -115,7 +115,7 @@ src/
 
 | Route | File | Renders | Linked from |
 | --- | --- | --- | --- |
-| `/` | [src/app/page.tsx](src/app/page.tsx) | Home page | "Kent Jordan" in the bar on every other page |
+| `/` | [src/app/page.tsx](src/app/page.tsx) | Home page | The logo in the bar on every other page |
 | `/works/[id]` | [src/app/works/[id]/page.tsx](src/app/works/[id]/page.tsx) | One project | The home page, and "Next project" on the page before it |
 | `/certs/[field]` | [src/app/certs/[field]/page.tsx](src/app/certs/[field]/page.tsx) | One set of certificates or awards | The Experience section |
 
