@@ -1,9 +1,10 @@
 import type { CSSProperties } from "react";
 import DigitsCard from "@/assets/work/digits-classification/card.webp";
+import LaSearchChat from "@/assets/work/lasearch/card-chat.webp";
+import LaSearchInsights from "@/assets/work/lasearch/card-insights.webp";
 import RegressionCard from "@/assets/work/lr-visualizer/card.jpg";
 import SentimentCard from "@/assets/work/sentiment-analysis/card.webp";
 import Donuts from "@/components/illustrations/donuts";
-import ThesisPages from "@/components/illustrations/thesis-pages";
 import SkeletonImage from "@/components/skeleton-image";
 import ProjectLink from "./project-link";
 
@@ -32,9 +33,44 @@ export default function AI() {
 
         <div className='flex flex-wrap gap-5'>
           <article
+            id='lasearch'
             data-anim=''
-            className={`${card} flex-[7_1_560px] bg-paper text-ink narrow:basis-full`}>
-            <ThesisPages className='mt-auto w-full' />
+            className={`${card} scroll-mt-24 flex-[7_1_560px] bg-paper text-ink narrow:basis-full`}>
+            {/* The answer, with a chat about one paper in front of it. Both run off
+                the bottom of the card, and they're sized by the card's width. */}
+            <div className='relative min-h-[clamp(350px,42cqw,430px)] flex-1 overflow-hidden'>
+              <div className='absolute inset-x-0 left-12 top-10 narrow:left-6 narrow:top-7'>
+                <div className='plane relative [--depth:8px] narrow:w-[165%]'>
+                  <SkeletonImage
+                    src={LaSearchInsights}
+                    alt='LaSearch AI answer about AI in universities, where every point links to a page of a paper'
+                    sizes='(min-width: 1040px) 720px, (min-width: 641px) 92vw, 600px'
+                    className='w-full rounded-tl-2xl shadow-[0_0_0_1px_rgb(120_120_128/.28)]'
+                  />
+                  {/* Marks one of those links, in pixels of the picture. */}
+                  <svg
+                    viewBox='0 0 1470 1000'
+                    aria-hidden
+                    className='absolute inset-0 size-full mix-blend-multiply'>
+                    <path
+                      className='marker'
+                      pathLength={1}
+                      d='M412 236H1356'
+                      stroke='#ffd60a'
+                      strokeWidth='26'
+                    />
+                  </svg>
+                </div>
+                <div className='from-below plane absolute right-6 top-0 mt-[24%] w-[58%] [--depth:26px] [--travel:90px] narrow:right-4 narrow:mt-[39%] narrow:w-[80%]'>
+                  <SkeletonImage
+                    src={LaSearchChat}
+                    alt='LaSearch AI chat, asked what the researchers of one paper found and what the gaps are'
+                    sizes='(min-width: 1040px) 420px, (min-width: 641px) 54vw, 290px'
+                    className='w-full rounded-2xl bg-white shadow-[0_0_0_1px_rgb(120_120_128/.28),0_18px_48px_rgb(0_0_0/.2)] narrow:rounded-xl'
+                  />
+                </div>
+              </div>
+            </div>
             <div className='flex flex-col gap-2.5 border-t border-rule px-12 pb-[42px] pt-8 narrow:px-6 narrow:py-8'>
               <h3 className='text-[clamp(34px,3.4cqw,48px)] font-semibold leading-[1.08] tracking-[-0.032em]'>
                 LaSearch AI
@@ -47,6 +83,9 @@ export default function AI() {
                 locally, with one-click links to the right page of each paper. I
                 led the group and coded the technical side.
               </p>
+              <div className={`${links} text-link`}>
+                <ProjectLink id='lasearch' name='LaSearch AI' />
+              </div>
             </div>
           </article>
 

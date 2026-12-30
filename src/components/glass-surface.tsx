@@ -52,6 +52,8 @@ export default function GlassSurface() {
 
     const update = () => {
       timer = undefined;
+      // The phone menu covers the page, so there's nothing to read behind the bar.
+      if (document.querySelector("dialog[open]")) return;
       const light = parent.dataset.tone === "light";
       // The gap between the two limits stops it flickering at a boundary.
       const next = backdropBrightness(parent) > (light ? 0.42 : 0.58);
@@ -64,10 +66,13 @@ export default function GlassSurface() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    // It doesn't bubble, so it's caught on the way down.
+    document.addEventListener("close", schedule, true);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      document.removeEventListener("close", schedule, true);
     };
   }, []);
 

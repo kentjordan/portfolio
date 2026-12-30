@@ -1,27 +1,33 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import GlassSurface from "@/components/glass-surface";
+import HomeMenu from "@/components/home-menu";
 import Logo from "@/components/logo";
 import { FloatingNav, barClass, pillClass } from "@/components/site-nav";
 
+/** The phone menu has room for all of them. The bar leaves out `menuOnly`. */
 const links = [
   { id: "work", label: "Work" },
   { id: "ai", label: "AI" },
+  { id: "certificates", label: "Certificates", menuOnly: true },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
 ];
 
-/** Where the marker sits, and which section it marks. */
+/** Where the marker sits. */
 interface Marker {
-  id: string;
   left: number;
   width: number;
 }
 
-/** The home page's bar. A marker glides to the section being read. */
+/**
+ * The home page's bar. A marker glides to the section being read. On phones the
+ * links are in a menu instead.
+ */
 export default function HomeNav() {
   const barRef = useRef<HTMLDivElement>(null);
   const [marker, setMarker] = useState<Marker>();
+  const [reading, setReading] = useState<string>();
 
   useEffect(() => {
     const bar = barRef.current;
@@ -29,16 +35,18 @@ export default function HomeNav() {
     let current: string | undefined;
 
     const update = () => {
-      const link = bar.querySelector<HTMLElement>(`a[href="#${current}"]`);
+      const link = bar.querySelector<HTMLElement>(`:scope > a[href="#${current}"]`);
+      setReading(current);
+      // The links have no width on phones, where they're hidden.
       setMarker(
-        current && link
-          ? { id: current, left: link.offsetLeft, width: link.offsetWidth }
+        current && link?.offsetWidth
+          ? { left: link.offsetLeft, width: link.offsetWidth }
           : undefined,
       );
     };
 
     // A section is being read while it crosses a line 40% down the window.
-    const reading = new IntersectionObserver(
+    const observer = new IntersectionObserver(
       (entries) => {
         for (const { isIntersecting, target } of entries) {
           if (isIntersecting) current = target.id;
@@ -50,14 +58,14 @@ export default function HomeNav() {
     );
     links.forEach(({ id }) => {
       const section = document.getElementById(id);
-      if (section) reading.observe(section);
+      if (section) observer.observe(section);
     });
 
     const resized = new ResizeObserver(update);
     resized.observe(bar);
 
     return () => {
-      reading.disconnect();
+      observer.disconnect();
       resized.disconnect();
     };
   }, []);
@@ -67,7 +75,7 @@ export default function HomeNav() {
       <div
         ref={barRef}
         data-tone='dark'
-        className={`nav-in ${barClass} gap-1 font-medium narrow:w-full narrow:max-w-[420px] narrow:justify-between tiny:gap-0`}>
+        className={`nav-in ${barClass} gap-1 font-medium narrow:w-full narrow:max-w-[420px] narrow:justify-between`}>
         <GlassSurface />
         {marker && (
           <span
@@ -81,22 +89,23 @@ export default function HomeNav() {
         )}
         <a
           href='#top'
-          className='relative flex h-11 items-center pl-3.5 pr-5 narrow:hidden'>
+          className='relative flex h-11 items-center pl-3.5 pr-5'>
           <Logo className='h-5' />
           <span className='sr-only'>Kent Jordan</span>
         </a>
-        {links.map(({ id, label }) => (
+        {links.filter(({ menuOnly }) => !menuOnly).map(({ id, label }) => (
           <a
             key={id}
             href={`#${id}`}
-            aria-current={marker?.id === id ? "true" : undefined}
-            className='relative flex h-11 items-center px-3.5 narrow:px-[9px] tiny:px-[5px]'>
+            aria-current={reading === id ? "true" : undefined}
+            className='relative flex h-11 items-center px-3.5 narrow:hidden'>
             {label}
           </a>
         ))}
-        <a href='#contact' className={`${pillClass} narrow:px-4 tiny:px-3`}>
+        <a href='#contact' className={`${pillClass} narrow:hidden`}>
           Contact
         </a>
+        <HomeMenu links={links} current={reading} />
       </div>
     </FloatingNav>
   );

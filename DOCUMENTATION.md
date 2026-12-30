@@ -21,9 +21,9 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 
 ## Overview
 
-- One long home page (hero, skills, recent work, AI and machine learning, certificates and awards, experience, about, contact), a page for each of the 14 projects, and a page for each of the eight certificates and awards with a picture.
+- One long home page (hero, skills, recent work, AI and machine learning, certificates and awards, experience, about, contact), a page for each of the 15 projects, and a page for each of the eight certificates and awards with a picture.
 - **No backend.** There are no API routes, database, CMS, server actions or environment variables. All content is in the source, so changing it means editing code and redeploying.
-- **Every page is static.** They're all prerendered by `npm run build`. Only seven small pieces run in the browser: the home page's bar, the glass behind every bar, the scroll trigger for animations, the Copy email button, the Listen button and the two demos.
+- **Every page is static.** They're all prerendered by `npm run build`. Only nine small pieces run in the browser: the home page's bar and its phone menu, the glass behind every bar, the loading skeletons, the scroll trigger for animations, the Copy email button, the Listen button and the two demos.
 - Deployed on Vercel, with Node.js pinned to 24.x.
 
 ### Tech stack
@@ -76,6 +76,7 @@ src/
 │   └── not-found.tsx           The 404 page
 ├── components/
 │   ├── home-nav.tsx            The home page's floating bar, with the marker that follows the section being read (browser)
+│   ├── home-menu.tsx           The bar's links on phones: a button, and the fullscreen menu it opens (browser)
 │   ├── site-nav.tsx            PageNav, every other page's bar (one link back to where the page is listed on the home page), and the parts both bars share
 │   ├── logo.tsx                The KJ mark, shown in both bars
 │   ├── json-ld.tsx             Puts structured data in a page
@@ -90,7 +91,7 @@ src/
 │   ├── phone-frame.tsx         A phone drawn around an app screenshot
 │   ├── home/                   One component per home-page section, plus project-link.tsx ("View the project")
 │   ├── demos/                  gradient-descent.tsx and binary-search.tsx (browser), and the panel they share
-│   └── illustrations/          Drawings for work with no screenshots: thesis pages, donuts
+│   └── illustrations/          Drawings for work with no screenshots: donuts
 ├── models/                     Content data, as plain arrays
 │   ├── projects.ts             Every project with a page
 │   └── certificates.ts         Every certificate page and its scans
@@ -144,7 +145,7 @@ The last three are temporary so those addresses can become real pages later. Bro
 | (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it |
 | `#work` | `home/work.tsx` | Cards for Pahapos, wolab, Kleener and CLIEMB, then the More projects list |
 | `#ai` | `home/ai.tsx` | LaSearch AI, Sentiment Analysis, donut counting, Linear Regression Visualizer, Digits Classification |
-| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans. It has no link in the bar, which is full on phones. |
+| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans. It's in the phone menu, but not in the bar on wider screens. |
 | `#experience` | `home/experience.tsx` | Work and education |
 | `#about` | `home/about.tsx` | How Kent works, and the Listen button |
 | `#contact` | `contact-footer.tsx` | Email address, Copy email, social links |
@@ -166,6 +167,7 @@ Projects appear in this order. "Next project" follows it and wraps around.
 | `bs-visualizer` | Binary Search Visualizer | Yes |
 | `calculator` | Calculator | Yes |
 | `covid-tracker` | COVID 19 Data Tracker | None: an Android app |
+| `lasearch` | LaSearch AI | None |
 | `sentiment-analysis` | Sentiment Analysis | Yes |
 | `lr-visualizer` | Linear Regression Visualizer | Yes |
 | `digits-classification` | Digits Classification | Yes |
@@ -256,7 +258,7 @@ The Databricks certificate is plain text because the repo has no picture of it.
 | About text | `src/components/home/about.tsx` |
 | Recording | `src/assets/who-am-i.mp3`. Replace the file to change it; the button reads its length. It's the longer version of the About text, so the two don't need to match word for word. |
 | Email address and social links | `src/lib/contact.ts` |
-| Links in the bar | `links` in `src/components/home-nav.tsx`. Each needs a section with the same `id`, with `pt-anchor` so its heading clears the bar. |
+| Links in the bar and the phone menu | `links` in `src/components/home-nav.tsx`. `menuOnly` keeps one out of the bar. Each needs a section with the same `id`, with `pt-anchor` so its heading clears the bar. |
 | Site title and description | `metadata` in `src/app/layout.tsx` |
 | Site address | `siteUrl` in `src/lib/site.ts`. If the site moves to another domain, change it there: link previews, canonical links, the sitemap and the structured data all use it. |
 | Link preview | The image is `src/app/opengraph-image.tsx`; its title is `openGraph.title` in `src/app/layout.tsx`. Social networks load the image from the address in `src/lib/site.ts`. Facebook caches previews: after a deploy, paste the address into the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again". |
@@ -279,6 +281,15 @@ Use `SkeletonImage` instead of `next/image` for every picture. It takes the same
 - The hero's skeleton is the outline of the portrait. If you change the portrait, redraw the path in `globals.css`.
 - Mark anything drawn over a picture `aria-hidden` and put it after the picture. It stays hidden until the picture is there.
 
+### Phone menu
+
+Up to 640px wide, the home page's bar shows the logo and a menu button. The button opens `home-menu.tsx`, a `<dialog>` over the whole screen.
+
+- Its first row has the bar's exact measurements, so the logo and button don't move. If you change the bar's height or padding, change that row and the `clip-path` in `motion.css` too.
+- The button shows a spinner until the page's code has loaded, because a tap does nothing before then.
+- While it's open the page can't scroll. When a link closes it, the page jumps to the section first, behind the menu, and then the menu closes into the bar.
+- `GlassSurface` doesn't check the page's brightness while a dialog is open. It checks again once the dialog closes.
+
 ### Glass
 
 The floating bars are made of glass like Apple's. A bar has the `.glass` class, which holds its colors, and `<GlassSurface />` as its first child, which draws the glass behind the labels.
@@ -291,7 +302,7 @@ The floating bars are made of glass like Apple's. A bar has the `.glass` class, 
 
 ## Motion
 
-Each part of the page acts out what it describes: the thesis pages fan out and the line that was found is highlighted, the donuts are boxed one at a time, the scan passes over Kleener. Prefer that to another fade when adding one.
+Each part of the page acts out what it describes: LaSearch AI's link to a page is highlighted, the donuts are boxed one at a time, the scan passes over Kleener. Prefer that to another fade when adding one.
 
 `src/app/motion.css` holds all of it, in three groups:
 
@@ -360,7 +371,6 @@ No environment variables are read anywhere, so there's no `.env` file to set up.
 
 ## Known issues
 
-- **LaSearch AI has no page or screenshots.** Its card uses a drawing, and the only proof in the repo is the Best Thesis certificate.
 - **`npm run lint` is broken** (see [Getting started](#getting-started)), and `eslint-config-next` is still on 14.0.2. Pointing the script at `eslint src --ext .ts,.tsx` fixes the command.
 - **`package.json` lists React 18** and `@types/react` 18, but the App Router runs the React 19 canary bundled with Next.js.
 - **`README.md` is still the create-next-app boilerplate.**

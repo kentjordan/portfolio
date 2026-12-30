@@ -1,6 +1,13 @@
 import type { Project } from "@/types/projects";
 
 import PahaposWebsite from "@/assets/work/pahapos/website.webp";
+import LaSearchAdmin from "@/assets/work/lasearch/admin.webp";
+import LaSearchChatSources from "@/assets/work/lasearch/chat-sources.webp";
+import LaSearchChat from "@/assets/work/lasearch/chat.webp";
+import LaSearchFilter from "@/assets/work/lasearch/filter.webp";
+import LaSearchInsights from "@/assets/work/lasearch/insights.webp";
+import LaSearchPapers from "@/assets/work/lasearch/papers.webp";
+import LaSearchSearch from "@/assets/work/lasearch/search.webp";
 import PahaposHome from "@/assets/work/pahapos/app-home.webp";
 import PahaposOrder from "@/assets/work/pahapos/app-order.webp";
 import PahaposPasugo from "@/assets/work/pahapos/app-pasugo.webp";
@@ -255,6 +262,28 @@ export const projects: Project[] = [
         top: { src: CovidStart, alt: "Two phones showing the app start screen and the world data with a vaccine tracker" },
         more: [
             { src: CovidQuestions, alt: "Three phones showing health questions, data sources, and country rankings" },
+        ],
+    },
+    {
+        id: "lasearch",
+        name: "LaSearch AI",
+        title: "LaSearch AI, a search engine for theses",
+        ground: "#016630",
+        ink: "#ffffff",
+        lead: "Ask a question, and get an answer that links to the exact pages it came from.",
+        when: "November 2025",
+        kind: "Thesis, web app",
+        stack: "Qwen3-235B, retrieval-augmented generation (RAG), RAGAS",
+        first: "Students struggle with scattered files and keyword search, so we built a search that understands the question.",
+        story: "LaSearch AI can expand your question into several related ones. Then it finds the papers that match and sums up what they say, and every point links to the page it came from, so you can check it. You can filter by year, field of study, publication type, and author, or chat with a single paper about its findings and gaps. Admins upload the papers, manage users, and read feedback. I led our group of four and coded the technical side. In April 2026 it won Best Thesis from the College of Computing Studies at the University of St. La Salle.",
+        top: { src: LaSearchSearch, alt: "LaSearch AI with a question, five related questions, and an answer that cites the pages of each paper" },
+        more: [
+            { src: LaSearchInsights, alt: "LaSearch AI full answer, with applications, challenges, and a summary" },
+            { src: LaSearchChat, alt: "LaSearch AI chat about the findings and gaps of one paper" },
+            { src: LaSearchChatSources, alt: "LaSearch AI chat answer that ends with the pages it used" },
+            { src: LaSearchPapers, alt: "LaSearch AI list of relevant papers with abstracts and authors" },
+            { src: LaSearchFilter, alt: "LaSearch AI filter by year, field of study, publication type, and author" },
+            { src: LaSearchAdmin, alt: "LaSearch AI admin page with the papers that were uploaded" },
         ],
     },
     {
