@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import DigitsCard from "@/assets/work/digits-classification/card.webp";
 import RegressionCard from "@/assets/work/lr-visualizer/card.jpg";
 import SentimentCard from "@/assets/work/sentiment-analysis/card.webp";
 import Donuts from "@/components/illustrations/donuts";
 import ThesisPages from "@/components/illustrations/thesis-pages";
+import SkeletonImage from "@/components/skeleton-image";
 import ProjectLink from "./project-link";
 
 // Each card is a scene, so the art inside follows it. The small ones lag too.
@@ -51,12 +51,13 @@ export default function AI() {
           </article>
 
           <article
+            id='sentiment-analysis'
             data-anim=''
             style={{ "--i": 1 } as CSSProperties}
-            className={`${card} flex-[5_1_420px] bg-link text-white [--focus:#fff] narrow:basis-full`}>
+            className={`${card} scroll-mt-24 flex-[5_1_420px] bg-link text-white [--focus:#fff] narrow:basis-full`}>
             <div className='flex flex-[1_0_300px] items-center justify-center bg-white p-7'>
               <div className='plane near relative w-full max-w-[576px]'>
-                <Image
+                <SkeletonImage
                   src={SentimentCard}
                   alt='The app page: a sentence about Monday traffic is labeled negative'
                   sizes='(min-width: 640px) 576px, 90vw'
@@ -113,16 +114,17 @@ export default function AI() {
           </article>
 
           <article
+            id='lr-visualizer'
             data-anim=''
             style={{ "--i": 1 } as CSSProperties}
-            className={`${smallCard} bg-night-card text-white`}>
+            className={`${smallCard} scroll-mt-24 bg-night-card text-white`}>
             <div className='flex h-[300px] items-center justify-center bg-white p-[22px]'>
               <div className='plane near flex h-full items-center'>
-                <Image
+                <SkeletonImage
                   src={RegressionCard}
                   alt='The visualizer page: a scatter plot with a fitted line and the equation y = 0.83x + 27.3'
                   sizes='221px'
-                  className='plot max-h-full w-auto'
+                  className='plot h-full w-auto'
                 />
               </div>
             </div>
@@ -147,16 +149,17 @@ export default function AI() {
           </article>
 
           <article
+            id='digits-classification'
             data-anim=''
             style={{ "--i": 2 } as CSSProperties}
-            className={`${smallCard} bg-night-card text-white shadow-[0_0_0_1px_#2c2c2e]`}>
+            className={`${smallCard} scroll-mt-24 bg-night-card text-white shadow-[0_0_0_1px_#2c2c2e]`}>
             <div className='flex h-[300px] items-center justify-center bg-black p-[22px]'>
               <div className='plane near relative flex size-full items-center justify-center'>
-                <Image
+                <SkeletonImage
                   src={DigitsCard}
                   alt='A handwritten digit 5 drawn in white'
                   sizes='256px'
-                  className='max-h-full w-auto'
+                  className='h-full w-auto'
                 />
                 {/* Follows the pen, in percent of the picture. See motion.css. */}
                 <svg

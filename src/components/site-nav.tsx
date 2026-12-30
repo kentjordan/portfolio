@@ -20,12 +20,16 @@ export function FloatingNav({ children }: { children: ReactNode }) {
   );
 }
 
-/** Every page's bar but the home page's: one link, back to the home page. */
-export function PageNav() {
+/**
+ * Every page's bar but the home page's: one link, back to the home page.
+ * `backTo` is the id of the card or certificate there that leads to this page, so
+ * the visitor lands where they left off.
+ */
+export function PageNav({ backTo }: { backTo?: string }) {
   return (
     <FloatingNav>
       <Link
-        href='/'
+        href={backTo ? `/#${backTo}` : "/"}
         data-tone='dark'
         className='glass flex h-[54px] items-center gap-2.5 rounded-full pl-4 pr-6'>
         <GlassSurface />

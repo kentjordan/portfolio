@@ -21,7 +21,7 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 
 ## Overview
 
-- One long home page (hero, skills, recent work, AI and machine learning, experience, about, contact), a page for each of the 14 projects, and four certificate and award pages.
+- One long home page (hero, skills, recent work, AI and machine learning, certificates and awards, experience, about, contact), a page for each of the 14 projects, and a page for each of the eight certificates and awards with a picture.
 - **No backend.** There are no API routes, database, CMS, server actions or environment variables. All content is in the source, so changing it means editing code and redeploying.
 - **Every page is static.** They're all prerendered by `npm run build`. Only seven small pieces run in the browser: the home page's bar, the glass behind every bar, the scroll trigger for animations, the Copy email button, the Listen button and the two demos.
 - Deployed on Vercel, with Node.js pinned to 24.x.
@@ -76,7 +76,7 @@ src/
 │   └── not-found.tsx           The 404 page
 ├── components/
 │   ├── home-nav.tsx            The home page's floating bar, with the marker that follows the section being read (browser)
-│   ├── site-nav.tsx            PageNav, every other page's bar (one link back to the home page), and the parts both bars share
+│   ├── site-nav.tsx            PageNav, every other page's bar (one link back to where the page is listed on the home page), and the parts both bars share
 │   ├── logo.tsx                The KJ mark, shown in both bars
 │   ├── json-ld.tsx             Puts structured data in a page
 │   ├── glass-surface.tsx       The glass behind a bar: bends the page at its edges, and switches between light and dark (browser)
@@ -86,6 +86,7 @@ src/
 │   ├── page-footer.tsx         The end of every other page: a large link to the next thing to see
 │   ├── copy-email.tsx          Copy email button (browser)
 │   ├── listen-button.tsx       Plays the recording (browser)
+│   ├── skeleton-image.tsx      next/image with a gray skeleton until the picture loads. Every picture uses it. (browser)
 │   ├── phone-frame.tsx         A phone drawn around an app screenshot
 │   ├── home/                   One component per home-page section, plus project-link.tsx ("View the project")
 │   ├── demos/                  gradient-descent.tsx and binary-search.tsx (browser), and the panel they share
@@ -117,7 +118,7 @@ src/
 | --- | --- | --- | --- |
 | `/` | [src/app/page.tsx](src/app/page.tsx) | Home page | The logo in the bar on every other page |
 | `/works/[id]` | [src/app/works/[id]/page.tsx](src/app/works/[id]/page.tsx) | One project | The home page, and "Next project" on the page before it |
-| `/certs/[field]` | [src/app/certs/[field]/page.tsx](src/app/certs/[field]/page.tsx) | One set of certificates or awards | The Experience section |
+| `/certs/[field]` | [src/app/certs/[field]/page.tsx](src/app/certs/[field]/page.tsx) | One certificate or award | The Certificates and awards section |
 
 Both dynamic routes set `dynamicParams = false` and list their pages in `generateStaticParams`, so an unknown id returns a real 404 with the page from `not-found.tsx`. `next start` logs `NoFallbackError` when that happens. That's Next.js's own message, not a fault.
 
@@ -143,7 +144,8 @@ The last three are temporary so those addresses can become real pages later. Bro
 | (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it |
 | `#work` | `home/work.tsx` | Cards for Pahapos, wolab, Kleener and CLIEMB, then the More projects list |
 | `#ai` | `home/ai.tsx` | LaSearch AI, Sentiment Analysis, donut counting, Linear Regression Visualizer, Digits Classification |
-| `#experience` | `home/experience.tsx` | Work, education, awards and certificates |
+| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans. It has no link in the bar, which is full on phones. |
+| `#experience` | `home/experience.tsx` | Work and education |
 | `#about` | `home/about.tsx` | How Kent works, and the Listen button |
 | `#contact` | `contact-footer.tsx` | Email address, Copy email, social links |
 
@@ -175,7 +177,13 @@ Projects appear in this order. "Next project" follows it and wraps around.
 | `ml` | Machine Learning Specialization | The specialization and its three courses |
 | `math-ml-ds` | Linear Algebra for Machine Learning and Data Science | One course |
 | `nlp` | NLP with Classification and Vector Spaces | One course |
-| `others` | Awards | Best Thesis, 1st Runner-Up at Code Fest, 3rd Prize in "The Matrix" |
+| `best-thesis` | Best Thesis, LaSearch AI | The award |
+| `code-fest` | 1st Runner-Up, Code Fest | The award |
+| `the-matrix` | 3rd Prize, “The Matrix” Coding Game | The award |
+| `neo4j-fundamentals` | Neo4j Fundamentals | One course, with a link to verify it |
+| `neo4j-graph-data-science` | Introduction to Neo4j Graph Data Science | One course, with a link to verify it |
+
+"Next certificate" follows this order and wraps around. The awards used to share `/certs/others`, which now redirects to the home page's section.
 
 ## Content model
 
@@ -193,7 +201,7 @@ The home page's cards and its More projects list are written by hand in `work.ts
 
 ### Certificates
 
-`src/models/certificates.ts` lists each page's title, introduction and scans. Titles, issuers and dates are the ones printed on the certificates. The Experience section has its own short list, where a certificate with a `field` links to its page.
+`src/models/certificates.ts` lists each page's title, introduction and scans. Titles, issuers and dates are the ones printed on the certificates. The home page's Certificates and awards section has its own short list, where a certificate with a `field` shows the first scan from that page and links to it. `award` trims the picture a little, so the awards' row lines up.
 
 ### Naming clients
 
@@ -224,16 +232,16 @@ Don't name the end clients of WrkPod, Stoop Studios or Kent's freelance work unl
    },
    ```
 
-3. Link to it from the home page: add a row to `moreProjects` in `home/work.tsx`, or a card.
+3. Link to it from the home page: add a row to `moreProjects` in `home/work.tsx`, or a card. Give a card the project's `id` as its own `id`, because the project page's back button goes to `/#<id>`.
 4. Open `/works/my-app` to check it.
 
 ### Add a certificate
 
 1. Put the scan in `src/assets/certificates/`.
-2. Add it to a page's `scans` in `src/models/certificates.ts`, or add a new page there.
-3. In `certificates` at the top of `home/experience.tsx`, add the certificate, or give an existing one its page's `field` so it becomes a link.
+2. Add it to a page's `scans` in `src/models/certificates.ts`, or add a new page there. If the issuer has a page that proves it, put its address in `verify`.
+3. In `certificates` at the top of `home/certificates.tsx`, add the certificate, or give an existing one its page's `field` so it shows the picture and becomes a link.
 
-The Databricks and Neo4j certificates are plain text because the repo has no scans of them.
+The Databricks certificate is plain text because the repo has no picture of it.
 
 ### Edit other content
 
@@ -243,7 +251,8 @@ The Databricks and Neo4j certificates are plain text because the repo has no sca
 | Portrait | `src/assets/work/portrait.webp`, a cleaned-up cutout of `src/assets/me.png`. The link preview uses the original. |
 | Phone screenshots | `app-*.webp` in `src/assets/work/pahapos/` and `cliemb/`. Every one gets the same iOS status bar, drawn on: 9:41, full signal, Wi-Fi and battery. The Pahapos screens are cut from the captures in the Pahapos marketing project. |
 | Services and technologies | `src/components/home/intro.tsx` |
-| Jobs, education and awards | `src/components/home/experience.tsx` |
+| Jobs and education | `src/components/home/experience.tsx` |
+| Certificates and awards | `src/components/home/certificates.tsx` |
 | About text | `src/components/home/about.tsx` |
 | Recording | `src/assets/who-am-i.mp3`. Replace the file to change it; the button reads its length. It's the longer version of the About text, so the two don't need to match word for word. |
 | Email address and social links | `src/lib/contact.ts` |
@@ -260,6 +269,15 @@ The Databricks and Neo4j certificates are plain text because the repo has no sca
 - **Shared classes** in `globals.css`: `.btn` (pill buttons), `.card-link` (44px-tall text links), `.hit` (a 44px tap area around a short link), `.glass` (the bars, see [Glass](#glass)), `.phones` (the overlapping phones), `.row` (an Experience row).
 - **Focus ring.** Links and controls show a ring in `--focus`. Set that variable on a colored card where the default blue wouldn't show.
 - **Loading bar.** For navigation in code, use `useRouter` from `nextjs-toploader/app`, because the one from `next/navigation` doesn't start the bar. `<Link>` and `<a>` need nothing.
+
+### Skeletons
+
+Use `SkeletonImage` instead of `next/image` for every picture. It takes the same props, and shows a gray skeleton with a light passing over it until the picture loads or fails. With reduced motion the skeleton is still.
+
+- The skeleton is the background of the `<img>`, set by `[data-loading]` in `globals.css`, so the `<img>` needs a size before its picture arrives. `w-full`, or `h-full w-auto` in a box with a set height, both work. `max-h-full w-auto` doesn't: it's 0 by 0 until the picture loads.
+- The light moves inside the SVG, not with `animation`, because many pictures already use that for their own motion.
+- The hero's skeleton is the outline of the portrait. If you change the portrait, redraw the path in `globals.css`.
+- Mark anything drawn over a picture `aria-hidden` and put it after the picture. It stays hidden until the picture is there.
 
 ### Glass
 

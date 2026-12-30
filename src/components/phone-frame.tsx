@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SkeletonImage from "@/components/skeleton-image";
 import type { Picture } from "@/types/projects";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ export default function PhoneFrame({
         "rounded-[46px] bg-device p-2.5 shadow-[inset_0_0_0_1px_#4a4a4d]",
         className,
       )}>
-      <Image
+      <SkeletonImage
         src={screen.src}
         alt={screen.alt}
         sizes={sizes}

@@ -3,6 +3,7 @@ import ContactFooter from "@/components/contact-footer";
 import HomeNav from "@/components/home-nav";
 import About from "@/components/home/about";
 import AI from "@/components/home/ai";
+import Certificates from "@/components/home/certificates";
 import Experience from "@/components/home/experience";
 import Hero from "@/components/home/hero";
 import Intro from "@/components/home/intro";
@@ -23,6 +24,7 @@ export default function Home() {
         <Intro />
         <Work />
         <AI />
+        <Certificates />
         <Experience />
         <About />
       </main>

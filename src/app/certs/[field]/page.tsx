@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/json-ld";
 import PageFooter from "@/components/page-footer";
 import { PageNav } from "@/components/site-nav";
+import SkeletonImage from "@/components/skeleton-image";
 import { pageData } from "@/lib/structured-data";
 import { certificatePages } from "@/models/certificates";
 
@@ -35,7 +35,11 @@ export default async function CertificatesPage({ params }: Props) {
   const page = await findPage(params);
   if (!page) notFound();
 
-  const { title, lead, scans } = page;
+  const { title, lead, scans, verify } = page;
+  const next =
+    certificatePages[
+      (certificatePages.indexOf(page) + 1) % certificatePages.length
+    ];
   // A page with one certificate doesn't repeat its title under the scan.
   const single = scans.length === 1;
 
@@ -49,7 +53,7 @@ export default async function CertificatesPage({ params }: Props) {
           image: scans[0].src.src,
         })}
       />
-      <PageNav />
+      <PageNav backTo={page.field} />
 
       <header className='bg-black px-gutter pb-[clamp(48px,5cqw,80px)] pt-[clamp(120px,11.5cqw,180px)] text-paper'>
         <div className='mx-auto flex max-w-[1120px] flex-col gap-6'>
@@ -66,17 +70,17 @@ export default async function CertificatesPage({ params }: Props) {
 
       <main className='px-gutter py-section'>
         <ul
-          className={`mx-auto grid max-w-[1120px] gap-x-8 gap-y-14 ${
+          className={`mx-auto grid gap-x-8 gap-y-14 ${
             single
-              ? "justify-center"
-              : "grid-cols-[repeat(auto-fit,minmax(min(460px,100%),1fr))]"
+              ? "max-w-[900px]"
+              : "max-w-[1120px] grid-cols-[repeat(auto-fit,minmax(min(460px,100%),1fr))]"
           }`}>
           {scans.map((scan, i) => (
             <li
               key={scan.title}
               data-anim=''
-              className={`rise ${single ? "max-w-[900px]" : ""}`}>
-              <Image
+              className='rise'>
+              <SkeletonImage
                 src={scan.src}
                 alt={`Certificate: ${scan.title}`}
                 preload={i === 0}
@@ -90,14 +94,19 @@ export default async function CertificatesPage({ params }: Props) {
               <div className='pt-4'>
                 {!single && <h2 className='font-semibold'>{scan.title}</h2>}
                 <p className='text-muted'>{scan.detail}</p>
+                {verify && (
+                  <a href={verify} className='card-link text-link'>
+                    Verify this certificate
+                  </a>
+                )}
               </div>
             </li>
           ))}
         </ul>
       </main>
 
-      <PageFooter label='See the work behind it' href='/#ai'>
-        AI and machine learning
+      <PageFooter label='Next certificate' href={`/certs/${next.field}`}>
+        {next.title}
       </PageFooter>
     </>
   );

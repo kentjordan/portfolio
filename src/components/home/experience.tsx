@@ -1,19 +1,7 @@
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-
-/** One with a `field` links to its scan at /certs/<field>. */
-const certificates = [
-  { title: "Machine Learning Specialization", detail: "Stanford Online and DeepLearning.AI, 2024", field: "ml" },
-  { title: "Linear Algebra for Machine Learning and Data Science", detail: "DeepLearning.AI, 2024", field: "math-ml-ds" },
-  { title: "NLP with Classification and Vector Spaces", detail: "DeepLearning.AI, 2024", field: "nlp" },
-  { title: "Generative AI Fundamentals", detail: "Databricks, 2025" },
-  { title: "Neo4j Fundamentals", detail: "Neo4j GraphAcademy, 2025" },
-  { title: "Neo4j Graph Data Science", detail: "Neo4j GraphAcademy, 2025" },
-];
 
 const smallColumns =
   "grid grid-cols-[repeat(auto-fit,minmax(min(210px,100%),1fr))] gap-x-8 gap-y-4";
-const linkClass = "hit font-semibold text-link";
 
 /** A year and what happened in it. */
 function Year({ label, children }: { label: string; children: ReactNode }) {
@@ -75,14 +63,6 @@ export default function Experience() {
         </Year>
 
         <Year label='2026'>
-          <Role title='Best Thesis, LaSearch AI'>
-            <p>
-              College of Computing Studies, University of St. La Salle.{" "}
-              <Link href='/certs/others' className={linkClass}>
-                See the certificate
-              </Link>
-            </p>
-          </Role>
           <Role title='Co-founder, Pahapos'>
             <p>
               Since January 2026. I brought in co-founder Franz Dela Victoria
@@ -102,8 +82,8 @@ export default function Experience() {
           </Role>
         </Year>
 
-        <div data-anim='' className='row'>
-          <h3 className='rise plane text-title [--depth:-20px] narrow:[--depth:0px]'>Education and awards</h3>
+        <div data-anim='' className='row pb-0'>
+          <h3 className='rise plane text-title [--depth:-20px] narrow:[--depth:0px]'>Education</h3>
           <div className={smallColumns}>
             <div style={{ "--i": 1 } as CSSProperties} className='rise'>
               <h4 className='font-semibold'>University of St. La Salle</h4>
@@ -119,40 +99,7 @@ export default function Experience() {
                 and web development.
               </p>
             </div>
-            <div style={{ "--i": 3 } as CSSProperties} className='rise'>
-              <h4>
-                <Link href='/certs/others' className={linkClass}>
-                  Two coding awards, 2020
-                </Link>
-              </h4>
-              <p className='text-muted'>
-                1st Runner-Up at Code Fest, and 3rd Prize in “The Matrix” Coding
-                Game.
-              </p>
-            </div>
           </div>
-        </div>
-
-        <div data-anim='' className='row pb-0'>
-          <h3 className='rise plane text-title [--depth:-20px] narrow:[--depth:0px]'>Certificates</h3>
-          <ul className={smallColumns}>
-            {certificates.map(({ title, detail, field }, i) => (
-              <li
-                key={title}
-                style={{ "--i": i + 1 } as CSSProperties}
-                className='rise'>
-                {field ? (
-                  <Link href={`/certs/${field}`} className={linkClass}>
-                    {title}
-                  </Link>
-                ) : (
-                  <span className='font-semibold'>{title}</span>
-                )}
-                <br />
-                <span className='text-muted'>{detail}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Portrait from "@/assets/work/portrait.webp";
+import SkeletonImage from "@/components/skeleton-image";
 
 export default function Hero() {
   return (
@@ -19,7 +19,7 @@ export default function Hero() {
           stays centered on phones narrower than its smallest size. */}
       <div className='behind relative left-1/2 mt-[-3.6cqw] w-[clamp(430px,46cqw,920px)] -translate-x-1/2'>
         <div className='recede'>
-          <Image
+          <SkeletonImage
             src={Portrait}
             alt='Black and white portrait of Kent Jordan in a dark shirt, looking to the right'
             preload

@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import BinarySearch from "@/components/demos/binary-search";
 import GradientDescent from "@/components/demos/gradient-descent";
@@ -8,6 +7,7 @@ import JsonLd from "@/components/json-ld";
 import PageFooter from "@/components/page-footer";
 import PhoneFrame from "@/components/phone-frame";
 import { PageNav } from "@/components/site-nav";
+import SkeletonImage from "@/components/skeleton-image";
 import { pageData } from "@/lib/structured-data";
 import { projects } from "@/models/projects";
 import type { Project } from "@/types/projects";
@@ -40,7 +40,7 @@ function Top({ top }: { top: Project["top"] }) {
   if (top === "gradient-descent") return <GradientDescent />;
   if (top === "binary-search") return <BinarySearch />;
   return (
-    <Image
+    <SkeletonImage
       src={top.src}
       alt={top.alt}
       preload
@@ -74,7 +74,7 @@ export default async function WorkPage({ params }: Props) {
           image: picture?.src.src,
         })}
       />
-      <PageNav />
+      <PageNav backTo={project.id} />
 
       <header
         style={{ background: ground, color: ink, ["--focus" as string]: ink }}
@@ -175,7 +175,7 @@ export default async function WorkPage({ params }: Props) {
           {more && (
             <div className='grid grid-cols-[repeat(auto-fit,minmax(min(460px,100%),1fr))] gap-6'>
               {more.map(({ src, alt }) => (
-                <Image
+                <SkeletonImage
                   key={alt}
                   data-anim=''
                   src={src}

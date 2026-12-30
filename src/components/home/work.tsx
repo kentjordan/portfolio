@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import CliembEmergency from "@/assets/work/cliemb/app-emergency.webp";
 import CliembLevels from "@/assets/work/cliemb/app-levels.webp";
@@ -8,6 +7,7 @@ import PahaposHome from "@/assets/work/pahapos/app-home.webp";
 import PahaposOrder from "@/assets/work/pahapos/app-order.webp";
 import WolabDiff from "@/assets/work/wolab/diff.webp";
 import PhoneFrame from "@/components/phone-frame";
+import SkeletonImage from "@/components/skeleton-image";
 import ProjectLink from "./project-link";
 
 /** The smaller projects. One without an `id` has no page of its own. */
@@ -38,7 +38,9 @@ export default function Work() {
           Recent work
         </h2>
 
-        <article className='settle scene flex flex-wrap overflow-hidden rounded-card bg-[#d32f2f] text-white [--focus:#fff]'>
+        <article
+          id='pahapos'
+          className='settle scene scroll-mt-24 flex flex-wrap overflow-hidden rounded-card bg-[#d32f2f] text-white [--focus:#fff]'>
           <div className='flex min-w-0 flex-[1_1_440px] flex-col justify-center gap-5 px-14 py-12 narrow:px-6 narrow:py-8'>
             <h3 className='text-feature'>Pahapos</h3>
             <p className='text-[clamp(21px,1.9cqw,26px)] font-semibold leading-[1.25] tracking-[-0.02em]'>
@@ -82,7 +84,9 @@ export default function Work() {
           </div>
         </article>
 
-        <article className='settle scene flex flex-wrap overflow-hidden rounded-card bg-[#131417] text-paper'>
+        <article
+          id='wolab'
+          className='settle scene scroll-mt-24 flex flex-wrap overflow-hidden rounded-card bg-[#131417] text-paper'>
           <div className='flex min-w-0 flex-[1_1_380px] flex-col justify-center gap-[18px] py-12 pl-14 pr-10 narrow:px-6 narrow:py-8'>
             <h3 className='text-feature'>wolab</h3>
             <p className='text-[clamp(21px,1.9cqw,26px)] font-semibold leading-[1.25] tracking-[-0.02em]'>
@@ -103,7 +107,7 @@ export default function Work() {
             </div>
           </div>
           <div className='h-[clamp(230px,33cqw,480px)] min-w-0 flex-[1.7_1_480px] overflow-hidden pl-[clamp(16px,1cqw,24px)] pt-[clamp(0px,3.4cqw,48px)]'>
-            <Image
+            <SkeletonImage
               src={WolabDiff}
               alt='wolab with a notebook open and Claude Code changes shown as a diff with Accept and Revert'
               sizes='(min-width: 1000px) 820px, 95vw'
@@ -113,7 +117,9 @@ export default function Work() {
         </article>
 
         <div className='grid grid-cols-[repeat(auto-fit,minmax(min(480px,100%),1fr))] gap-5'>
-          <article className='settle scene flex flex-col overflow-hidden rounded-card bg-[#cfe2fb]'>
+          <article
+            id='kleener'
+            className='settle scene scroll-mt-24 flex flex-col overflow-hidden rounded-card bg-[#cfe2fb]'>
             <div className='flex flex-col gap-3.5 px-12 pb-8 pt-11 narrow:px-6 narrow:py-8'>
               <h3 className={smallCardTitle}>Kleener</h3>
               <p className='text-lead'>
@@ -137,7 +143,7 @@ export default function Work() {
               <div
                 data-anim=''
                 className='from-below plane relative h-[calc(100%+40px)] overflow-hidden rounded-tl-[14px] [--depth:36px]'>
-                <Image
+                <SkeletonImage
                   src={KleenerCleanup}
                   alt='Kleener Smart Cleanup showing 5.1 gigabytes of space to recover'
                   sizes='(min-width: 1040px) 610px, 95vw'
@@ -151,7 +157,9 @@ export default function Work() {
             </div>
           </article>
 
-          <article className='settle scene flex flex-col overflow-hidden rounded-card bg-white'>
+          <article
+            id='cliemb'
+            className='settle scene scroll-mt-24 flex flex-col overflow-hidden rounded-card bg-white'>
             <div className='flex flex-col gap-3.5 px-12 pb-8 pt-11 narrow:px-6 narrow:py-8'>
               <h3 className={smallCardTitle}>CLIEMB</h3>
               <p className='text-lead'>
@@ -177,7 +185,7 @@ export default function Work() {
                 <div
                   data-anim=''
                   className='relative h-[360px] overflow-hidden rounded-t-[38px] bg-white'>
-                  <Image
+                  <SkeletonImage
                     src={CliembEmergency}
                     alt='CLIEMB app screen with one large red emergency button'
                     sizes='262px'
@@ -196,7 +204,7 @@ export default function Work() {
               </div>
               <div className='from-below plane mt-11 w-[262px] flex-none rounded-t-[46px] [--depth:42px] [--travel:200px] bg-device px-2.5 pt-2.5'>
                 <div className='h-[330px] overflow-hidden rounded-t-[36px]'>
-                  <Image
+                  <SkeletonImage
                     src={CliembLevels}
                     alt='CLIEMB app screen listing emergency levels'
                     sizes='242px'
@@ -216,8 +224,9 @@ export default function Work() {
             {moreProjects.map(({ id, name, year, text }, i) => (
               <li
                 key={name}
+                id={id}
                 style={{ "--i": i } as CSSProperties}
-                className='rise relative border-t border-rule-soft py-3.5'>
+                className='rise relative scroll-mt-[40vh] border-t border-rule-soft py-3.5'>
                 <div className='flex justify-between gap-4'>
                   {id ? (
                     <Link

@@ -76,6 +76,32 @@
   }
 
   /*
+   * A picture that hasn't loaded yet, from skeleton-image.tsx. The gray is see-
+   * through, so it suits light and dark cards. The light that passes over it
+   * moves inside the SVG, because many pictures already use `animation`.
+   */
+  [data-loading] {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientTransform='translate(-1)'%3E%3Cstop stop-color='%23787880' stop-opacity='.3'/%3E%3Cstop offset='.5' stop-color='%23787880' stop-opacity='.12'/%3E%3Cstop offset='1' stop-color='%23787880' stop-opacity='.3'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 0h100v100H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+  /* What's drawn over a picture, like CLIEMB's rings, waits for it. */
+  [data-loading] ~ [aria-hidden] {
+    visibility: hidden;
+  }
+  /* The hero's portrait is cut out, so its skeleton has the same outline. It's
+     solid, because the name is behind it. */
+  .hero-portrait[data-loading] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 92' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientTransform='translate(-1)'%3E%3Cstop stop-color='%232c2c2e'/%3E%3Cstop offset='.5' stop-color='%23454548'/%3E%3Cstop offset='1' stop-color='%232c2c2e'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M57.5 1Q52 1 46.5 3.5Q41 6 39 8.5Q37 11 37 13.5Q37 16 37 18.5Q37 21 37 23.5Q37 26 38 28.5Q39 31 40 33.5Q41 36 41.5 38.5Q42 41 42.5 43.5Q43 46 41.5 48.5Q40 51 37 53.5Q34 56 27.5 58.5Q21 61 16.5 63.5Q12 66 10.5 68.5Q9 71 8 73.5Q7 76 6.5 78.5Q6 81 5 83.5Q4 86 3 88.5L2 92L106 92L105.5 88.5Q104 86 103 83.5Q102 81 101.5 78.5Q101 76 99.5 73.5Q98 71 96.5 68.5Q95 66 91 63.5Q87 61 79 58.5Q71 56 70 53.5Q69 51 69 48.5Q69 46 70.5 43.5Q72 41 73 38.5Q74 36 74 33.5Q74 31 73.5 28.5Q73 26 73.5 23.5Q74 21 73 18.5Q72 16 71 13.5Q70 11 70 8.5Q70 6 66.5 3.5Q63 1 57.5 1Z'/%3E%3C/svg%3E");
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-loading] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientTransform='translate(-1)'%3E%3Cstop stop-color='%23787880' stop-opacity='.3'/%3E%3Cstop offset='.5' stop-color='%23787880' stop-opacity='.12'/%3E%3Cstop offset='1' stop-color='%23787880' stop-opacity='.3'/%3E%3CanimateTransform attributeName='gradientTransform' type='translate' values='-1;1' dur='1.6s' repeatCount='indefinite'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M0 0h100v100H0z'/%3E%3C/svg%3E");
+    }
+    .hero-portrait[data-loading] {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 92' preserveAspectRatio='none'%3E%3ClinearGradient id='g' gradientTransform='translate(-1)'%3E%3Cstop stop-color='%232c2c2e'/%3E%3Cstop offset='.5' stop-color='%23454548'/%3E%3Cstop offset='1' stop-color='%232c2c2e'/%3E%3CanimateTransform attributeName='gradientTransform' type='translate' values='-1;1' dur='1.6s' repeatCount='indefinite'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' d='M57.5 1Q52 1 46.5 3.5Q41 6 39 8.5Q37 11 37 13.5Q37 16 37 18.5Q37 21 37 23.5Q37 26 38 28.5Q39 31 40 33.5Q41 36 41.5 38.5Q42 41 42.5 43.5Q43 46 41.5 48.5Q40 51 37 53.5Q34 56 27.5 58.5Q21 61 16.5 63.5Q12 66 10.5 68.5Q9 71 8 73.5Q7 76 6.5 78.5Q6 81 5 83.5Q4 86 3 88.5L2 92L106 92L105.5 88.5Q104 86 103 83.5Q102 81 101.5 78.5Q101 76 99.5 73.5Q98 71 96.5 68.5Q95 66 91 63.5Q87 61 79 58.5Q71 56 70 53.5Q69 51 69 48.5Q69 46 70.5 43.5Q72 41 73 38.5Q74 36 74 33.5Q74 31 73.5 28.5Q73 26 73.5 23.5Q74 21 73 18.5Q72 16 71 13.5Q70 11 70 8.5Q70 6 66.5 3.5Q63 1 57.5 1Z'/%3E%3C/svg%3E");
+    }
+  }
+
+  /*
    * Liquid glass, for the floating bars. The element holds the colors, and
    * glass-surface.tsx puts the glass behind its content and sets data-tone.
    */
