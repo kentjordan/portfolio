@@ -65,7 +65,7 @@ src/
 │   ├── layout.tsx              Root layout: font, loading bar, the page container, site title and link-preview metadata
 │   ├── globals.css             Tailwind layers, shared classes (.btn, .glass, .hit…), container queries
 │   ├── motion.css              Every animation, and what reduced motion turns off
-│   ├── opengraph-image.tsx     The link-preview image: "Kent John B. Jordan" in white on black
+│   ├── opengraph-image.tsx     The link-preview image: the portrait, with "Kent John B. Jordan" below it
 │   ├── page.tsx                /              home page
 │   ├── works/[id]/page.tsx     /works/:id     project page
 │   ├── certs/[field]/page.tsx  /certs/:field  certificate and award scans
@@ -229,7 +229,7 @@ The Databricks and Neo4j certificates are plain text because the repo has no sca
 | What | Where |
 | --- | --- |
 | Name and introduction | `src/components/home/hero.tsx` |
-| Portrait | `src/assets/work/portrait.webp`, a cleaned-up cutout of `src/assets/me.png` |
+| Portrait | `src/assets/work/portrait.webp`, a cleaned-up cutout of `src/assets/me.png`. The link preview uses the original. |
 | Services and technologies | `src/components/home/intro.tsx` |
 | Jobs, education and awards | `src/components/home/experience.tsx` |
 | About text | `src/components/home/about.tsx` |
@@ -237,7 +237,7 @@ The Databricks and Neo4j certificates are plain text because the repo has no sca
 | Email address and social links | `src/lib/contact.ts` |
 | Links in the bar | `links` in `src/components/home-nav.tsx`. Each needs a section with the same `id`, with `pt-anchor` so its heading clears the bar. |
 | Site title and description | `metadata` in `src/app/layout.tsx` |
-| Link preview | The image is `src/app/opengraph-image.tsx`; its title is `openGraph.title` in `src/app/layout.tsx`. Image addresses use Vercel's production domain on deploy, so `metadataBase` isn't set, and the build warning about it only matters locally. Facebook caches previews: after a deploy, paste the address into the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again". |
+| Link preview | The image is `src/app/opengraph-image.tsx`; its title is `openGraph.title` in `src/app/layout.tsx`. Social networks load the image from the address in `metadataBase`, in the same file. If the site moves to another domain, change it there, or previews lose their image. Facebook caches previews: after a deploy, paste the address into the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again". |
 
 ## Styling
 
@@ -294,4 +294,4 @@ No environment variables are read anywhere, so there's no `.env` file to set up.
 - **`npm run lint` is broken** (see [Getting started](#getting-started)), and `eslint-config-next` is still on 14.0.2. Pointing the script at `eslint src --ext .ts,.tsx` fixes the command.
 - **`package.json` lists React 18** and `@types/react` 18, but the App Router runs the React 19 canary bundled with Next.js.
 - **`README.md` is still the create-next-app boilerplate.**
-- **Unused files.** The original screenshots and logos directly under `src/assets/` and in its older project folders aren't imported, but they're the sources for `src/assets/work/`, so they were kept. `public/next.svg` and `public/vercel.svg` are leftovers from the starter template. None of these are sent to visitors unless someone opens the two SVGs directly.
+- **Unused files.** The original screenshots and logos directly under `src/assets/` and in its older project folders aren't used (except `me.png`, in the link preview), but they're the sources for `src/assets/work/`, so they were kept. `public/next.svg` and `public/vercel.svg` are leftovers from the starter template. None of these are sent to visitors unless someone opens the two SVGs directly.

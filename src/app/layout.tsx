@@ -14,6 +14,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // The address people share. Link previews load their image from here, so it
+  // has to be one that works.
+  metadataBase: new URL("https://kjordan.vercel.app"),
   title: { default: "Kent Jordan", template: "%s | Kent Jordan" },
   description:
     "Kent John Jordan, a full-stack developer and AI engineer turning ideas into software customers love.",
