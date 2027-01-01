@@ -11,7 +11,7 @@ const summary =
  */
 export default function About() {
   return (
-    <section id='about' className='deck bg-paper px-gutter pb-section pt-anchor'>
+    <section id='about' className='deck px-gutter pb-section pt-anchor'>
       <div className='under mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-[72px] gap-y-9'>
         <h2
           data-anim=''

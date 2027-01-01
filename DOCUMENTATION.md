@@ -21,9 +21,9 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 
 ## Overview
 
-- One long home page (hero, skills, recent work, AI and machine learning, certificates and awards, experience, about, contact), a page for each of the 15 projects, and a page for each of the eight certificates and awards with a picture.
+- One long home page (hero, skills, featured work with the Machine Learning and Applied AI/ML groups, certificates and awards, experience, about, contact), a page for each of the 21 projects, and a page for each of the eight certificates and awards with a picture.
 - **No backend.** There are no API routes, database, CMS, server actions or environment variables. All content is in the source, so changing it means editing code and redeploying.
-- **Every page is static.** They're all prerendered by `npm run build`. Only nine small pieces run in the browser: the home page's bar and its phone menu, the glass behind every bar, the loading skeletons, the scroll trigger for animations, the Copy email button, the Listen button and the two demos.
+- **Every page is static.** They're all prerendered by `npm run build`. Only nine small pieces run in the browser: the hero's Liquid Chrome background, the home page's bar and its phone menu, the glass behind every bar, the loading skeletons, the scroll trigger for animations, the Copy email button, the Listen button and the binary search demo.
 - Deployed on Vercel, with Node.js pinned to 24.x.
 
 ### Tech stack
@@ -67,7 +67,7 @@ src/
 │   ├── layout.tsx              Root layout: font, loading bar, the page container, site title and link-preview metadata
 │   ├── globals.css             Tailwind layers, shared classes (.btn, .glass, .hit…), container queries
 │   ├── motion.css              Every animation, and what reduced motion turns off
-│   ├── opengraph-image.tsx     The link-preview image: the portrait, with "Kent John B. Jordan" below it
+│   ├── opengraph-image.tsx     The link-preview image: the portrait, with "Kent John Jordan" below it
 │   ├── favicon.ico, icon.svg, apple-icon.png   The logo in browser tabs, search results and on phones
 │   ├── robots.ts, sitemap.ts   /robots.txt and /sitemap.xml
 │   ├── page.tsx                /              home page
@@ -81,6 +81,7 @@ src/
 │   ├── logo.tsx                The KJ mark, shown in both bars
 │   ├── json-ld.tsx             Puts structured data in a page
 │   ├── glass-surface.tsx       The glass behind a bar: bends the page at its edges, and switches between light and dark (browser)
+│   ├── liquid-chrome.tsx       The moving metal behind the hero, from React Bits, with its license beside it (browser)
 │   ├── scroll-motion.tsx       Starts each animation when it scrolls into view (browser)
 │   ├── lit-words.tsx           Text whose words light up as it scrolls in
 │   ├── contact-footer.tsx      The end of the home page: email address and social links
@@ -89,13 +90,15 @@ src/
 │   ├── listen-button.tsx       Plays the recording (browser)
 │   ├── skeleton-image.tsx      next/image with a gray skeleton until the picture loads. Every picture uses it. (browser)
 │   ├── phone-frame.tsx         A phone drawn around an app screenshot
-│   ├── home/                   One component per home-page section, plus project-link.tsx ("View the project")
-│   ├── demos/                  gradient-descent.tsx and binary-search.tsx (browser), and the panel they share
-│   └── illustrations/          Drawings for work with no screenshots: donuts
+│   ├── python-code.tsx         Python code with colors, on project pages
+│   ├── home/                   One component per home-page section, plus ai.tsx (two groups inside Work), card-styles.ts (what its cards share with Work's) and project-link.tsx ("View the project")
+│   ├── demos/                  binary-search.tsx (browser), and the panel it sits in
+│   └── illustrations/          Pictures for work with no screenshots: donuts, and line-chart.tsx (a small chart of a model's real output)
 ├── models/                     Content data, as plain arrays
 │   ├── projects.ts             Every project with a page
+│   ├── ml-from-scratch-code.ts The code shown on the Machine Learning from Scratch page
 │   └── certificates.ts         Every certificate page and its scans
-├── types/projects.d.ts         Project, Picture
+├── types/projects.d.ts         Project, Picture, Code
 ├── lib/
 │   ├── contact.ts              Email address and social links
 │   ├── site.ts                 The site's address
@@ -141,11 +144,12 @@ The last three are temporary so those addresses can become real pages later. Bro
 
 | Anchor | Component | Content |
 | --- | --- | --- |
-| `#top` | `home/hero.tsx` | Name, portrait, one-sentence introduction. The name sinks behind the portrait as the page scrolls. |
+| `#top` | `home/hero.tsx` | Name, portrait, one-sentence introduction, over Liquid Chrome. The name sinks behind the portrait as the page scrolls. |
 | (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it |
-| `#work` | `home/work.tsx` | Cards for Pahapos, wolab, Kleener and CLIEMB, then the More projects list |
-| `#ai` | `home/ai.tsx` | LaSearch AI, Sentiment Analysis, donut counting, Linear Regression Visualizer, Digits Classification |
-| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans. It's in the phone menu, but not in the bar on wider screens. |
+| `#work` | `home/work.tsx` | Featured work: Pahapos, LaSearch AI, wolab and Kleener in two columns, CLIEMB, Sent and COVID 19 Data Tracker in three, then the two groups below and the More projects list |
+| `#machine-learning` | `home/ai.tsx` | Machine Learning, a group inside `#work`, in two rows of three: Digits Classification, Linear Regression Visualizer, ASL Letter Recognition; then Stock Price Forecasting, Autoencoders, Machine Learning from Scratch |
+| `#applied-ai` | `home/ai.tsx` | Applied AI/ML, a group inside `#work`, in two rows of two: Sentiment Analysis and Legality; then donut counting and ScanDish. LaSearch AI is with the two-column cards above instead. |
+| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans, in three groups: Machine learning, Awards, and Graph data and generative AI. It's in the phone menu, but not in the bar on wider screens. |
 | `#experience` | `home/experience.tsx` | Work and education |
 | `#about` | `home/about.tsx` | How Kent works, and the Listen button |
 | `#contact` | `contact-footer.tsx` | Email address, Copy email, social links |
@@ -168,9 +172,15 @@ Projects appear in this order. "Next project" follows it and wraps around.
 | `calculator` | Calculator | Yes |
 | `covid-tracker` | COVID 19 Data Tracker | None: an Android app |
 | `lasearch` | LaSearch AI | None |
-| `sentiment-analysis` | Sentiment Analysis | Yes |
-| `lr-visualizer` | Linear Regression Visualizer | Yes |
 | `digits-classification` | Digits Classification | Yes |
+| `lr-visualizer` | Linear Regression Visualizer | Yes |
+| `asl-recognition` | ASL Letter Recognition | GitHub |
+| `stock-forecasting` | Stock Price Forecasting | GitHub |
+| `autoencoders` | Autoencoders | GitHub |
+| `ml-from-scratch` | Machine Learning from Scratch | GitHub |
+| `sentiment-analysis` | Sentiment Analysis | Yes |
+| `legality` | Legality | Website, and its AI agent on GitHub |
+| `scandish` | ScanDish | GitHub: the app and its API |
 
 ### `/certs/[field]` — certificates and awards
 
@@ -194,16 +204,32 @@ Projects appear in this order. "Next project" follows it and wraps around.
 `src/models/projects.ts` is an array of `Project` objects. Each field is described in [src/types/projects.d.ts](src/types/projects.d.ts). The ones that need care:
 
 - **`id`** is the address. Changing one breaks links people have already shared.
-- **`title`** is the page's title in browser tabs and search results: the name, then what it is. Google cuts titles at about 60 letters, and " | Kent Jordan" takes 14.
+- **`title`** is the page's title in browser tabs and search results: the name, then what it is. Google cuts titles at about 60 letters, and " | Kent John Jordan" takes 19.
 - **`ground`** and **`ink`** are the page's top color and its text color. Keep at least 4.5:1 contrast between them.
-- **`top`** is the large picture, or `"gradient-descent"` or `"binary-search"` to show that demo instead.
-- **`quote`** is a client's testimonial, word for word. Don't shorten or correct it here. The home page's CLIEMB card shows one sentence of its quote.
+- **`top`** is the large picture, or `"binary-search"` to show that demo instead.
+- **`panel`**, on a picture, is for one too small to fill the page: it sits on a panel of that `color`, no wider than `width` pixels.
+- **`code`** is Python to read on the page, each part with a link to its notebook. The first part starts open. The code in `ml-from-scratch-code.ts` is copied from the notebooks as it is, so if a notebook changes, copy it again instead of fixing it here.
+- **`quote`** is a client's testimonial, word for word. Don't shorten or correct it here. It shows on the project's page only.
 
 The home page's cards and its More projects list are written by hand in `work.tsx` and `ai.tsx`. A new project doesn't appear there on its own.
 
+#### AI and machine learning projects
+
+The small cards are `machineLearning` and `applied` in `home/ai.tsx`, and the pages are in `projects.ts` like any other. Except for the donuts, which are an illustration, every picture is something the project really made. All but the visualizer came from Kent's GitHub in January 2027. The notebook pictures are from [nbviewer](https://nbviewer.org), which shows each notebook as it was saved.
+
+| Project | Pictures |
+| --- | --- |
+| Legality | The middle phone of `phones.png`, the prototype picture on [legality-ai.vercel.app](https://legality-ai.vercel.app). Its clock was changed from 12:30 to 9:41. The two phones beside it are left out because they hold filler text. Its page opens with the top of the site, and ends with two of its sections, captured in January 2027. |
+| Stock Price Forecasting | The last chart in `rnn-stock-market.ipynb`: its own two lines, with larger labels around them. The dates are the days being predicted, which the notebook draws 29 trading days early. Don't replace it with a new run without saying so: six reruns all came out closer to the real price than this one. Its page also shows the notebook's price chart and the code for the model. |
+| ASL Letter Recognition | `L_test.jpg` from the [ASL Alphabet](https://www.kaggle.com/datasets/grassknoted/asl-alphabet) dataset by Akash (GPL 2), with its blue border cut off, and the answer that the repo's `dev.pt` gives for it. Its page shows all 28 test photos with the model's answers, 26 of them right, from running `dev.pt` the way `api.py` does. It also shows the training code and the end of the training log in `dev.ipynb`. |
+| Autoencoders | The model's last output in `cnn-autoencoder.ipynb`, without the chart's axes. Its page also shows the network's layers and the training code. |
+| Machine Learning from Scratch | Drawn by `line-chart.tsx` from `logisticCost` in `home/ai.tsx`, the costs printed in `logistic_regression.ipynb`, one every 100 iterations. Its page also shows the data and the line from `linear_regression.ipynb`, drawn again at a larger size. |
+| Linear Regression Visualizer | Its page shows the live app, captured in January 2027 with the points from Kent's two original screenshots in `src/assets/lr-visualizer/`. The lines came out the same, to within 0.01 in slope. |
+| ScanDish | Screens captured from a web build of the app, with an iOS status bar added. The home and recipe screens come from a copy that skips signing in, because the app's Supabase project is gone. **The recipe is a sample**, written by Claude in January 2027 because no real one was saved; replace it if Kent finds one. The photo is [Chicken adobo](https://commons.wikimedia.org/wiki/File:Chicken_adobo.jpg) by dbgg1979 (CC BY 2.0), so keep its credit on the page. The logo is by Gian Aibo Chua Boyero, who is credited on the page. The cover, `cover.webp`, puts the logo beside a camera and the recipe screen. The home page's card shows the same cover in two pieces, `logo.webp` and `card-phones.webp`. The camera is a drawing of the iPhone's own, set to square, which is what the app opens to take a photo. Both phones show the same shot: the recipe screen crops the camera's photo to its middle, as the app does. If you change one, remake all of them. The training code and log are from `test.ipynb` in the API's repo. Don't show that notebook's score of 1.0: it was measured on the same photos that the model learned from. |
+
 ### Certificates
 
-`src/models/certificates.ts` lists each page's title, introduction and scans. Titles, issuers and dates are the ones printed on the certificates. The home page's Certificates and awards section has its own short list, where a certificate with a `field` shows the first scan from that page and links to it. `award` trims the picture a little, so the awards' row lines up.
+`src/models/certificates.ts` lists each page's title, introduction and scans. Titles, issuers and dates are the ones printed on the certificates. The home page's Certificates and awards section has its own short list, in `groups`, where a certificate with a `field` shows the first scan from that page and links to it. Each group is one row, and its `shape` is the proportions of its pictures. It trims the awards' scans a little, so the text under them lines up.
 
 ### Naming clients
 
@@ -241,9 +267,9 @@ Don't name the end clients of WrkPod, Stoop Studios or Kent's freelance work unl
 
 1. Put the scan in `src/assets/certificates/`.
 2. Add it to a page's `scans` in `src/models/certificates.ts`, or add a new page there. If the issuer has a page that proves it, put its address in `verify`.
-3. In `certificates` at the top of `home/certificates.tsx`, add the certificate, or give an existing one its page's `field` so it shows the picture and becomes a link.
+3. In `groups` at the top of `home/certificates.tsx`, add the certificate to a group, or give an existing one its page's `field` so it shows the picture and becomes a link.
 
-The Databricks certificate is plain text because the repo has no picture of it.
+The Databricks certificate shows the issuer's name instead of a picture, and isn't a link, because the repo has no picture of it.
 
 ### Edit other content
 
@@ -251,7 +277,7 @@ The Databricks certificate is plain text because the repo has no picture of it.
 | --- | --- |
 | Name and introduction | `src/components/home/hero.tsx` |
 | Portrait | `src/assets/work/portrait.webp`, a cleaned-up cutout of `src/assets/me.png`. The link preview uses the original. |
-| Phone screenshots | `app-*.webp` in `src/assets/work/pahapos/` and `cliemb/`. Every one gets the same iOS status bar, drawn on: 9:41, full signal, Wi-Fi and battery. The Pahapos screens are cut from the captures in the Pahapos marketing project. |
+| Phone screenshots | `app-*.webp` in `src/assets/work/pahapos/`, `cliemb/` and `covid-tracker/`. Every one gets the same iOS status bar, drawn on: 9:41, full signal, Wi-Fi and battery. The Pahapos screens are cut from the captures in the Pahapos marketing project. |
 | Services and technologies | `src/components/home/intro.tsx` |
 | Jobs and education | `src/components/home/experience.tsx` |
 | Certificates and awards | `src/components/home/certificates.tsx` |
@@ -268,7 +294,8 @@ The Databricks certificate is plain text because the repo has no picture of it.
 - **Tokens** are in `tailwind.config.ts`: colors, type sizes, side padding (`gutter`) and section spacing (`section`, `anchor`). One-off sizes from the design are written as arbitrary values, like `text-[21px]`.
 - **Sizes follow the page container, not the window.** `layout.tsx` wraps every page in `.page`, a CSS size container. `cqw` is 1% of its width, and most large sizes are `clamp()`s of it.
 - **Breakpoints** are container queries too. `narrow:` applies up to 640px and `tiny:` up to 359px. Most grids need neither, because they wrap on their own.
-- **Shared classes** in `globals.css`: `.btn` (pill buttons), `.card-link` (44px-tall text links), `.hit` (a 44px tap area around a short link), `.glass` (the bars, see [Glass](#glass)), `.phones` (the overlapping phones), `.row` (an Experience row).
+- **Rows that swipe.** Up to 640px wide, each row in Featured work, its Machine Learning and Applied AI/ML groups, and Certificates and awards scrolls sideways and stops at each item, with the next one showing at its side. `.swipe` in `globals.css` does it. Give the row `--edge`, the side padding of its section, and its items a `narrow:` width. Each row is its own element, so a new row needs its own wrapper.
+- **Shared classes** in `globals.css`: `.btn` (pill buttons), `.card-link` (44px-tall text links), `.hit` (a 44px tap area around a short link), `.glass` (the bars, see [Glass](#glass)), `.phones` (the two phones on the Pahapos card), `.row` (an Experience row).
 - **Focus ring.** Links and controls show a ring in `--focus`. Set that variable on a colored card where the default blue wouldn't show.
 - **Loading bar.** For navigation in code, use `useRouter` from `nextjs-toploader/app`, because the one from `next/navigation` doesn't start the bar. `<Link>` and `<a>` need nothing.
 
@@ -280,6 +307,16 @@ Use `SkeletonImage` instead of `next/image` for every picture. It takes the same
 - The light moves inside the SVG, not with `animation`, because many pictures already use that for their own motion.
 - The hero's skeleton is the outline of the portrait. If you change the portrait, redraw the path in `globals.css`.
 - Mark anything drawn over a picture `aria-hidden` and put it after the picture. It stays hidden until the picture is there.
+
+### Liquid Chrome
+
+`src/components/liquid-chrome.tsx` draws the moving metal behind the hero. It's [Liquid Chrome from React Bits](https://reactbits.dev/backgrounds/liquid-chrome), and needs WebGL 2 but no library. Without WebGL 2 the hero is plain black.
+
+- Its license, MIT with the Commons Clause, allows using it in a website but not selling or sharing the component itself. Keep `liquid-chrome.license.md` next to it.
+- One change from the original: with reduced motion it holds still instead of slowing down. It also stops when it's off screen or the tab is hidden.
+- The hero shows it at 50% opacity. At that strength its brightest metal is mid gray, which keeps the white name above 3:1 contrast. Don't go over 55%.
+- The fade over the portrait is as wide as the page, so it also hides the bottom of the metal.
+- `--portrait` in `hero.tsx` sets the portrait's width, and the text below it is placed from that. It shrinks in short windows, so the buttons are on screen when the page opens.
 
 ### Phone menu
 
@@ -315,8 +352,9 @@ Each part of the page acts out what it describes: LaSearch AI's link to a page i
 - **Everything is visible by default.** Only the script hides things, and only while they're below the screen. If it doesn't run, nothing is missing.
 - **Don't nest `data-anim`.** The outer one would hide and start what's inside the inner one.
 - **A card that clips its content is a scroll container**, so `view()` inside it measures against the card and never moves. Put `.scene` on the card and use the `from-*` classes inside.
+- **A `.swipe` row is a scroll container too,** on phones. There the row settles and sets the `--scene` its cards follow. What has `data-anim` inside a card plays once the card is swiped in.
 - **Parallax moves with `translate`, everything else with `transform`,** so the two add up. An element with an arrival animation and a parallax one needs both named in one rule, like `[data-anim="play"] .rise.plane`, or the second replaces the first.
-- **Reduced motion** turns off everything in the file. Links jump instead of scrolling, the bar's marker moves without gliding, and the gradient descent demo's "Run again" goes straight to the result.
+- **Reduced motion** turns off everything in the file. Links jump instead of scrolling, and the bar's marker moves without gliding.
 
 ### Parallax
 

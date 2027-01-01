@@ -2,15 +2,16 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BinarySearch from "@/components/demos/binary-search";
-import GradientDescent from "@/components/demos/gradient-descent";
 import JsonLd from "@/components/json-ld";
 import PageFooter from "@/components/page-footer";
 import PhoneFrame from "@/components/phone-frame";
+import PythonCode from "@/components/python-code";
 import { PageNav } from "@/components/site-nav";
 import SkeletonImage from "@/components/skeleton-image";
 import { pageData } from "@/lib/structured-data";
 import { projects } from "@/models/projects";
-import type { Project } from "@/types/projects";
+import { cn } from "@/lib/utils";
+import type { Picture, Project } from "@/types/projects";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -35,10 +36,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const pictureEdge = "shadow-[0_0_0_1px_rgb(120_120_128/.28)]";
 
+/** A small picture on a panel as wide as the large ones. */
+function Panel({
+  picture: { src, alt },
+  panel: { color, width },
+  preload,
+}: {
+  picture: Picture;
+  panel: NonNullable<Picture["panel"]>;
+  preload?: boolean;
+}) {
+  return (
+    <div
+      style={{ background: color }}
+      className={`flex justify-center rounded-[clamp(12px,1.6cqw,22px)] px-5 py-[clamp(28px,5cqw,64px)] ${pictureEdge}`}>
+      <SkeletonImage
+        src={src}
+        alt={alt}
+        preload={preload}
+        sizes={`(min-width: ${width + 80}px) ${width}px, 84vw`}
+        style={{ maxWidth: width }}
+        className='w-full'
+      />
+    </div>
+  );
+}
+
 /** The project's main picture, or the demo that takes its place. */
 function Top({ top }: { top: Project["top"] }) {
-  if (top === "gradient-descent") return <GradientDescent />;
   if (top === "binary-search") return <BinarySearch />;
+  if (top.panel) return <Panel picture={top} panel={top.panel} preload />;
   return (
     <SkeletonImage
       src={top.src}
@@ -54,7 +81,7 @@ export default async function WorkPage({ params }: Props) {
   const project = await findProject(params);
   if (!project) notFound();
 
-  const { ground, ink, live, links, quote, phones, more } = project;
+  const { ground, ink, live, links, quote, phones, more, code } = project;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   // A page that opens with a demo is pictured by its first screenshot.
   const picture = typeof project.top === "string" ? more?.[0] : project.top;
@@ -156,16 +183,21 @@ export default async function WorkPage({ params }: Props) {
           {phones && (
             <div
               data-anim=''
-              className='flex flex-wrap justify-center gap-x-[clamp(24px,4.4cqw,72px)] gap-y-8 rounded-[clamp(20px,2.2cqw,32px)] bg-paper px-5 py-[clamp(32px,5cqw,72px)]'>
+              className={cn(
+                "flex flex-wrap justify-center gap-x-[clamp(24px,4.4cqw,72px)] gap-y-8 rounded-[clamp(20px,2.2cqw,32px)] bg-paper px-5 py-[clamp(32px,5cqw,72px)]",
+                // Two by two, so the last one isn't left on its own.
+                phones.length === 4 &&
+                  "grid grid-cols-[repeat(2,minmax(0,290px))] narrow:flex",
+              )}>
               {phones.map((screen, i) => (
                 <div
                   key={screen.alt}
                   style={{ "--i": i * 2 } as CSSProperties}
-                  className='rise'>
+                  className='rise max-w-full'>
                   <PhoneFrame
                     screen={screen}
                     sizes='290px'
-                    className='w-[290px]'
+                    className='w-[290px] max-w-full'
                   />
                 </div>
               ))}
@@ -174,21 +206,62 @@ export default async function WorkPage({ params }: Props) {
 
           {more && (
             <div className='grid grid-cols-[repeat(auto-fit,minmax(min(460px,100%),1fr))] gap-6'>
-              {more.map(({ src, alt }) => (
-                <SkeletonImage
-                  key={alt}
-                  data-anim=''
-                  src={src}
-                  alt={alt}
-                  sizes={
-                    more.length > 1
-                      ? "(min-width: 1100px) 548px, 92vw"
-                      : "(min-width: 1264px) 1120px, 92vw"
-                  }
-                  className={`rise w-full rounded-[clamp(12px,1.4cqw,20px)] ${pictureEdge}`}
-                />
-              ))}
+              {more.map((picture) =>
+                picture.panel ? (
+                  <div key={picture.alt} data-anim=''>
+                    <div className='rise'>
+                      <Panel picture={picture} panel={picture.panel} />
+                    </div>
+                  </div>
+                ) : (
+                  <SkeletonImage
+                    key={picture.alt}
+                    data-anim=''
+                    src={picture.src}
+                    alt={picture.alt}
+                    sizes={
+                      more.length > 1
+                        ? "(min-width: 1100px) 548px, 92vw"
+                        : "(min-width: 1264px) 1120px, 92vw"
+                    }
+                    className={`rise w-full rounded-[clamp(12px,1.4cqw,20px)] ${pictureEdge}`}
+                  />
+                ),
+              )}
             </div>
+          )}
+
+          {code && (
+            <section data-anim=''>
+              <h2 className='rise mb-6 text-[clamp(24px,2.5cqw,36px)] font-semibold leading-[1.2] tracking-[-0.03em]'>
+                The code
+              </h2>
+              <div className='flex flex-col gap-4'>
+                {code.map(({ title, href, source }, i) => (
+                  <details
+                    key={title}
+                    open={i === 0}
+                    style={{ "--i": i + 1 } as CSSProperties}
+                    className='group rise overflow-hidden rounded-[clamp(12px,1.4cqw,20px)] bg-night-card text-[#f5f5f7] [--focus:#fff]'>
+                    <summary className='flex cursor-pointer list-none items-center gap-3 px-6 py-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden'>
+                      <svg
+                        viewBox='0 0 12 12'
+                        aria-hidden
+                        className='size-3 flex-none fill-none stroke-current stroke-2 transition-transform group-open:rotate-90'>
+                        <path d='M4 2l4 4-4 4' strokeLinecap='round' strokeLinejoin='round' />
+                      </svg>
+                      {title}
+                    </summary>
+                    <PythonCode source={source} label={`${title}, in Python`} />
+                    <a
+                      href={href}
+                      className='card-link mx-6 mb-5 mt-1 inline-block text-link-dark'>
+                      Open the notebook<span className='sr-only'>: {title}</span>
+                    </a>
+                  </details>
+                ))}
+              </div>
+            </section>
           )}
         </div>
       </main>

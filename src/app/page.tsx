@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import ContactFooter from "@/components/contact-footer";
 import HomeNav from "@/components/home-nav";
 import About from "@/components/home/about";
-import AI from "@/components/home/ai";
 import Certificates from "@/components/home/certificates";
 import Experience from "@/components/home/experience";
 import Hero from "@/components/home/hero";
@@ -23,7 +22,6 @@ export default function Home() {
       <main>
         <Intro />
         <Work />
-        <AI />
         <Certificates />
         <Experience />
         <About />

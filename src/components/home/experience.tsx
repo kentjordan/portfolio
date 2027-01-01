@@ -32,7 +32,7 @@ function Role({ title, children }: { title: string; children: ReactNode }) {
 
 export default function Experience() {
   return (
-    <section id='experience' className='deck px-gutter pb-section pt-anchor'>
+    <section id='experience' className='deck bg-paper px-gutter pb-section pt-anchor'>
       <div className='under mx-auto max-w-[1200px]'>
         <h2
           data-anim=''

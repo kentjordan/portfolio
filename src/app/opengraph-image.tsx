@@ -7,7 +7,7 @@ import { ImageResponse } from "next/og";
 // the picture to a square. Generated once at build time, and used by every page,
 // since none sets its own.
 
-export const alt = "Black and white portrait of Kent John B. Jordan";
+export const alt = "Black and white portrait of Kent John Jordan";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -59,7 +59,7 @@ export default async function OpengraphImage() {
           }}
         />
         <div style={{ position: "relative", display: "flex" }}>
-          Kent John B. Jordan
+          Kent John Jordan
         </div>
       </div>
     ),

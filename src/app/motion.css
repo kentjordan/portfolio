@@ -211,6 +211,21 @@
       animation-name: from-right;
     }
 
+    /* A row that swipes is a scroll container, so its cards can't measure
+       against the window. The row does it for them. */
+    @container page (max-width: 640px) {
+      .swipe {
+        view-timeline: --scene block;
+        animation: settle linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+      .swipe > .scene {
+        view-timeline: none;
+        animation: none;
+      }
+    }
+
     /* ---- Parallax: the page is a stack of planes at different depths.
      *
      * A .plane passes its designed place exactly at mid-screen. Before and

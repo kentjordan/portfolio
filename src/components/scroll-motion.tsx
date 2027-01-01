@@ -13,6 +13,9 @@ export default function ScrollMotion() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // On phones, a card that only peeks in at the side of its row hasn't arrived
+    // yet: it has to be swiped in first.
+    const side = window.innerWidth <= 640 ? "-20%" : "0px";
     const observer = new IntersectionObserver(
       (entries) => {
         for (const { isIntersecting, target } of entries) {
@@ -23,7 +26,7 @@ export default function ScrollMotion() {
       },
       // The huge top margin counts what's above the screen as arrived. Without it,
       // a fast scroll or a jump leaves what it skipped hidden.
-      { rootMargin: "99999px 0px -10% 0px" },
+      { rootMargin: `99999px ${side} -10% ${side}` },
     );
 
     document.querySelectorAll<HTMLElement>("[data-anim]").forEach((element) => {

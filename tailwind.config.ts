@@ -38,7 +38,7 @@ const config: Config = {
           "clamp(40px, 5.6cqw, 80px)",
           { lineHeight: "1.04", letterSpacing: "-0.042em", fontWeight: "600" },
         ],
-        // Titles of the full-width project cards.
+        // The heading of a group inside a section.
         feature: [
           "clamp(38px, 4.4cqw, 62px)",
           { lineHeight: "1.05", letterSpacing: "-0.04em", fontWeight: "600" },

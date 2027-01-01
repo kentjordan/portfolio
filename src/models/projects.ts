@@ -1,4 +1,5 @@
 import type { Project } from "@/types/projects";
+import { linearRegression, logisticRegression, neuralNetwork } from "@/models/ml-from-scratch-code";
 
 import PahaposWebsite from "@/assets/work/pahapos/website.webp";
 import LaSearchAdmin from "@/assets/work/lasearch/admin.webp";
@@ -40,8 +41,31 @@ import CovidStart from "@/assets/work/covid-tracker/start-and-world.webp";
 import CovidQuestions from "@/assets/work/covid-tracker/questions-and-countries.webp";
 import SentimentNegative from "@/assets/work/sentiment-analysis/negative.webp";
 import SentimentPositive from "@/assets/work/sentiment-analysis/positive.webp";
-import RegressionOriginal from "@/assets/work/lr-visualizer/original.webp";
+import RegressionFalling from "@/assets/work/lr-visualizer/falling.webp";
+import RegressionRising from "@/assets/work/lr-visualizer/rising.webp";
 import DigitsGuess from "@/assets/work/digits-classification/guess.webp";
+import AslAnswers from "@/assets/work/asl-recognition/answers.webp";
+import AslTrainingCode from "@/assets/work/asl-recognition/training-code.webp";
+import AslTrainingLog from "@/assets/work/asl-recognition/training-log.webp";
+import AutoencoderCat from "@/assets/work/autoencoders/rebuilt.webp";
+import AutoencoderNetwork from "@/assets/work/autoencoders/network.webp";
+import AutoencoderTraining from "@/assets/work/autoencoders/training.webp";
+import LegalityFeatures from "@/assets/work/legality/features.webp";
+import LegalityHome from "@/assets/work/legality/app-home.webp";
+import LegalityOffers from "@/assets/work/legality/offers.webp";
+import LegalityWebsite from "@/assets/work/legality/website.webp";
+import ScratchCost from "@/assets/work/ml-from-scratch/cost.webp";
+import ScratchLinear from "@/assets/work/ml-from-scratch/linear.webp";
+import ScanDishHome from "@/assets/work/scandish/app-home.webp";
+import ScanDishLogin from "@/assets/work/scandish/app-login.webp";
+import ScanDishRecipe from "@/assets/work/scandish/app-recipe.webp";
+import ScanDishSignup from "@/assets/work/scandish/app-signup.webp";
+import ScanDishTrainingCode from "@/assets/work/scandish/training-code.webp";
+import ScanDishTrainingLog from "@/assets/work/scandish/training-log.webp";
+import ScanDishCover from "@/assets/work/scandish/cover.webp";
+import StockChart from "@/assets/work/stock-forecasting/chart.webp";
+import StockModel from "@/assets/work/stock-forecasting/model.webp";
+import StockPrices from "@/assets/work/stock-forecasting/prices.webp";
 
 /**
  * Every project with a page at /works/<id>. "Next project" at the bottom of a
@@ -287,6 +311,119 @@ export const projects: Project[] = [
         ],
     },
     {
+        id: "digits-classification",
+        name: "Digits Classification",
+        title: "Digits Classification, a neural network demo",
+        ground: "#000000",
+        ink: "#f5f5f7",
+        lead: "Sketch any digit from 0 to 9 and watch a neural network read your handwriting.",
+        when: "April 2024",
+        kind: "Machine learning",
+        stack: "Next.js, Tailwind CSS, FastAPI, TensorFlow, NumPy, TypeScript, Python",
+        first: "No two people write a 7 the same way, which makes handwriting a classic challenge for computers.",
+        story: "This app hands you a canvas: draw a digit, hit Guess, and a convolutional neural network trained on tens of thousands of real handwritten samples tells you what you wrote. I built it from scratch, from training the model to wiring it into a live app you can try in seconds.",
+        live: { href: "https://digits-classification.vercel.app/" },
+        top: { src: DigitsGuess, alt: "The app reading a hand-drawn 5 and guessing 5" },
+    },
+    {
+        id: "lr-visualizer",
+        name: "Linear Regression Visualizer",
+        title: "Linear Regression Visualizer, step by step",
+        ground: "#000000",
+        ink: "#f5f5f7",
+        lead: "See machine learning in action as gradient descent fits a line to the data, one step at a time.",
+        when: "January to July 2024",
+        kind: "Machine learning",
+        stack: "HTML, Tailwind CSS, JavaScript",
+        first: "Machine learning can feel like a black box, and this visualizer opens it up.",
+        story: "Watch gradient descent nudge a regression line, step by step, until it settles on the best fit for the data, with the line’s equation shown right on the chart. I created it when I was first learning ML so I could see how a model actually learns, and now it does the same for anyone who watches.",
+        live: { href: "https://visualize-linear-regression.vercel.app" },
+        top: { src: RegressionRising, alt: "The app’s chart of 30 points that rise from left to right, with a line fitted through them and its equation, y = 0.83x + 27.4" },
+        more: [
+            { src: RegressionFalling, alt: "The app’s chart of 27 points that fall from left to right, with the line y = -0.81x + 275" },
+        ],
+    },
+    {
+        id: "asl-recognition",
+        name: "ASL Letter Recognition",
+        title: "ASL Letter Recognition in PyTorch",
+        ground: "#26335c",
+        ink: "#ffffff",
+        lead: "A neural network that reads the American Sign Language alphabet from photos.",
+        when: "May 2024",
+        kind: "Machine learning",
+        stack: "PyTorch, FastAPI, OpenCV, Jupyter, Python",
+        first: "Show it a hand sign and it answers with the letter.",
+        story: "I built a convolutional neural network and trained it on ASL Alphabet, a public set of photos by Akash on Kaggle. It tells apart 29 signs: the 26 letters, space, delete, and no hand at all. A small API takes a photo and returns the answer. The picture at the top shows what it says for each of the set’s 28 test photos. It mistakes U for R and Z for L, and because all the photos were taken the same way, a new hand in a new room would be harder for it.",
+        live: { href: "https://github.com/kentjordan/ml-asl-grapheme", label: "View on GitHub" },
+        top: { src: AslAnswers, alt: "28 photos of hand signs, each with the model’s answer under it. Two are marked as wrong: U read as R, and Z read as L." },
+        more: [
+            { src: AslTrainingCode, alt: "The notebook’s code that sets up the model and trains it" },
+            { src: AslTrainingLog, alt: "The end of the notebook’s training log, with the loss falling as the model learns" },
+        ],
+    },
+    {
+        id: "stock-forecasting",
+        name: "Stock Price Forecasting",
+        title: "Stock Price Forecasting with an LSTM",
+        ground: "#10382a",
+        ink: "#ffffff",
+        lead: "A neural network that learned from 20 years of Microsoft’s prices to predict the next close.",
+        when: "July 2025",
+        kind: "Machine learning",
+        stack: "PyTorch, yfinance, Matplotlib, Jupyter, Python",
+        first: "It reads 29 trading days and predicts the 30th.",
+        story: "I trained an LSTM, a neural network made for sequences, on Microsoft’s closing prices from 2000 to 2020, then tested it on the years it hadn’t seen. Each 30-day window is scaled on its own, so a $35 stock and a $500 stock look alike to the model. The chart shows its first 300 test days: it follows the trend, but smooths over the sharp moves. I built it to learn how sequence models work, not to trade with.",
+        live: { href: "https://github.com/kentjordan/deep-learning", label: "View on GitHub" },
+        top: { src: StockChart, alt: "Line chart of Microsoft’s stock price from July 2020 to September 2021, with the model’s predictions following the actual price less sharply", panel: { color: "#ffffff", width: 560 } },
+        more: [
+            { src: StockPrices, alt: "The notebook’s chart of Microsoft’s closing price from 2000 to 2025, the data behind the model" },
+            { src: StockModel, alt: "The notebook’s code for the model: an LSTM followed by three linear layers" },
+        ],
+    },
+    {
+        id: "autoencoders",
+        name: "Autoencoders",
+        title: "Autoencoders, rebuilding pictures",
+        ground: "#f3dccb",
+        ink: "#1d1d1f",
+        lead: "A neural network that squeezes a picture into a small code, then draws it again from that code.",
+        when: "March to June 2025",
+        kind: "Machine learning",
+        stack: "PyTorch, torchvision, Matplotlib, Jupyter, Python",
+        first: "Forget most of a picture, then draw it again from what’s left.",
+        story: "Each picture is 150 by 150 pixels, which makes 67,500 color values. The first half of the network squeezes them down to 4,096, and the second half rebuilds the whole picture from those alone. The cat at the top is the model’s own drawing, after five passes over a set of cat photos. I started with a simpler version for handwritten digits, to learn how a model finds what matters in a picture without being told.",
+        live: { href: "https://github.com/kentjordan/learn-autoencoders", label: "View on GitHub" },
+        top: { src: AutoencoderCat, alt: "An orange cat looking at the camera, slightly blurry, as the model rebuilt it", panel: { color: "#fbf1ea", width: 400 } },
+        more: [
+            { src: AutoencoderNetwork, alt: "The notebook’s printout of the network, layer by layer" },
+            { src: AutoencoderTraining, alt: "The notebook’s training code, with the rebuilt cat under it" },
+        ],
+    },
+    {
+        id: "ml-from-scratch",
+        name: "Machine Learning from Scratch",
+        title: "Machine Learning from Scratch in NumPy",
+        ground: "#1c1c1e",
+        ink: "#f5f5f7",
+        lead: "Linear and logistic regression, written out by hand to see how they work.",
+        when: "January to March 2024",
+        kind: "Machine learning",
+        stack: "NumPy, pandas, Matplotlib, scikit-learn, Jupyter, Python",
+        first: "The line my code finds lands right on scikit-learn’s.",
+        story: "A library can fit a model in one call. I wanted to know what happens inside it, so I wrote the math myself: the cost, its derivatives, and gradient descent. On the same data, my linear regression and scikit-learn’s both give y = 66.358x + 0.511. My logistic regression predicts heart disease from 13 patient measurements, and the second chart shows its cost falling as it learns. The forward pass of a small neural network is in there too.",
+        live: { href: "https://github.com/kentjordan/ml-from-scratch", label: "View on GitHub" },
+        top: { src: ScratchLinear, alt: "Scatter plot of 500 points with one line through them. My code and scikit-learn both give y = 66.358x + 0.511.", panel: { color: "#ffffff", width: 640 } },
+        more: [
+            { src: ScratchCost, alt: "Line chart of the logistic regression’s cost, falling from 0.64 to 0.27 in the first 100 iterations and leveling off at 0.22", panel: { color: "#ffffff", width: 640 } },
+        ],
+        code: [
+            { title: "Linear regression", href: "https://github.com/kentjordan/ml-from-scratch/blob/main/linear_regression.ipynb", source: linearRegression },
+            { title: "Logistic regression", href: "https://github.com/kentjordan/ml-from-scratch/blob/main/logistic_regression.ipynb", source: logisticRegression },
+            { title: "Neural network, forward pass", href: "https://github.com/kentjordan/ml-from-scratch/blob/main/forward_prop_ann.ipynb", source: neuralNetwork },
+        ],
+    },
+    {
         id: "sentiment-analysis",
         name: "Sentiment Analysis",
         title: "Sentiment Analysis, an NLP app in PyTorch",
@@ -294,7 +431,7 @@ export const projects: Project[] = [
         ink: "#ffffff",
         lead: "Type any sentence and an AI model tells you whether it sounds positive or negative.",
         when: "July 2024",
-        kind: "AI and machine learning",
+        kind: "Applied AI/ML, web app",
         stack: "Next.js, Tailwind CSS, FastAPI, PyTorch, pandas, NumPy, Jupyter, TypeScript, Python, Docker",
         first: "Is that comment happy or annoyed? This app answers in a click.",
         story: "Type any sentence and a model trained on Sentiment140, a large dataset of real tweets, labels it positive or negative. It was my first step into Natural Language Processing, and I took it all the way, from training the model to shipping it as a live app. It’s the same core idea behind tools that track customer feedback and brand sentiment at scale.",
@@ -305,36 +442,52 @@ export const projects: Project[] = [
         ],
     },
     {
-        id: "lr-visualizer",
-        name: "Linear Regression Visualizer",
-        title: "Linear Regression Visualizer, step by step",
-        ground: "#000000",
-        ink: "#f5f5f7",
-        lead: "See machine learning in action as gradient descent fits a line to the data, one step at a time.",
-        when: "January to July 2024",
-        kind: "AI and machine learning",
-        stack: "HTML, Tailwind CSS, JavaScript",
-        first: "Machine learning can feel like a black box, and this visualizer opens it up.",
-        story: "Watch gradient descent nudge a regression line, step by step, until it settles on the best fit for the data, with the line’s equation shown right on the chart. I created it when I was first learning ML so I could see how a model actually learns, and now it does the same for anyone who watches.",
-        live: { href: "https://visualize-linear-regression.vercel.app" },
-        top: "gradient-descent",
+        id: "legality",
+        name: "Legality",
+        title: "Legality, an AI legal help app",
+        ground: "#062a38",
+        ink: "#ffffff",
+        lead: "A legal help app for the Philippines, with an AI agent that answers questions about the law.",
+        when: "September to October 2024",
+        kind: "Startup, mobile app and AI",
+        stack: "LangChain, FAISS, Llama 3.1, FastAPI, React Native, Expo, Next.js, Tailwind CSS, TypeScript, Python",
+        first: "Ask in your own words, and it looks for the law that covers your problem.",
+        story: "The AI agent rewrites your question in legal terms, searches a library of Philippine laws for the closest match, and answers from that text. It’s told to cite the law it used, and to say so when it doesn’t know. I was CTO and one of three co-founders, with Michael Perry (CEO, UI/UX) and Franz Dela Victoria (COO, database and backend). I built the AI agent, and wrote the code for the app and the website. The phone screen here is from our prototype.",
+        live: { href: "https://legality-ai.vercel.app", label: "Open the site" },
+        links: [{ label: "AI agent on GitHub", href: "https://github.com/kentjordan/api-agent-legality" }],
+        top: { src: LegalityWebsite, alt: "Legality website with the line “Justice Served Right” over three phones" },
+        phones: [
+            { src: LegalityHome, alt: "Prototype of the Legality app’s home screen, with legal advice from AI, attorneys, documents, cases, and a law of the day" },
+        ],
         more: [
-            { src: RegressionOriginal, alt: "The original visualizer with a fitted line and its equation" },
+            { src: LegalityOffers, alt: "Website section on what Legality offers: legal advice from an AI agent, trusted attorneys, legal documents, and case tracking" },
+            { src: LegalityFeatures, alt: "Website section on Legality’s features: attorney recommendations, private chat, bookings, and daily law reminders" },
         ],
     },
     {
-        id: "digits-classification",
-        name: "Digits Classification",
-        title: "Digits Classification, a neural network demo",
-        ground: "#000000",
-        ink: "#f5f5f7",
-        lead: "Sketch any digit from 0 to 9 and watch a neural network read your handwriting.",
-        when: "April 2024",
-        kind: "AI and machine learning",
-        stack: "Next.js, Tailwind CSS, FastAPI, TensorFlow, NumPy, TypeScript, Python",
-        first: "No two people write a 7 the same way, which makes handwriting a classic challenge for computers.",
-        story: "This app hands you a canvas: draw a digit, hit Guess, and a convolutional neural network trained on tens of thousands of real handwritten samples tells you what you wrote. I built it from scratch, from training the model to wiring it into a live app you can try in seconds.",
-        live: { href: "https://digits-classification.vercel.app/" },
-        top: { src: DigitsGuess, alt: "The app reading a hand-drawn 5 and guessing 5" },
+        id: "scandish",
+        name: "ScanDish",
+        title: "ScanDish, Filipino recipes from a photo",
+        ground: "#ed9a48",
+        ink: "#1d1d1f",
+        lead: "Take a photo of a Filipino dish, and get its name and a recipe.",
+        when: "April to May 2025",
+        kind: "Mobile app and AI",
+        stack: "Flutter, Supabase, FastAPI, PyTorch, LangChain, Llama 4, Dart, Python",
+        first: "Point your phone at a plate of sisig, and it tells you how to cook it.",
+        story: "An image model that I fine-tuned names the dish, then Llama 4 writes a recipe for it, and the app saves it to your list. It knows five dishes: adobong manok, inasal na manok, sinigang, sisig, and tortang talong. I built all of it: the image model, the API, and the Flutter app. Gian Aibo Chua Boyero made the logo. The app’s database is offline now, so nobody can sign in, and the code is the way to see the rest. The recipe on screen is a sample, and its photo is by dbgg1979 on Flickr (CC BY 2.0).",
+        live: { href: "https://github.com/kentjordan/scandish", label: "App on GitHub" },
+        links: [{ label: "API on GitHub", href: "https://github.com/kentjordan/api-scandish" }],
+        top: { src: ScanDishCover, alt: "The ScanDish logo beside two phones: one taking a photo of chicken adobo with the camera, and one showing the recipe for it under the same photo" },
+        phones: [
+            { src: ScanDishLogin, alt: "The app’s login screen, with email and password" },
+            { src: ScanDishSignup, alt: "The app’s sign-up screen, with name, email and password" },
+            { src: ScanDishHome, alt: "The app’s home screen for a new account, with a camera button to make the first recipe" },
+            { src: ScanDishRecipe, alt: "A recipe in the app: a photo of chicken adobo, the name Adobong Manok, the ingredients, and the first steps" },
+        ],
+        more: [
+            { src: ScanDishTrainingCode, alt: "The notebook’s code that fine-tunes the image model, a DenseNet-201, on five dishes" },
+            { src: ScanDishTrainingLog, alt: "The start of the notebook’s training log, with the loss falling as the model learns" },
+        ],
     },
 ];

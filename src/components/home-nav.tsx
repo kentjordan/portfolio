@@ -8,7 +8,6 @@ import { FloatingNav, barClass, pillClass } from "@/components/site-nav";
 /** The phone menu has room for all of them. The bar leaves out `menuOnly`. */
 const links = [
   { id: "work", label: "Work" },
-  { id: "ai", label: "AI" },
   { id: "certificates", label: "Certificates", menuOnly: true },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
@@ -91,7 +90,7 @@ export default function HomeNav() {
           href='#top'
           className='relative flex h-11 items-center pl-3.5 pr-5'>
           <Logo className='h-5' />
-          <span className='sr-only'>Kent Jordan</span>
+          <span className='sr-only'>Kent John Jordan</span>
         </a>
         {links.filter(({ menuOnly }) => !menuOnly).map(({ id, label }) => (
           <a

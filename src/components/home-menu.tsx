@@ -91,7 +91,7 @@ export default function HomeMenu({
               onClick={close}
               className='flex h-11 items-center pl-3.5 pr-5'>
               <Logo className='h-5' />
-              <span className='sr-only'>Kent Jordan</span>
+              <span className='sr-only'>Kent John Jordan</span>
             </a>
             <button
               type='button'

@@ -33,9 +33,9 @@ Quantitative finance is a stated interest. No quant project exists yet, so it ca
 
 ## Operating Context
 
-- A home page (hero, skills, recent work, AI and machine learning, certificates and awards, experience, about, contact) with a page for each project and for each certificate or award that has a picture.
+- A home page (hero, skills, featured work with the Machine Learning and Applied AI/ML groups, certificates and awards, experience, about, contact) with a page for each project and for each certificate or award that has a picture.
 - Contact is by email only, at the end of the home page (`/#contact`), one click from the bar at the top. It also links to GitHub, LinkedIn, Twitter and Facebook.
-- Shared links show a preview image with the portrait and the name "Kent John B. Jordan".
+- Shared links show a preview image with the portrait and the name "Kent John Jordan".
 
 ## Capabilities and Constraints
 
@@ -48,13 +48,14 @@ Quantitative finance is a stated interest. No quant project exists yet, so it ca
 **Undecided:**
 
 - Whether the site should say Kent is open to work. It currently shows the WrkPod role as ongoing and says nothing about availability.
-- Which form of the name to use. The site uses "Kent Jordan" (hero and page titles), "Kent John Jordan" (footers) and "Kent John B. Jordan" (link preview).
 - An accessibility standard to meet.
 
 ## Brand Commitments
 
 Confirmed as must-keep in any future design work:
 
+- **Name:** the site says "Kent John Jordan" everywhere (decided 2027-01-01). Testimonials keep the words the client used, and the logo file with the name still reads "Kent Jordan".
+- **Hero background:** Liquid Chrome from React Bits, in black and white, at Kent's request (2027-01-01).
 - **Portrait:** the hero photo, `src/assets/me.png`, stays central to how the site introduces Kent. The hero shows a cleaned-up cutout of it, `src/assets/work/portrait.webp`.
 - **Voice recording:** `src/assets/who-am-i.mp3` stays available, on the "Hear the longer version" button in the About section. It is an older, longer telling of that text, so the two don't have to match word for word.
 - **Voice:** casual, friendly and first person, but calm: short plain sentences and no emoji, as in "It started as a web app, so my office mates could order their lunch."
@@ -73,6 +74,7 @@ Kent's own Apple-style design, built in December 2026: large tight headlines, bl
   - Freelance: CLIEMB (whole system), Go Explore Batangas (backend and launch), Peach Tree Designs (CMS and backend for a US studio). None of the three is still online.
   - Personal: Sent, Kabsahi Cart (a concept, not client work), Binary Search Visualizer, Calculator, COVID 19 Data Tracker, Sentiment Analysis, Linear Regression Visualizer, Digits Classification. All but the COVID tracker have a live link.
 - **Work shown without a page:** the donut counting model, VR Campus Explorer.
+- **AI projects from Kent's GitHub, each with a page:** Legality, Stock Price Forecasting, ASL Letter Recognition, Autoencoders, Machine Learning from Scratch, ScanDish. Each page links to its code. The site's text gives no accuracy for them; the ASL page shows the scores in the notebook's own training log. ScanDish's logo was made by Gian Aibo Chua Boyero. Legality is a team's: its site lists Kent (CTO), Michael Perry (CEO) and Franz Dela Victoria (COO) as co-founders. Kent is the only committer on its AI agent, app and website.
 - **Testimonials (2):** Maria De Castro (CLIEMB) and Joshua Yabyabin (Go Explore Batangas), in `src/models/projects.ts`.
 - **Work:** Full-Stack Developer at WrkPod Inc., serving US-based Stoop Studios LLC, December 2025 to present. Freelance from July 2023 to August 2025.
 - **Startup:** co-founded Pahapos. Kent built the web app and the merchant portal; co-founder Franz Dela Victoria developed the Flutter app; Michael Perry leads operations and marketing.
@@ -85,7 +87,8 @@ Kent's own Apple-style design, built in December 2026: large tight headlines, bl
 
 - Usage numbers, model accuracy or business results beyond the ones above.
 - A testimonial from an employer or about ML/AI work.
-- A résumé, and source code links on projects other than wolab and Kleener.
+- A real recipe made by ScanDish. The one on its card and page is a sample that Claude wrote at Kent's request, and the page says so.
+- A résumé, and source code links on projects other than wolab, Kleener and the six AI projects above.
 
 ## Product Principles
 

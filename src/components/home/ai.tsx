@@ -1,244 +1,349 @@
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
+import HandSign from "@/assets/work/asl-recognition/l.webp";
+import RebuiltCat from "@/assets/work/autoencoders/rebuilt.webp";
 import DigitsCard from "@/assets/work/digits-classification/card.webp";
-import LaSearchChat from "@/assets/work/lasearch/card-chat.webp";
-import LaSearchInsights from "@/assets/work/lasearch/card-insights.webp";
+import LegalityPhone from "@/assets/work/legality/phone.webp";
 import RegressionCard from "@/assets/work/lr-visualizer/card.jpg";
+import ScanDishPhones from "@/assets/work/scandish/card-phones.webp";
+import ScanDishLogo from "@/assets/work/scandish/logo.webp";
 import SentimentCard from "@/assets/work/sentiment-analysis/card.webp";
+import StockChart from "@/assets/work/stock-forecasting/chart.webp";
 import Donuts from "@/components/illustrations/donuts";
+import LineChart from "@/components/illustrations/line-chart";
 import SkeletonImage from "@/components/skeleton-image";
+import { links, smallCard, smallRow } from "./card-styles";
 import ProjectLink from "./project-link";
 
-// Each card is a scene, so the art inside follows it. The small ones lag too.
-const card = "rise scene flex min-w-0 flex-col overflow-hidden rounded-card";
-const smallCard = `${card} lag flex-[1_1_340px]`;
 const smallTitle = "text-[26px] font-semibold leading-[1.15] tracking-[-0.028em]";
-const links = "flex flex-wrap gap-x-[22px]";
-const underlined = "underline underline-offset-[.25em]";
+const pictureArea = "flex h-[300px] items-center justify-center";
+/** Taller, for cards two to a row. */
+const tall = "h-[clamp(320px,29cqw,400px)] narrow:h-[300px]";
 
-export default function AI() {
-  return (
-    <section
-      id='ai'
-      className='deck bg-black px-[clamp(12px,2.4cqw,32px)] pb-section pt-anchor text-paper'>
-      <div className='under mx-auto flex max-w-[1320px] flex-col gap-5'>
-        <div className='plane far mb-[clamp(24px,3cqw,44px)] flex flex-col gap-[18px] px-[clamp(8px,4.2cqw,60px)]'>
-          <h2 data-anim='' className='unmask max-w-[12em] text-balance text-section'>
-            AI and machine learning
-          </h2>
-          <p className='max-w-[46em] text-pretty text-[21px] leading-[1.4] text-night-text'>
-            An award-winning thesis, client work, and apps that I trained and
-            shipped myself.
+interface SmallProject {
+  /** Its id in projects.ts, if it has a page. */
+  id?: string;
+  name: string;
+  year?: number;
+  text: string;
+  /** The app or the site if it has one, or the code. */
+  link?: { label: string; href: string };
+  picture: ReactNode;
+}
+
+/** The cost every 100 iterations, as logistic_regression.ipynb printed it. */
+const logisticCost = [
+  0.6446, 0.27239, 0.24762, 0.23684, 0.23071, 0.2268, 0.22415, 0.22229,
+  0.22093, 0.21994, 0.21919, 0.21863, 0.21821, 0.21788, 0.21763,
+];
+
+// The donuts are an illustration. Every other picture is something the project
+// really made, and DOCUMENTATION.md says where each one comes from.
+
+/** Models, a row at a time. */
+const machineLearning: SmallProject[][] = [
+  [
+    {
+      id: "digits-classification",
+      name: "Digits Classification",
+      year: 2024,
+      text: "Sketch a digit and a convolutional neural network tells you what you wrote.",
+      link: { label: "Draw a digit", href: "https://digits-classification.vercel.app/" },
+      picture: (
+        <div className={`${pictureArea} bg-black p-[22px]`}>
+          <div className='plane near relative flex size-full items-center justify-center'>
+            <SkeletonImage
+              src={DigitsCard}
+              alt='A handwritten digit 5 drawn in white'
+              sizes='256px'
+              className='h-full w-auto'
+            />
+            {/* Follows the pen, in percent of the picture. See motion.css. */}
+            <svg
+              viewBox='0 0 100 100'
+              aria-hidden
+              fill='none'
+              stroke='#000'
+              strokeWidth='21'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              className='absolute size-64'>
+              <path
+                className='uncover'
+                pathLength={1}
+                d='M72 20.5L40 14.5L37.5 47L62 47C82 49 82 72 67 78L49 78.5L20 61'
+              />
+            </svg>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "lr-visualizer",
+      name: "Linear Regression Visualizer",
+      year: 2024,
+      text: "See how a model learns: gradient descent fits a line to the data, one step at a time.",
+      link: { label: "Open the app", href: "https://visualize-linear-regression.vercel.app" },
+      picture: (
+        <div className={`${pictureArea} p-[22px]`}>
+          <div className='plane near flex h-full items-center'>
+            <SkeletonImage
+              src={RegressionCard}
+              alt='The visualizer page: a scatter plot with a fitted line and the equation y = 0.83x + 27.3'
+              sizes='221px'
+              className='plot h-full w-auto'
+            />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "asl-recognition",
+      name: "ASL Letter Recognition",
+      year: 2024,
+      text: "A convolutional neural network that reads American Sign Language letters from a photo.",
+      link: { label: "See the code", href: "https://github.com/kentjordan/ml-asl-grapheme" },
+      picture: (
+        <div className={`${pictureArea} gap-[9%] bg-[#dfe6f3] p-[22px]`}>
+          <SkeletonImage
+            src={HandSign}
+            alt='A hand making the sign for L'
+            sizes='200px'
+            className='plane near w-[52%] max-w-[200px] rounded-2xl'
+          />
+          <p className='text-center'>
+            <span className='block text-[15px] text-[#4d5668]'>Prediction</span>
+            <span className='block text-[88px] font-semibold leading-none tracking-[-0.03em]'>
+              L
+            </span>
           </p>
         </div>
-
-        <div className='flex flex-wrap gap-5'>
-          <article
-            id='lasearch'
-            data-anim=''
-            className={`${card} scroll-mt-24 flex-[7_1_560px] bg-paper text-ink narrow:basis-full`}>
-            {/* The answer, with a chat about one paper in front of it. Both run off
-                the bottom of the card, and they're sized by the card's width. */}
-            <div className='relative min-h-[clamp(350px,42cqw,430px)] flex-1 overflow-hidden'>
-              <div className='absolute inset-x-0 left-12 top-10 narrow:left-6 narrow:top-7'>
-                <div className='plane relative [--depth:8px] narrow:w-[165%]'>
-                  <SkeletonImage
-                    src={LaSearchInsights}
-                    alt='LaSearch AI answer about AI in universities, where every point links to a page of a paper'
-                    sizes='(min-width: 1040px) 720px, (min-width: 641px) 92vw, 600px'
-                    className='w-full rounded-tl-2xl shadow-[0_0_0_1px_rgb(120_120_128/.28)]'
-                  />
-                  {/* Marks one of those links, in pixels of the picture. */}
-                  <svg
-                    viewBox='0 0 1470 1000'
-                    aria-hidden
-                    className='absolute inset-0 size-full mix-blend-multiply'>
-                    <path
-                      className='marker'
-                      pathLength={1}
-                      d='M412 236H1356'
-                      stroke='#ffd60a'
-                      strokeWidth='26'
-                    />
-                  </svg>
-                </div>
-                <div className='from-below plane absolute right-6 top-0 mt-[24%] w-[58%] [--depth:26px] [--travel:90px] narrow:right-4 narrow:mt-[39%] narrow:w-[80%]'>
-                  <SkeletonImage
-                    src={LaSearchChat}
-                    alt='LaSearch AI chat, asked what the researchers of one paper found and what the gaps are'
-                    sizes='(min-width: 1040px) 420px, (min-width: 641px) 54vw, 290px'
-                    className='w-full rounded-2xl bg-white shadow-[0_0_0_1px_rgb(120_120_128/.28),0_18px_48px_rgb(0_0_0/.2)] narrow:rounded-xl'
-                  />
-                </div>
-              </div>
-            </div>
-            <div className='flex flex-col gap-2.5 border-t border-rule px-12 pb-[42px] pt-8 narrow:px-6 narrow:py-8'>
-              <h3 className='text-[clamp(34px,3.4cqw,48px)] font-semibold leading-[1.08] tracking-[-0.032em]'>
-                LaSearch AI
-              </h3>
-              <p className='text-lead'>
-                Best Thesis, University of St. La Salle, 2026
-              </p>
-              <p className='max-w-[40em] text-muted'>
-                An LLM with a RAG approach that finds relevant thesis papers
-                locally, with one-click links to the right page of each paper. I
-                led the group and coded the technical side.
-              </p>
-              <div className={`${links} text-link`}>
-                <ProjectLink id='lasearch' name='LaSearch AI' />
-              </div>
-            </div>
-          </article>
-
-          <article
-            id='sentiment-analysis'
-            data-anim=''
-            style={{ "--i": 1 } as CSSProperties}
-            className={`${card} scroll-mt-24 flex-[5_1_420px] bg-link text-white [--focus:#fff] narrow:basis-full`}>
-            <div className='flex flex-[1_0_300px] items-center justify-center bg-white p-7'>
-              <div className='plane near relative w-full max-w-[576px]'>
-                <SkeletonImage
-                  src={SentimentCard}
-                  alt='The app page: a sentence about Monday traffic is labeled negative'
-                  sizes='(min-width: 640px) 576px, 90vw'
-                  className='w-full'
-                />
-                {/* Over the Analyze button, and over the answer under it. */}
-                <div
-                  aria-hidden
-                  className='press absolute inset-x-[2%] bottom-[18%] top-[72.4%] rounded bg-white'
-                />
-                <div
-                  aria-hidden
-                  className='typed absolute inset-x-0 bottom-0 top-[86%] bg-white'
-                />
-              </div>
-            </div>
-            <div className='flex flex-col gap-2.5 px-10 pb-7 pt-8'>
-              <h3 className='text-[clamp(28px,2.7cqw,38px)] font-semibold leading-[1.1] tracking-[-0.028em]'>
-                Sentiment Analysis
-              </h3>
-              <p className='text-[#e3f0ff]'>
-                A model trained on Sentiment140, a large dataset of real tweets,
-                labels any sentence positive or negative.
-              </p>
-              <div className={links}>
-                <a
-                  href='https://sentiment-analysis-kjordan.vercel.app/'
-                  className={`card-link ${underlined}`}>
-                  Try a sentence
-                </a>
-                <ProjectLink
-                  id='sentiment-analysis'
-                  name='Sentiment Analysis'
-                  className={underlined}
-                />
-              </div>
-            </div>
-          </article>
-
-          <article
-            data-anim=''
-            className={`${smallCard} bg-[#f0d3ad] text-[#33190c]`}>
-            <Donuts className='plane near h-[300px] w-full px-5 pb-1.5 pt-[18px]' />
-            <div className='flex flex-1 flex-col gap-2 px-[34px] pb-[30px] pt-[26px]'>
-              <h3 className={smallTitle}>
-                Donut counting for a donut chain’s dispatch
-              </h3>
-              <p>
-                A YOLOv11 model that counts and classifies donuts, with 90%
-                average accuracy in cross-validation. Made for an IT solutions
-                company.
-              </p>
-            </div>
-          </article>
-
-          <article
-            id='lr-visualizer'
-            data-anim=''
-            style={{ "--i": 1 } as CSSProperties}
-            className={`${smallCard} scroll-mt-24 bg-night-card text-white`}>
-            <div className='flex h-[300px] items-center justify-center bg-white p-[22px]'>
-              <div className='plane near flex h-full items-center'>
-                <SkeletonImage
-                  src={RegressionCard}
-                  alt='The visualizer page: a scatter plot with a fitted line and the equation y = 0.83x + 27.3'
-                  sizes='221px'
-                  className='plot h-full w-auto'
-                />
-              </div>
-            </div>
-            <div className='flex flex-1 flex-col gap-2 px-[34px] pb-6 pt-[26px]'>
-              <h3 className={smallTitle}>Linear Regression Visualizer</h3>
-              <p className='mb-auto text-[#b0b0b6]'>
-                See how a model learns: gradient descent fits a line to the
-                data, one step at a time.
-              </p>
-              <div className={`${links} text-link-dark`}>
-                <a
-                  href='https://visualize-linear-regression.vercel.app'
-                  className='card-link'>
-                  Open the app
-                </a>
-                <ProjectLink
-                  id='lr-visualizer'
-                  name='Linear Regression Visualizer'
-                />
-              </div>
-            </div>
-          </article>
-
-          <article
-            id='digits-classification'
-            data-anim=''
-            style={{ "--i": 2 } as CSSProperties}
-            className={`${smallCard} scroll-mt-24 bg-night-card text-white shadow-[0_0_0_1px_#2c2c2e]`}>
-            <div className='flex h-[300px] items-center justify-center bg-black p-[22px]'>
-              <div className='plane near relative flex size-full items-center justify-center'>
-                <SkeletonImage
-                  src={DigitsCard}
-                  alt='A handwritten digit 5 drawn in white'
-                  sizes='256px'
-                  className='h-full w-auto'
-                />
-                {/* Follows the pen, in percent of the picture. See motion.css. */}
-                <svg
-                  viewBox='0 0 100 100'
-                  aria-hidden
-                  fill='none'
-                  stroke='#000'
-                  strokeWidth='21'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  className='absolute size-64'>
-                  <path
-                    className='uncover'
-                    pathLength={1}
-                    d='M72 20.5L40 14.5L37.5 47L62 47C82 49 82 72 67 78L49 78.5L20 61'
-                  />
-                </svg>
-              </div>
-            </div>
-            <div className='flex flex-1 flex-col gap-2 px-[34px] pb-6 pt-[26px]'>
-              <h3 className={smallTitle}>Digits Classification</h3>
-              <p className='mb-auto text-[#b0b0b6]'>
-                Sketch a digit and a convolutional neural network tells you what
-                you wrote.
-              </p>
-              <div className={`${links} text-link-dark`}>
-                <a
-                  href='https://digits-classification.vercel.app/'
-                  className='card-link'>
-                  Draw a digit
-                </a>
-                <ProjectLink
-                  id='digits-classification'
-                  name='Digits Classification'
-                />
-              </div>
-            </div>
-          </article>
+      ),
+    },
+  ],
+  [
+    {
+      id: "stock-forecasting",
+      name: "Stock Price Forecasting",
+      year: 2025,
+      text: "An LSTM that predicts Microsoft’s next closing price from the 29 days before it.",
+      link: { label: "See the code", href: "https://github.com/kentjordan/deep-learning" },
+      picture: (
+        <div className={`${pictureArea} px-[26px] pt-5 narrow:px-5`}>
+          <SkeletonImage
+            src={StockChart}
+            alt='Line chart of Microsoft’s stock price from July 2020 to September 2021. The model’s predictions follow the actual price, but rise and fall less sharply.'
+            sizes='350px'
+            className='plot w-full max-w-[350px]'
+          />
         </div>
+      ),
+    },
+    {
+      id: "autoencoders",
+      name: "Autoencoders",
+      year: 2025,
+      text: "Squeezes a picture into a small code, then rebuilds it. The model drew this cat from its code.",
+      link: { label: "See the code", href: "https://github.com/kentjordan/learn-autoencoders" },
+      picture: (
+        <div className={`${pictureArea} bg-[#f3dccb] p-[22px]`}>
+          <SkeletonImage
+            src={RebuiltCat}
+            alt='An orange cat looking at the camera, slightly blurry, as the model rebuilt it'
+            sizes='256px'
+            className='plane near h-full w-auto rounded-2xl'
+          />
+        </div>
+      ),
+    },
+    {
+      id: "ml-from-scratch",
+      name: "Machine Learning from Scratch",
+      year: 2024,
+      text: "Linear and logistic regression, written out by hand to learn how they work.",
+      link: { label: "See the code", href: "https://github.com/kentjordan/ml-from-scratch" },
+      picture: (
+        <div className={`${pictureArea} px-[26px] pt-5 narrow:px-5`}>
+          <LineChart
+            title='Logistic regression, cost by iteration'
+            description='Line chart of the model’s cost while it trains. It falls from 0.64 to 0.27 in the first 100 iterations, then levels off at 0.22 by iteration 1,400.'
+            values={logisticCost}
+            xTicks={[
+              { at: 0, label: "0" },
+              { at: 5, label: "500" },
+              { at: 10, label: "1,000" },
+              { at: 14, label: "1,400" },
+            ]}
+            yTicks={[0, 0.2, 0.4, 0.6, 0.8].map((at) => ({ at, label: String(at) }))}
+          />
+        </div>
+      ),
+    },
+  ],
+];
+
+/** AI inside a product, two to a row. */
+const applied: SmallProject[][] = [
+  [
+    {
+      id: "sentiment-analysis",
+      name: "Sentiment Analysis",
+      year: 2024,
+      text: "A model trained on Sentiment140, a large dataset of real tweets, labels any sentence positive or negative.",
+      link: { label: "Try a sentence", href: "https://sentiment-analysis-kjordan.vercel.app/" },
+      picture: (
+        <div className={`${tall} flex items-center justify-center bg-link px-[22px]`}>
+          <div className='plane near w-full max-w-[clamp(340px,31cqw,440px)] rounded-2xl bg-white p-4'>
+            <div className='relative'>
+              <SkeletonImage
+                src={SentimentCard}
+                alt='The app page: a sentence about Monday traffic is labeled negative'
+                sizes='408px'
+                className='w-full'
+              />
+              {/* Over the Analyze button, and over the answer under it. */}
+              <div
+                aria-hidden
+                className='press absolute inset-x-[2%] bottom-[18%] top-[72.4%] rounded bg-white'
+              />
+              <div
+                aria-hidden
+                className='typed absolute inset-x-0 bottom-0 top-[86%] bg-white'
+              />
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "legality",
+      name: "Legality",
+      year: 2024,
+      text: "A legal help app for the Philippines. I co‑founded it and built its AI agent, an LLM with RAG.",
+      link: { label: "Open the site", href: "https://legality-ai.vercel.app" },
+      picture: (
+        <div className={`${tall} overflow-hidden bg-[#0a2b38] px-[22px] pt-7`}>
+          <SkeletonImage
+            src={LegalityPhone}
+            alt='Prototype of the Legality app’s home screen, with Legal Advice with AI as its first choice'
+            sizes='320px'
+            className='plane near mx-auto w-[320px] max-w-full narrow:w-[282px]'
+          />
+        </div>
+      ),
+    },
+  ],
+  [
+    {
+      name: "Donut counting for a donut chain’s dispatch",
+      text: "A YOLOv11 model for an IT solutions company, with 90% average accuracy in cross‑validation.",
+      picture: (
+        <div className='bg-[#f0d3ad]'>
+          <Donuts className={`plane near ${tall} w-full px-5 pb-1.5 pt-[18px]`} />
+        </div>
+      ),
+    },
+    {
+      id: "scandish",
+      name: "ScanDish",
+      year: 2025,
+      text: "Names a Filipino dish from a photo, then writes a recipe for it.",
+      link: { label: "See the code", href: "https://github.com/kentjordan/scandish" },
+      picture: (
+        // The cover from its page, in two pieces: where the card is too narrow
+        // for both, the logo goes and the phones take the middle.
+        <div className={`${tall} overflow-hidden bg-[#ffe9cf] [container-type:size]`}>
+          <div className='flex size-full'>
+            <div className='hidden min-w-0 flex-1 items-center pl-[5%] [@container(min-aspect-ratio:29/20)]:flex'>
+              <SkeletonImage src={ScanDishLogo} alt='ScanDish' sizes='180px' className='mx-auto w-[82%] max-w-[170px]' />
+            </div>
+            {/* It runs past the bottom edge, so drifting never uncovers its end. */}
+            <SkeletonImage
+              src={ScanDishPhones}
+              alt='Two phones: one taking a photo of chicken adobo with the camera, and one showing the recipe for it under the same photo'
+              sizes='420px'
+              className='plane near h-[calc(100%+36px)] w-full object-contain object-bottom [@container(min-aspect-ratio:29/20)]:w-auto'
+            />
+          </div>
+        </div>
+      ),
+    },
+  ],
+];
+
+function SmallCard({ id, name, year, text, link, picture }: SmallProject) {
+  return (
+    <article id={id} data-anim='' className={`${smallCard} bg-white`}>
+      {picture}
+      <div className='flex flex-1 flex-col gap-2 px-[34px] pb-6 pt-[26px] narrow:px-6'>
+        <div className='flex items-baseline justify-between gap-4'>
+          <h4 className={smallTitle}>{name}</h4>
+          {year && <span className='text-muted'>{year}</span>}
+        </div>
+        <p className='mb-auto text-muted'>{text}</p>
+        {(link || id) && (
+          <div className={`${links} text-link`}>
+            {link && (
+              <a href={link.href} className='card-link'>
+                {link.label}<span className='sr-only'>: {name}</span>
+              </a>
+            )}
+            {id && <ProjectLink id={id} name={name} />}
+          </div>
+        )}
       </div>
-    </section>
+    </article>
+  );
+}
+
+function Group({ id, title, text, children }: {
+  id: string;
+  title: string;
+  text: string;
+  children: ReactNode;
+}) {
+  return (
+    <div id={id} className='scroll-mt-24 pt-[clamp(44px,6cqw,88px)]'>
+      <div className='plane far mb-[clamp(24px,3cqw,44px)] flex flex-col gap-3 px-[clamp(8px,4.2cqw,60px)]'>
+        <h3 data-anim='' className='unmask text-balance text-feature'>
+          {title}
+        </h3>
+        <p className='text-[21px] leading-[1.4] text-muted'>{text}</p>
+      </div>
+      {/* Each row swipes on its own. */}
+      <div className='flex flex-col gap-5'>{children}</div>
+    </div>
+  );
+}
+
+/** The Machine Learning and Applied AI/ML groups, inside the Work section. */
+export default function AI() {
+  return (
+    <div className='pb-[clamp(28px,4cqw,56px)]'>
+      <Group
+        id='machine-learning'
+        title='Machine Learning'
+        text='Models I built and trained myself, from linear regression to neural networks.'>
+        {machineLearning.map((row) => (
+          <div key={row[0].id} className={smallRow}>
+            {row.map((project) => (
+              <SmallCard key={project.name} {...project} />
+            ))}
+          </div>
+        ))}
+      </Group>
+
+      <Group
+        id='applied-ai'
+        title='Applied AI/ML'
+        text='AI put to work inside apps, and for a client.'>
+        {applied.map((row) => (
+          <div key={row[0].name} className={smallRow}>
+            {row.map((project) => (
+              <SmallCard key={project.name} {...project} />
+            ))}
+          </div>
+        ))}
+      </Group>
+    </div>
   );
 }

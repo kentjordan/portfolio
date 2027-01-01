@@ -226,25 +226,25 @@
     transform: rotate(-45deg);
   }
 
-  /* The two overlapping phones on the Pahapos card. */
+  /* The two phones on the Pahapos card. They overlap when it's narrow, and stay
+     together in the middle when it's wide. */
   .phones {
     position: relative;
-    flex: 1 1 480px;
-    min-width: 0;
-    min-height: 548px;
-    overflow: hidden;
+    margin-top: auto;
+    aspect-ratio: 13 / 8;
+    min-height: 360px;
   }
   .phone-front {
     position: absolute;
     width: 326px;
-    top: 48px;
-    right: 4%;
+    top: 8px;
+    right: max(4%, 50% - 320px);
   }
   .phone-back {
     position: absolute;
     width: 270px;
-    top: 128px;
-    left: 4%;
+    top: 76px;
+    left: max(4%, 50% - 320px);
   }
 
   /* An Experience row: its year or label, then the details. */
@@ -265,30 +265,34 @@
     transform-origin: left;
   }
 
-  @container page (max-width: 1020px) {
-    .phones {
-      flex-basis: 100%;
-    }
-    .phone-front {
-      right: 12%;
-    }
-    .phone-back {
-      left: 12%;
-    }
-  }
-
   @container page (max-width: 640px) {
-    .phones {
-      min-height: 424px;
+    /* A row to swipe through, out to the edges of the screen. --edge is the side
+       padding of its section, so it stops in line with the rest of the page. */
+    .swipe {
+      /* Keeps the cards' sr-only text inside the row. It's absolute, so it would
+         widen the page otherwise. */
+      position: relative;
+      margin-inline: calc(var(--edge) * -1);
+      padding-inline: var(--edge);
+      overflow: auto hidden;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--edge);
+      scrollbar-width: none;
+    }
+    .swipe::-webkit-scrollbar {
+      display: none;
+    }
+    .swipe > * {
+      scroll-snap-align: start;
     }
     .phone-front {
       width: 226px;
-      top: 32px;
       right: 16px;
     }
     .phone-back {
       width: 190px;
-      top: 120px;
+      top: 88px;
       left: 16px;
     }
     .row {

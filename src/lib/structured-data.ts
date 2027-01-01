@@ -16,7 +16,8 @@ export const homeData = {
       "@type": "WebSite",
       "@id": websiteId,
       // The name Google shows above the page's title.
-      name: "Kent Jordan",
+      name: "Kent John Jordan",
+      alternateName: "Kent Jordan",
       url: siteUrl,
       inLanguage: "en",
     },
@@ -28,8 +29,8 @@ export const homeData = {
       mainEntity: {
         "@type": "Person",
         "@id": personId,
-        name: "Kent Jordan",
-        alternateName: ["Kent John Jordan", "Kent John B. Jordan"],
+        name: "Kent John Jordan",
+        alternateName: ["Kent Jordan", "Kent John B. Jordan"],
         url: siteUrl,
         image: `${siteUrl}${Portrait.src}`,
         jobTitle: "Full-Stack Developer and AI Engineer",
@@ -86,14 +87,14 @@ export function pageData({
         author: {
           "@type": "Person",
           "@id": personId,
-          name: "Kent Jordan",
+          name: "Kent John Jordan",
           url: siteUrl,
         },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Kent Jordan", item: siteUrl },
+          { "@type": "ListItem", position: 1, name: "Kent John Jordan", item: siteUrl },
           { "@type": "ListItem", position: 2, name, item: url },
         ],
       },

@@ -4,6 +4,19 @@ export interface Picture {
     src: StaticImageData,
     /** What the picture shows, for people who can't see it. */
     alt: string,
+    /**
+     * For a picture too small to fill the page: the color of the panel it sits
+     * on, and the widest it can be shown, in pixels.
+     */
+    panel?: { color: string, width: number },
+}
+
+/** Python code from a project, shown as text. */
+export interface Code {
+    title: string,
+    /** Where the whole file is. */
+    href: string,
+    source: string,
 }
 
 /** A project and its page at /works/<id>. */
@@ -31,9 +44,11 @@ export interface Project {
     /** A client's words, exactly as written. */
     quote?: { text: string, by: string },
     /** The large picture at the top, or the demo that takes its place. */
-    top: Picture | "gradient-descent" | "binary-search",
+    top: Picture | "binary-search",
     /** Phone screens, shown in phone frames. */
     phones?: Picture[],
     /** More screenshots, two to a row. */
     more?: Picture[],
+    /** Code worth reading. The first one starts open. */
+    code?: Code[],
 }

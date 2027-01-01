@@ -35,7 +35,7 @@ export function PageNav({ backTo }: { backTo?: string }) {
         <GlassSurface />
         <ChevronLeft aria-hidden size={20} />
         <Logo className='h-5' />
-        <span className='sr-only'>Back to Kent Jordan</span>
+        <span className='sr-only'>Back to Kent John Jordan</span>
       </Link>
     </FloatingNav>
   );

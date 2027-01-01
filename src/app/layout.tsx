@@ -17,8 +17,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Kent Jordan | Full-Stack Developer and AI Engineer",
-    template: "%s | Kent Jordan",
+    default: "Kent John Jordan | Full-Stack Developer and AI Engineer",
+    template: "%s | Kent John Jordan",
   },
   description:
     "Kent John Jordan is a full-stack developer and AI engineer. See the web, mobile, and Mac apps, machine learning projects, and award-winning AI thesis.",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   // shouldn't set their own openGraph: it would replace this one and its image.
   openGraph: {
     type: "website",
-    title: "Kent John B. Jordan",
+    title: "Kent John Jordan",
   },
   // X falls back to the Open Graph image and title.
   twitter: {
