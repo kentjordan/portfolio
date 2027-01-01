@@ -415,7 +415,7 @@ export const projects: Project[] = [
         live: { href: "https://github.com/kentjordan/ml-from-scratch", label: "View on GitHub" },
         top: { src: ScratchLinear, alt: "Scatter plot of 500 points with one line through them. My code and scikit-learn both give y = 66.358x + 0.511.", panel: { color: "#ffffff", width: 640 } },
         more: [
-            { src: ScratchCost, alt: "Line chart of the logistic regression’s cost, falling from 0.64 to 0.27 in the first 100 iterations and leveling off at 0.22", panel: { color: "#ffffff", width: 640 } },
+            { src: ScratchCost, alt: "Line chart of the logistic regression’s cost, falling from 0.65 to 0.27 in the first 100 iterations and leveling off at 0.22", panel: { color: "#ffffff", width: 640 } },
         ],
         code: [
             { title: "Linear regression", href: "https://github.com/kentjordan/ml-from-scratch/blob/main/linear_regression.ipynb", source: linearRegression },

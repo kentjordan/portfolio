@@ -25,8 +25,8 @@ export default function About() {
             <LitWords>{summary}</LitWords>
           </p>
           <p data-anim='' className='rise text-[19px] leading-[1.48] text-muted'>
-            I take ownership of a project from the first plan to the final
-            release. I keep clients informed, respect budgets and deadlines, and
+            I’m a Filipino developer based in the Philippines. I take ownership
+            of a project from the first plan to the final release. I keep clients informed, respect budgets and deadlines, and
             base each decision on what is best for the users and the business.
             Beyond development, I keep exploring quantitative finance, machine
             learning, and agentic AI.

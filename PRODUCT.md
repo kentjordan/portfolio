@@ -16,7 +16,7 @@ When the two audiences need different things, hiring managers come first.
 
 ## Product Purpose
 
-The personal portfolio of Kent John Jordan, a full-stack developer and AI engineer. It shows what Kent has built, studied and won, so a visitor can judge the work and decide to get in touch.
+The personal portfolio of Kent John Jordan, a Filipino full-stack developer and AI engineer based in the Philippines. The site says so in the hero, the About section, the page title and the description, so people searching for a Filipino developer can find it (2027-01-01). It shows what Kent has built, studied and won, so a visitor can judge the work and decide to get in touch.
 
 Success is an email from a hiring manager about a role or, second, from a client about a project.
 

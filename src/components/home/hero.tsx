@@ -61,8 +61,8 @@ export default function Hero() {
         style={{ "--after": "650ms" } as CSSProperties}
         className='ahead relative mt-[calc(var(--portrait)*-.249)] flex flex-col items-center gap-5'>
         <p className='enter max-w-[35em] text-balance text-[clamp(19px,1.55cqw,24px)] font-semibold leading-[1.2] tracking-[-0.025em]'>
-          A full-stack developer and AI engineer turning ideas into software
-          customers love.{" "}
+          A Filipino full-stack developer and AI engineer turning ideas into
+          software customers love.{" "}
           <span className='text-night-text'>
             Obsessed with quant finance, machine learning, and agentic AI.
           </span>

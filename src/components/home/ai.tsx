@@ -32,8 +32,8 @@ interface SmallProject {
 
 /** The cost every 100 iterations, as logistic_regression.ipynb printed it. */
 const logisticCost = [
-  0.6446, 0.27239, 0.24762, 0.23684, 0.23071, 0.2268, 0.22415, 0.22229,
-  0.22093, 0.21994, 0.21919, 0.21863, 0.21821, 0.21788, 0.21763,
+  0.65127, 0.27361, 0.2486, 0.23769, 0.23146, 0.22749, 0.2248, 0.2229,
+  0.22153, 0.22052, 0.21976, 0.21919, 0.21876, 0.21843, 0.21817,
 ];
 
 // The donuts are an illustration. Every other picture is something the project
@@ -165,7 +165,7 @@ const machineLearning: SmallProject[][] = [
         <div className={`${pictureArea} px-[26px] pt-5 narrow:px-5`}>
           <LineChart
             title='Logistic regression, cost by iteration'
-            description='Line chart of the model’s cost while it trains. It falls from 0.64 to 0.27 in the first 100 iterations, then levels off at 0.22 by iteration 1,400.'
+            description='Line chart of the model’s cost while it trains. It falls from 0.65 to 0.27 in the first 100 iterations, then levels off at 0.22 by iteration 1,400.'
             values={logisticCost}
             xTicks={[
               { at: 0, label: "0" },

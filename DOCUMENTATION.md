@@ -391,7 +391,7 @@ The blue is `#0071ec` on light backgrounds and `#3f9eff` on dark ones. Nothing g
 - **Titles and descriptions.** The home page's are in `layout.tsx`. A project's are its `title` and `lead`, and a certificate page's come from its `title` and `lead`. No two pages should have the same one.
 - **Canonical links** tell search engines which address is the real one when a page can be reached at several, such as Vercel's own addresses for each deployment. A new page needs `alternates: { canonical: "/its-path" }`.
 - **`/sitemap.xml`** lists the home page and every project and certificate page. New ones are added on their own; a new kind of page has to be added in `sitemap.ts`.
-- **Structured data** (`src/lib/structured-data.ts`) says who Kent is, with the job, awards and profiles, and where each page sits. It repeats facts from the page, so update it when a job or award changes. Check it with the [Rich Results Test](https://search.google.com/test/rich-results).
+- **Structured data** (`src/lib/structured-data.ts`) says who Kent is, with the job, country, awards and profiles, and where each page sits. It repeats facts from the page, so update it when a job, award or country changes. Check it with the [Rich Results Test](https://search.google.com/test/rich-results).
 - **The 404 page** is left out of search results by Next.js.
 
 ## Configuration

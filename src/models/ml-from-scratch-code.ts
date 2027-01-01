@@ -35,8 +35,8 @@ export const linearRegression = `class LinearRegressionScratch:
         b_values = np.array([])
 
         for i in np.arange(50):
-            tmp_w = self.w - (a * self.__dJw(self.w, self.b))
-            tmp_b = self.b - (a * self.__dJb(self.w, self.b))
+            tmp_w = self.w - (self.a * self.__dJw(self.w, self.b))
+            tmp_b = self.b - (self.a * self.__dJb(self.w, self.b))
             self.w = tmp_w
             self.b = tmp_b
 
@@ -73,7 +73,7 @@ def logistic_cost(x: np.ndarray, y: np.ndarray, w: np.ndarray, b: float):
     '''
     sum = 0
     m = x.shape[0]
-    for i in range(m - 1):
+    for i in range(m):
         f = sigmoid(w, x[i], b)
         sum += logistic_loss(f, y[i])
 
@@ -89,7 +89,7 @@ def logistic_derivatives(x: np.ndarray, y: np.ndarray, w: np.ndarray, b: float):
     dj_dw = copy.deepcopy(w)
     dj_db = 0
 
-    for i in range(m - 1):
+    for i in range(m):
         f = sigmoid(w, x[i], b)
         for j in range(n):
             dj_dw[j] += (f - y[i]) * x[i][j]
