@@ -5,5 +5,26 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2027-01-02T03:23:33.653Z",
+        "reason": "The portfolio's own font: the site falls back to Inter, and its link preview image uses it. The social images match the site."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "social/src/slides.html"
+        ],
+        "createdAt": "2027-01-02T03:23:33.666Z",
+        "reason": "Each section is a fixed 1080x1350 canvas. Its content sits in a 72px inset box that is absolutely positioned, and only the chrome background and the portrait run to the edges, on purpose."
+      }
+    ]
   }
 }
