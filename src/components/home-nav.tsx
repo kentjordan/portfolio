@@ -5,10 +5,14 @@ import HomeMenu from "@/components/home-menu";
 import Logo from "@/components/logo";
 import { FloatingNav, barClass, pillClass } from "@/components/site-nav";
 
-/** The phone menu has room for all of them. The bar leaves out `menuOnly`. */
+/**
+ * The page's sections, in order, for the bar and the phone menu. `ai` is inside
+ * `work`, so it has to come after it: see `update`.
+ */
 const links = [
   { id: "work", label: "Work" },
-  { id: "certificates", label: "Certificates", menuOnly: true },
+  { id: "ai", label: "AI & ML" },
+  { id: "certificates", label: "Certificates" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
 ];
@@ -31,9 +35,11 @@ export default function HomeNav() {
   useEffect(() => {
     const bar = barRef.current;
     if (!bar) return;
-    let current: string | undefined;
+    const crossing = new Set<string>();
 
     const update = () => {
+      // The last one, so a section inside another wins over the one around it.
+      const current = links.filter(({ id }) => crossing.has(id)).pop()?.id;
       const link = bar.querySelector<HTMLElement>(`:scope > a[href="#${current}"]`);
       setReading(current);
       // The links have no width on phones, where they're hidden.
@@ -48,8 +54,8 @@ export default function HomeNav() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const { isIntersecting, target } of entries) {
-          if (isIntersecting) current = target.id;
-          else if (current === target.id) current = undefined;
+          if (isIntersecting) crossing.add(target.id);
+          else crossing.delete(target.id);
         }
         update();
       },
@@ -92,12 +98,13 @@ export default function HomeNav() {
           <Logo className='h-5' />
           <span className='sr-only'>Kent John Jordan</span>
         </a>
-        {links.filter(({ menuOnly }) => !menuOnly).map(({ id, label }) => (
+        {links.map(({ id, label }) => (
           <a
             key={id}
             href={`#${id}`}
             aria-current={reading === id ? "true" : undefined}
-            className='relative flex h-11 items-center px-3.5 narrow:hidden'>
+            // The padding shrinks just above phone width, so they all fit.
+            className='relative flex h-11 items-center whitespace-nowrap px-[clamp(8px,10cqw-56px,14px)] narrow:hidden'>
             {label}
           </a>
         ))}

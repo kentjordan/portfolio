@@ -318,7 +318,11 @@ function Group({ id, title, text, children }: {
 /** The Machine Learning and Applied AI/ML groups, inside the Work section. */
 export default function AI() {
   return (
-    <div className='pb-[clamp(28px,4cqw,56px)]'>
+    // The bar's link stops with the first heading as far down as a section's, so
+    // the margin is that distance less the group's own top padding.
+    <div
+      id='ai'
+      className='scroll-mt-[calc(theme(spacing.anchor)-clamp(44px,6cqw,88px))] pb-[clamp(28px,4cqw,56px)]'>
       <Group
         id='machine-learning'
         title='Machine Learning'

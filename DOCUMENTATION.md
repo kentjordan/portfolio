@@ -38,7 +38,7 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 | Animation | Plain CSS in `src/app/motion.css`, with one small script. No library. See [Motion](#motion). |
 | Loading bar | `nextjs-toploader`: the bar across the top of the screen while a route loads |
 | Link previews | `next/og` (`ImageResponse`) renders the Open Graph image at build time |
-| Icons | `lucide-react`, for the play and pause icons on the Listen button and the back arrow in the bar |
+| Icons | `lucide-react`, for the play and pause icons on the Listen button, the back arrow in the bar and the map pin in the hero |
 | Fonts | San Francisco on Apple devices. Inter everywhere else, through `next/font/google`. |
 
 ## Getting started
@@ -147,9 +147,10 @@ The last three are temporary so those addresses can become real pages later. Bro
 | `#top` | `home/hero.tsx` | Name, portrait, location and one-sentence introduction, over Liquid Chrome. The name sinks behind the portrait as the page scrolls. |
 | (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it |
 | `#work` | `home/work.tsx` | Featured work: Pahapos, LaSearch AI, wolab and Kleener in two columns, CLIEMB, Sent and COVID 19 Data Tracker in three, then the two groups below and the More projects list |
+| `#ai` | `home/ai.tsx` | The next two groups together, inside `#work`. The bar's AI & ML link goes here. |
 | `#machine-learning` | `home/ai.tsx` | Machine Learning, a group inside `#work`, in two rows of three: Digits Classification, Linear Regression Visualizer, ASL Letter Recognition; then Stock Price Forecasting, Autoencoders, Machine Learning from Scratch |
 | `#applied-ai` | `home/ai.tsx` | Applied AI/ML, a group inside `#work`, in two rows of two: Sentiment Analysis and Legality; then donut counting and ScanDish. LaSearch AI is with the two-column cards above instead. |
-| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans, in three groups: Machine learning, Awards, and Graph data and generative AI. It's in the phone menu, but not in the bar on wider screens. |
+| `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans, in three groups: Machine learning, Awards, and Graph data and generative AI. |
 | `#experience` | `home/experience.tsx` | Work and education |
 | `#about` | `home/about.tsx` | How Kent works, and the Listen button |
 | `#contact` | `contact-footer.tsx` | Email address, Copy email, social links |
@@ -284,7 +285,7 @@ The Databricks certificate shows the issuer's name instead of a picture, and isn
 | About text | `src/components/home/about.tsx` |
 | Recording | `src/assets/who-am-i.mp3`. Replace the file to change it; the button reads its length. It's the longer version of the About text, so the two don't need to match word for word. |
 | Email address and social links | `src/lib/contact.ts` |
-| Links in the bar and the phone menu | `links` in `src/components/home-nav.tsx`. `menuOnly` keeps one out of the bar. Each needs a section with the same `id`, with `pt-anchor` so its heading clears the bar. |
+| Links in the bar and the phone menu | `links` in `src/components/home-nav.tsx`. Keep them in the page's order, with a section inside another after the one around it, or the marker picks the wrong one. Each needs a section with the same `id`, with `pt-anchor` so its heading clears the bar. |
 | Site title and description | `metadata` in `src/app/layout.tsx` |
 | Site address | `siteUrl` in `src/lib/site.ts`. If the site moves to another domain, change it there: link previews, canonical links, the sitemap and the structured data all use it. |
 | Link preview | The image is `src/app/opengraph-image.tsx`; its title is `openGraph.title` in `src/app/layout.tsx`. Social networks load the image from the address in `src/lib/site.ts`. Facebook caches previews: after a deploy, paste the address into the [Sharing Debugger](https://developers.facebook.com/tools/debug/) and click "Scrape Again". |
