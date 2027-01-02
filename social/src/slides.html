@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social slides</title>
+<style>
+@font-face {
+  font-family: "Inter";
+  src: url(fonts/inter-latin.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: block;
+}
+:root {
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --paper: #f5f5f7;
+  --rule: #d2d2d7;
+  --rule-soft: #e3e3e8;
+  --action: #0071ec;
+  --link: #0062ce;
+  --link-dark: #3f9eff;
+  --night-text: #a1a1a6;
+  --device: #111112;
+  --A: ../../src/assets;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #777; }
+body {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.4;
+  letter-spacing: -0.011em;
+}
+img { display: block; }
+p { text-wrap: pretty; }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+
+.slide {
+  width: 1080px;
+  height: 1350px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  margin-bottom: 40px;
+}
+body.one .slide { display: none; margin: 0; }
+body.one .slide.on { display: block; }
+.slide.paper { background: var(--paper); }
+.slide.dark { background: #000; color: var(--paper); }
+
+/* The logo at the top, and the address and count at the bottom. */
+.mark { position: absolute; top: 66px; left: 72px; height: 38px; width: auto; }
+.foot {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  bottom: 58px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--muted);
+}
+.foot b { color: var(--ink); font-weight: 600; }
+.dark .foot { color: var(--night-text); }
+.dark .foot b { color: var(--paper); }
+
+.body {
+  position: absolute;
+  top: 164px;
+  left: 72px;
+  right: 72px;
+  bottom: 136px;
+  display: flex;
+  flex-direction: column;
+}
+.section-title {
+  font-size: 104px;
+  line-height: 1;
+  letter-spacing: -0.048em;
+}
+.section-lead {
+  margin-top: 20px;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.wide { left: 40px; right: 40px; }
+.wide .section-title, .wide .section-lead { padding: 0 32px; }
+
+/* ---------- 1. Hero ---------- */
+.chrome { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; opacity: .5; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%); mask-image: linear-gradient(to bottom, #000 62%, transparent 92%); }
+.hero-name {
+  position: absolute;
+  top: 118px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 134px;
+  line-height: .9;
+  letter-spacing: -0.055em;
+}
+.hero-portrait { position: absolute; left: 50%; top: 214px; width: 1060px; transform: translateX(-50%); }
+.hero-portrait img { width: 100%; }
+.hero-portrait .fade {
+  position: absolute;
+  left: -200px;
+  right: -200px;
+  bottom: -1px;
+  top: 52%;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / .62) 38%, rgb(0 0 0 / .93) 59%, #000 72%);
+}
+.hero-text {
+  position: absolute;
+  left: 80px;
+  right: 80px;
+  top: 858px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+.hero-text p {
+  font-size: 41px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.hero-text p span { color: var(--night-text); }
+.hero-text .place {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: -18px;
+  font-size: 31px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.hero-text .place svg { width: 31px; height: 31px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 76px;
+  padding: 0 38px;
+  border-radius: 38px;
+  background: var(--action);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- 2. What I do ---------- */
+.intro-h {
+  font-size: 80px;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.intro-h em { font-style: normal; color: var(--muted); }
+.services { margin-top: 56px; display: flex; flex-direction: column; }
+.services > div { border-top: 2px solid var(--rule-soft); padding: 26px 0 28px; display: grid; grid-template-columns: 290px 1fr; gap: 24px; }
+.services h3 { font-size: 38px; line-height: 1.15; letter-spacing: -0.03em; }
+.services p { font-size: 26px; line-height: 1.38; color: var(--muted); }
+.tools { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
+.tools span {
+  padding: 10px 20px;
+  border-radius: 24px;
+  background: var(--paper);
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Project cards ---------- */
+.grid2 { margin-top: 48px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 32px;
+  min-height: 0;
+}
+.card-text { padding: 36px 36px 0; display: flex; flex-direction: column; gap: 10px; }
+.card-text h3 { font-size: 46px; line-height: 1.05; letter-spacing: -0.04em; }
+.card-text p { font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.card-art { position: relative; flex: 1; margin-top: 26px; }
+
+.phone { position: absolute; background: var(--device); box-shadow: inset 0 0 0 1px #4a4a4d; }
+.phone img { width: 100%; }
+.pahapos .back { width: 186px; left: 44px; top: 54px; padding: 6px; border-radius: 32px; }
+.pahapos .back img { border-radius: 26px; }
+.pahapos .front { width: 222px; right: 40px; top: 6px; padding: 7px; border-radius: 38px; }
+.pahapos .front img { border-radius: 31px; }
+
+.lasearch .insights { position: absolute; left: 36px; top: 0; width: 760px; border-top-left-radius: 16px; overflow: hidden; }
+.lasearch .insights img { width: 100%; }
+.lasearch .insights svg { position: absolute; inset: 0; width: 100%; height: auto; mix-blend-mode: multiply; }
+.lasearch .chat {
+  position: absolute;
+  right: -18px;
+  top: 150px;
+  width: 290px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(120 120 128 / .28), 0 18px 48px rgb(0 0 0 / .28);
+}
+.lasearch .chat img { width: 100%; border-radius: 16px; }
+
+.wolab .shot { position: absolute; left: 36px; top: 0; width: 700px; border-top-left-radius: 14px; box-shadow: 0 0 0 1px #45464c; }
+
+.kleener .shot { position: absolute; left: 36px; right: 0; top: 0; bottom: 0; overflow: hidden; border-top-left-radius: 14px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+.kleener .shot img { width: 640px; }
+.kleener .scanline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  border-right: 3px solid var(--action);
+  background: linear-gradient(to right, rgb(0 113 236 / 0), rgb(0 113 236 / .25));
+}
+
+/* ---------- Small cards: a picture, then the name ---------- */
+.grid3 { margin-top: 44px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tile { display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: #fff; min-height: 0; }
+.tile .pic { flex: 1 1 0; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tile .pic > img { max-height: 100%; min-height: 0; }
+.tile .label { flex: none; padding: 20px 26px 24px; }
+.tile h3 { font-size: 27px; line-height: 1.12; letter-spacing: -0.028em; }
+.tile .year { display: block; margin-top: 4px; font-size: 21px; color: var(--muted); letter-spacing: -0.01em; }
+
+.applied .tile .pic { flex: 0 0 262px; }
+.applied .tile .label { flex: 1; padding: 24px 30px 24px; }
+.applied .tile h3 { font-size: 32px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.applied .tile h3 small { font-size: 22px; font-weight: 400; color: var(--muted); letter-spacing: -0.01em; }
+.applied .tile .label p { margin-top: 8px; font-size: 22px; line-height: 1.32; color: var(--muted); }
+
+/* ---------- Certificates ---------- */
+.certs2 { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+.certs2 .scan { aspect-ratio: 1.6; }
+.certs2 p { font-size: 24px; }
+.certs2 p span { font-size: 21px; }
+.also { margin-top: auto; padding-top: 22px; border-top: 2px solid var(--rule-soft); }
+.also h3 { font-size: 24px; letter-spacing: -0.02em; margin-bottom: 6px; }
+.also p { font-size: 22px; line-height: 1.4; color: var(--muted); }
+.certs { margin-top: 44px; display: flex; flex-direction: column; gap: 34px; }
+.row3.small { row-gap: 24px; }
+.row3.small .scan, .row3.small .issuer { aspect-ratio: 1.72; }
+.row3.small p { font-size: 20px; margin-top: 10px; }
+.certs h3 { font-size: 30px; letter-spacing: -0.025em; margin-bottom: 16px; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.scan { width: 100%; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 1px rgb(120 120 128 / .28); }
+.cert p { margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.cert p span { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); font-size: 19px; }
+.issuer {
+  width: 100%;
+  border-radius: 12px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--muted);
+  box-shadow: 0 0 0 1px rgb(120 120 128 / .28);
+}
+
+/* ---------- Experience ---------- */
+.rows { margin-top: 44px; display: flex; flex-direction: column; }
+.xrow { display: grid; grid-template-columns: 196px 1fr; gap: 28px; padding: 28px 0 30px; border-top: 2px solid var(--rule); }
+.xrow .when { font-size: 50px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; }
+.xrow h3 { font-size: 34px; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 8px; }
+.xrow p { font-size: 24px; line-height: 1.38; color: var(--muted); }
+.xrow p + p { margin-top: 8px; }
+.xrow .label { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.edu h4 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 4px; }
+
+/* ---------- About ---------- */
+.about-h { font-size: 112px; line-height: 1; letter-spacing: -0.05em; }
+.about-lead { margin-top: 64px; font-size: 45px; font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; }
+.about-more { margin-top: 40px; font-size: 32px; line-height: 1.45; color: var(--muted); }
+.sign { margin-top: auto; display: flex; align-items: center; gap: 24px; }
+.sign .face { width: 104px; height: 104px; border-radius: 50%; overflow: hidden; background: var(--paper); }
+.sign .face img { width: 190%; margin: -8% 0 0 -52%; }
+.sign b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.025em; }
+.sign span { font-size: 24px; color: var(--muted); }
+
+/* ---------- Contact ---------- */
+.chrome.low { top: auto; bottom: 0; height: 720px; opacity: .42; -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 60%); mask-image: linear-gradient(to bottom, transparent 8%, #000 60%); }
+.contact-fade { position: absolute; left: 0; right: 0; bottom: 380px; height: 340px; background: linear-gradient(to bottom, #000, rgb(0 0 0 / 0)); }
+.contact-h { font-size: 128px; line-height: .98; letter-spacing: -0.052em; }
+.email { margin-top: 48px; font-size: 50px; font-weight: 600; letter-spacing: -0.035em; color: var(--link-dark); }
+.socials { margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; padding-top: 34px; border-top: 2px solid #38383a; }
+.socials b { display: block; font-size: 27px; font-weight: 600; letter-spacing: -0.02em; }
+.socials span { font-size: 23px; color: var(--night-text); }
+</style>
+</head>
+<body>
+
+<!-- 1. Hero -->
+<section class="slide dark" id="s1">
+  <canvas class="chrome" data-time="7.3"></canvas>
+  <h1 class="hero-name">Kent John Jordan</h1>
+  <div class="hero-portrait">
+    <img src="../../src/assets/work/portrait.webp" alt="">
+    <div class="fade"></div>
+  </div>
+  <div class="hero-text">
+    <p class="place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Bacolod City, Philippines</p>
+    <p>A Filipino full-stack developer and AI engineer turning ideas into software customers love. <span>Obsessed with quant finance, machine learning, and agentic AI.</span></p>
+    <div class="pill">kjordan.vercel.app</div>
+  </div>
+</section>
+
+<!-- 2. What I do -->
+<section class="slide" id="s2">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body">
+    <h2 class="intro-h">I’ve been coding and deploying fully functional systems since 2017. <em>That was before the AI era.</em></h2>
+    <div class="services">
+      <div><h3>Web apps</h3><p>Landing pages, business sites, online platforms, and custom systems. Fast, responsive, and built to scale.</p></div>
+      <div><h3>Mobile apps</h3><p>Cross-platform apps for iOS and Android, from the first concept to an app that is ready for real use.</p></div>
+      <div><h3>ML and AI</h3><p>Predictive models, deep learning, generative AI, and autonomous agents, applied to practical problems.</p></div>
+    </div>
+    <div class="tools">
+      <span>TypeScript</span><span>React</span><span>Next.js</span><span>React Native</span><span>NestJS</span><span>FastAPI</span><span>PostgreSQL</span><span>Supabase</span><span>Docker</span><span>AWS</span><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>LangChain</span><span>Claude Code</span>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>2 / 9</span></div>
+</section>
+
+<!-- 3. Featured work -->
+<section class="slide paper" id="s3">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body wide">
+    <h2 class="section-title">Featured work</h2>
+    <div class="grid2">
+      <article class="card pahapos" style="background:#d32f2f;color:#fff">
+        <div class="card-text">
+          <h3>Pahapos</h3>
+          <p>A local food delivery app, live on the App Store and Google Play.</p>
+        </div>
+        <div class="card-art">
+          <div class="phone back"><img src="../../src/assets/work/pahapos/app-home.webp" alt=""></div>
+          <div class="phone front"><img src="../../src/assets/work/pahapos/app-order.webp" alt=""></div>
+        </div>
+      </article>
+      <article class="card lasearch" style="background:#016630;color:#fff">
+        <div class="card-text">
+          <h3>LaSearch AI</h3>
+          <p>Best Thesis, University of St.&nbsp;La&nbsp;Salle, 2026</p>
+        </div>
+        <div class="card-art">
+          <div class="insights">
+            <img src="../../src/assets/work/lasearch/card-insights.webp" alt="">
+            <svg viewBox="0 0 1470 1000" aria-hidden="true"><path d="M412 236H1356" stroke="#ffd60a" stroke-width="26"/></svg>
+          </div>
+          <div class="chat"><img src="../../src/assets/work/lasearch/card-chat.webp" alt=""></div>
+        </div>
+      </article>
+      <article class="card wolab" style="background:#131417;color:var(--paper)">
+        <div class="card-text">
+          <h3>wolab</h3>
+          <p>An agentic-first working environment for data, made for Mac.</p>
+        </div>
+        <div class="card-art">
+          <img class="shot" src="../../src/assets/work/wolab/diff.webp" alt="">
+        </div>
+      </article>
+      <article class="card kleener" style="background:#cfe2fb">
+        <div class="card-text">
+          <h3>Kleener</h3>
+          <p>See what’s taking up space on your Mac, and safely get it back.</p>
+        </div>
+        <div class="card-art">
+          <div class="shot">
+            <img src="../../src/assets/work/kleener/smart-cleanup.webp" alt="">
+            <div class="scanline"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>3 / 9</span></div>
+</section>
+
+<!-- 4. Machine Learning -->
+<section class="slide paper applied" id="s4">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body wide">
+    <h2 class="section-title">Machine Learning</h2>
+    <p class="section-lead">Models I built and trained myself, from linear regression to neural networks.</p>
+    <div class="grid2" style="margin-top:44px">
+      <div class="tile">
+        <div class="pic" style="background:#000;padding:26px"><img src="../../src/assets/work/digits-classification/card.webp" alt="" style="height:100%"></div>
+        <div class="label"><h3>Digits Classification <small>2024</small></h3><p>Sketch a digit and a convolutional neural network tells you what you wrote.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic" style="background:#dfe6f3;padding:26px;gap:11%">
+          <img src="../../src/assets/work/asl-recognition/l.webp" alt="" style="height:100%;border-radius:18px">
+          <div style="text-align:center"><span style="display:block;font-size:19px;color:#4d5668">Prediction</span><span style="display:block;font-size:112px;font-weight:600;line-height:1;letter-spacing:-0.03em">L</span></div>
+        </div>
+        <div class="label"><h3>ASL Letter Recognition <small>2024</small></h3><p>A convolutional neural network that reads sign language letters from a photo.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic" style="padding:22px 30px 6px"><img src="../../src/assets/work/stock-forecasting/chart.webp" alt="" style="width:100%"></div>
+        <div class="label"><h3>Stock Price Forecasting <small>2025</small></h3><p>An LSTM that predicts Microsoft’s next closing price from the 29 days before it.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic" style="background:#f3dccb;padding:26px"><img src="../../src/assets/work/autoencoders/rebuilt.webp" alt="" style="height:100%;border-radius:18px"></div>
+        <div class="label"><h3>Autoencoders <small>2025</small></h3><p>Squeezes a picture into a small code, then rebuilds it. The model drew this cat.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>4 / 9</span></div>
+</section>
+
+<!-- 5. Applied AI/ML -->
+<section class="slide paper applied" id="s5">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body wide">
+    <h2 class="section-title">Applied AI/ML</h2>
+    <p class="section-lead">AI put to work inside apps, and for a client.</p>
+    <div class="grid2" style="margin-top:44px">
+      <div class="tile">
+        <div class="pic" style="background:var(--link);padding:0 30px">
+          <div style="height:calc(100% - 44px);border-radius:16px;background:#fff;padding:12px"><img src="../../src/assets/work/sentiment-analysis/card.webp" alt="" style="height:100%;width:auto"></div>
+        </div>
+        <div class="label"><h3>Sentiment Analysis <small>2024</small></h3><p>Trained on real tweets from Sentiment140, it labels any sentence positive or negative.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic" style="background:#0a2b38;align-items:flex-start;padding-top:30px"><img src="../../src/assets/work/legality/phone.webp" alt="" style="width:320px;max-height:none"></div>
+        <div class="label"><h3>Legality <small>2024</small></h3><p>Legal help for the Philippines. I co&#8209;founded it and built its AI agent, an LLM with RAG.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic" style="background:#f0d3ad;padding:18px 24px 8px">
+          <svg id="donuts" viewBox="0 6 462 306" style="height:100%;width:auto;max-width:100%"></svg>
+        </div>
+        <div class="label"><h3>Donut counting</h3><p>A YOLOv11 model that counts donuts for a donut chain’s dispatch, made for a client.</p></div>
+      </div>
+      <div class="tile">
+        <div class="pic" style="background:#ffe9cf;align-items:stretch;justify-content:flex-start">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;padding-left:6%"><img src="../../src/assets/work/scandish/logo.webp" alt="" style="width:78%;max-width:160px"></div>
+          <img src="../../src/assets/work/scandish/card-phones.webp" alt="" style="height:calc(100% + 30px);width:auto;align-self:flex-start;margin-top:20px">
+        </div>
+        <div class="label"><h3>ScanDish <small>2025</small></h3><p>Names a Filipino dish from a photo, then writes a recipe for it.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>5 / 9</span></div>
+</section>
+
+<!-- 6. Certificates and awards -->
+<section class="slide" id="s6">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body">
+    <h2 class="section-title" style="font-size:88px">Certificates and awards</h2>
+    <div class="certs2">
+      <div class="cert"><img class="scan" src="../../src/assets/Best_Thesis_Certificate_scan.png" alt=""><p>Best Thesis, LaSearch AI<span>University of St.&nbsp;La&nbsp;Salle, 2026</span></p></div>
+      <div class="cert"><img class="scan" src="../../src/assets/certificates/cert-6.png" alt=""><p>Machine Learning Specialization<span>Stanford Online and DeepLearning.AI, 2024</span></p></div>
+      <div class="cert"><img class="scan" src="../../src/assets/certificates/cert-2.png" alt=""><p>1st Runner-Up, Code Fest<span>STI Tagisan ng Talino, 2020</span></p></div>
+      <div class="cert"><img class="scan" src="../../src/assets/certificates/cert-1.jpg" alt=""><p>3rd Prize, “The Matrix” Coding Game<span>Programming Philippines, 2020</span></p></div>
+    </div>
+    <div class="also">
+      <h3>More courses</h3>
+      <p>Linear Algebra for Machine Learning and Data Science, and NLP with Classification and Vector Spaces, from DeepLearning.AI. Neo4j Fundamentals and Introduction to Neo4j Graph Data Science, from Neo4j GraphAcademy. Generative AI Fundamentals, from Databricks.</p>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>6 / 9</span></div>
+</section>
+
+<!-- 7. Experience -->
+<section class="slide paper" id="s7">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body">
+    <h2 class="section-title">Experience</h2>
+    <div class="rows">
+      <div class="xrow">
+        <div class="when">Now</div>
+        <div>
+          <h3>Full-Stack Developer, WrkPod Inc.</h3>
+          <p>Since December 2025. For Stoop Studios LLC, I develop and maintain AI-powered products that serve hundreds of users in the United States and Australia.</p>
+          <p>I led development of an AI compliance checker for a government energy efficiency department in Australia.</p>
+        </div>
+      </div>
+      <div class="xrow">
+        <div class="when">2026</div>
+        <div>
+          <h3>Co-founder, Pahapos</h3>
+          <p>Since January 2026. A local food delivery app, live on the App Store and Google Play.</p>
+        </div>
+      </div>
+      <div class="xrow">
+        <div class="when">2023</div>
+        <div>
+          <h3>Freelance Full-Stack Developer</h3>
+          <p>July 2023 to August 2025. Web, mobile, and AI work for clients.</p>
+        </div>
+      </div>
+      <div class="xrow">
+        <div class="label">Education</div>
+        <div class="edu">
+          <div><h4>University of St. La Salle</h4><p>BS Computer Science, from 2021.</p></div>
+          <div><h4>STI College Lipa</h4><p>Information and Communications Technology, from 2017.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>7 / 9</span></div>
+</section>
+
+<!-- 8. About -->
+<section class="slide" id="s8">
+  <img class="mark" src="../../src/assets/logo/mark-on-light.svg" alt="">
+  <div class="body">
+    <h2 class="about-h">I’m not a typical full&#8209;stack developer.</h2>
+    <p class="about-lead">I also help startups and companies make product decisions: how a feature affects user retention, how to keep compute and storage costs within budget, and how to shorten the development timeline.</p>
+    <p class="about-more">I take ownership of a project from the first plan to the final release, and base each decision on what is best for the users and the business.</p>
+    <div class="sign">
+      <div class="face"><img src="../../src/assets/work/portrait.webp" alt=""></div>
+      <div><b>Kent John Jordan</b><span>Filipino full-stack developer and AI engineer</span></div>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>8 / 9</span></div>
+</section>
+
+<!-- 9. Contact -->
+<section class="slide dark" id="s9">
+  <canvas class="chrome low" data-time="19.6"></canvas>
+  <img class="mark" src="../../src/assets/logo/mark-on-dark.svg" alt="">
+  <div class="body">
+    <h2 class="contact-h">Tell me what you want to build.</h2>
+    <p class="email">job.kjordan@gmail.com</p>
+    <div class="socials">
+      <div><b>GitHub</b><span>github.com/kentjordan</span></div>
+      <div><b>LinkedIn</b><span>linkedin.com/in/kjordannn</span></div>
+      <div><b>Twitter</b><span>@_kentjordan</span></div>
+      <div><b>Facebook</b><span>facebook.com/kentaki.dev</span></div>
+    </div>
+  </div>
+  <div class="foot"><b>kjordan.vercel.app</b><span>9 / 9</span></div>
+</section>
+
+<script>
+// Show one slide with ?s=N, or all of them.
+const n = new URLSearchParams(location.search).get("s");
+if (n) {
+  document.body.classList.add("one");
+  document.getElementById("s" + n).classList.add("on");
+}
+
+// The donuts from src/components/illustrations/donuts.tsx, settled.
+const donuts = [
+  { x: 18, y: 20, icing: "#f28bb0", sprinkle: "#ffffff", d: "M111 77L113 85M106 96L108 104M85 120L79 125M65 113L70 120M52 95L58 100M51 62L45 67M67 52L72 59M94 45L87 49M109 65L106 72" },
+  { x: 167, y: 20, icing: "#5a3220", sprinkle: "#f7d9a4", d: "M263 84L269 89M258 102L250 104M230 116L234 123M212 110L205 113M196 87L198 95M196 69L203 73M205 52L213 53M228 44L233 51M256 59L260 66" },
+  { x: 316, y: 20, icing: "#fff4e2", sprinkle: "#f28bb0", d: "M410 86L412 94M408 101L413 107M387 118L391 124M355 117L363 119M355 97L350 103M349 68L353 75M355 56L363 57M394 45L386 46M409 61L417 61" },
+  { x: 18, y: 170, icing: "#fff4e2", sprinkle: "#5a3220", d: "M122 223L121 231M107 259L99 262M89 269L84 275M64 258L70 263M47 241L39 243M50 221L43 226M65 195L64 203M88 195L93 201M113 213L121 214" },
+  { x: 167, y: 170, icing: "#f28bb0", sprinkle: "#5a3220", d: "M273 238L269 245M262 252L269 255M227 270L234 272M218 264L216 272M189 241L195 246M187 228L195 228M223 203L217 208M243 192L242 200M260 214L256 221" },
+  { x: 316, y: 170, icing: "#e9b45c", sprinkle: "#5a3220", d: "M423 229L417 234M403 256L411 257M393 264L393 272M354 261L361 264M345 245L345 253M345 226L338 230M356 203L359 210M386 200L392 205M407 207L415 209" },
+];
+document.getElementById("donuts").innerHTML = donuts.map(({ x, y, icing, sprinkle, d }, i) => {
+  const cx = x + 64, cy = y + 64;
+  return `<g>
+    <circle cx="${cx + 5}" cy="${cy + 9}" r="55" fill="#d9b48a"/>
+    <circle cx="${cx}" cy="${cy}" r="55" fill="#c98540"/>
+    <circle cx="${cx}" cy="${cy}" r="48" fill="${icing}"/>
+    <path d="${d}" stroke="${sprinkle}" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="20" fill="#c98540"/>
+    <circle cx="${cx}" cy="${cy + 2}" r="15" fill="#f0d3ad"/>
+    <rect x="${x}" y="${y}" width="128" height="128" fill="none" stroke="#0062ce" stroke-width="3"/>
+    <rect x="${x - 1.5}" y="${y - 1.5}" width="30" height="24" fill="#0062ce"/>
+    <text x="${x + 13.5}" y="${y + 16}" text-anchor="middle" font-size="16" font-weight="600" font-family="Inter" fill="#fff">${i + 1}</text>
+  </g>`;
+}).join("");
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>
