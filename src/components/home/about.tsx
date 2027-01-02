@@ -1,9 +1,4 @@
-import type { CSSProperties } from "react";
 import ListenButton from "@/components/listen-button";
-import LitWords, { countWords } from "@/components/lit-words";
-
-const summary =
-  "I also help startups and companies make product decisions: how a feature affects user retention, how to keep compute and storage costs within budget, and how to shorten the development timeline.";
 
 /**
  * The short bio. The recording under it reads an earlier, longer version of the
@@ -19,11 +14,6 @@ export default function About() {
           I’m not a typical full&#8209;stack developer.
         </h2>
         <div className='plane near flex flex-col gap-6 pt-2'>
-          <p
-            style={{ "--n": countWords(summary) } as CSSProperties}
-            className='lit text-[clamp(21px,1.9cqw,26px)] font-semibold leading-[1.36] tracking-[-0.02em]'>
-            <LitWords>{summary}</LitWords>
-          </p>
           <p data-anim='' className='rise text-[19px] leading-[1.48] text-muted'>
             I’m a Filipino developer based in Bacolod City, Philippines. I take
             ownership of a project from the first plan to the final release. I
