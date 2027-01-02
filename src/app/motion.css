@@ -85,9 +85,11 @@
     animation-delay: calc(var(--i, 0) * 80ms);
   }
 
-  /* Headings come up from behind their own baseline. */
+  /* Headings come up from behind their own baseline. While one waits, its top
+     2px stay, which are blank: clipped to nothing, it never counts as on screen
+     on phones, and would stay hidden. */
   [data-anim="wait"].unmask {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 calc(100% - 2px) 0);
   }
   [data-anim="play"].unmask {
     animation: unmask 1s var(--ease-out) backwards;
