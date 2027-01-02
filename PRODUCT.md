@@ -33,7 +33,7 @@ Quantitative finance is a stated interest. No quant project exists yet, so it ca
 
 ## Operating Context
 
-- A home page (hero, skills, featured work with the Machine Learning and Applied AI/ML groups, certificates and awards, experience, about, contact) with a page for each project and for each certificate or award that has a picture.
+- A home page (hero, skills, featured work with the Machine Learning and Applied AI/ML groups, certificates and awards, experience, a 3D timeline from 2017 to now, about, contact) with a page for each project and for each certificate or award that has a picture.
 - Contact is by email only, at the end of the home page (`/#contact`), one click from the bar at the top. It also links to GitHub, LinkedIn, Twitter and Facebook.
 - Shared links show a preview image with the portrait and the name "Kent John Jordan".
 
@@ -41,7 +41,7 @@ Quantitative finance is a stated interest. No quant project exists yet, so it ca
 
 - Next.js 16 (App Router), TypeScript and Tailwind CSS, deployed on Vercel with Node.js 24.x.
 - No backend, CMS, database or environment variables. All content is in the source, so a content change is a code change and a redeploy.
-- Projects live in `src/models/projects.ts` and certificates in `src/models/certificates.ts`. The home page's cards, jobs and awards are written in `src/components/home/`.
+- Projects live in `src/models/projects.ts` and certificates in `src/models/certificates.ts`. The home page's cards, jobs and awards are written in `src/components/home/`, and its timeline in `src/models/timeline.ts`.
 - **End clients aren't named.** Kent decided on 2026-12-30 to describe the clients behind the WrkPod, Stoop Studios and freelance work, not name them, for example "a government energy efficiency department in Australia". WrkPod Inc. and Stoop Studios LLC themselves are named.
 - `DOCUMENTATION.md` is the developer reference and lists known issues.
 
@@ -77,6 +77,7 @@ Kent's own Apple-style design, built in December 2026: large tight headlines, bl
 - **AI projects from Kent's GitHub, each with a page:** Legality, Stock Price Forecasting, ASL Letter Recognition, Autoencoders, Machine Learning from Scratch, ScanDish. Each page links to its code. The site's text gives no accuracy for them; the ASL page shows the scores in the notebook's own training log. ScanDish's logo was made by Gian Aibo Chua Boyero. Legality is a team's: its site lists Kent (CTO), Michael Perry (CEO) and Franz Dela Victoria (COO) as co-founders. Kent is the only committer on its AI agent, app and website.
 - **Testimonials (2):** Maria De Castro (CLIEMB) and Joshua Yabyabin (Go Explore Batangas), in `src/models/projects.ts`.
 - **Work:** Full-Stack Developer at WrkPod Inc., serving US-based Stoop Studios LLC, December 2025 to present. Freelance from July 2023 to August 2025.
+- **School:** STI College Lipa, 2017 to 2020, and University of St. La Salle, 2021 to now (years confirmed by Kent on 2027-01-02).
 - **Startup:** co-founded Pahapos. Kent built the web app and the merchant portal; co-founder Franz Dela Victoria developed the Flutter app; Michael Perry leads operations and marketing.
 - **Awards, with scans:** Best Thesis (LaSearch AI, group lead), 1st Runner-Up at Code Fest, 3rd Prize in "The Matrix" Coding Game.
 - **Certificates, with scans:** the full Machine Learning Specialization, and one course each from the Mathematics for ML and the NLP specializations, listed by course name. Also two Neo4j GraphAcademy courses, each with a link to verify it. The Databricks certificate has no picture in the repo.

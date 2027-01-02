@@ -14,6 +14,7 @@ const links = [
   { id: "ai", label: "AI & ML" },
   { id: "certificates", label: "Certificates" },
   { id: "experience", label: "Experience" },
+  { id: "timeline", label: "Timeline" },
   { id: "about", label: "About" },
 ];
 
@@ -104,7 +105,7 @@ export default function HomeNav() {
             href={`#${id}`}
             aria-current={reading === id ? "true" : undefined}
             // The padding shrinks just above phone width, so they all fit.
-            className='relative flex h-11 items-center whitespace-nowrap px-[clamp(8px,10cqw-56px,14px)] narrow:hidden'>
+            className='relative flex h-11 items-center whitespace-nowrap px-[clamp(5px,9cqw-53px,14px)] narrow:hidden'>
             {label}
           </a>
         ))}

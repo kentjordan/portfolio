@@ -325,6 +325,282 @@
     .ahead {
       animation-name: ahead;
     }
+
+    /* ---- The timeline: the camera travels along a road, from 2017 to now.
+     *
+     * The stage stays on screen while its section, --screens tall, scrolls by.
+     * Everything on the road is placed from where it meets the eye: x across,
+     * y 0 on the ground, and z away from it. Nothing is read closer than z 0,
+     * where it has its real size, so its text is never enlarged. A window
+     * too short for it gets the flat timeline. */
+    @media (min-height: 600px) {
+      .road {
+        --screens: 6;
+        --lens: 900px;
+        --middle: 50%;
+        /* Below the heading, even in a short window. */
+        --horizon: max(36svh, 250px);
+        /* The height of the eye above the road. Labels end up near the bottom,
+           just above the Skip button. */
+        --eye: calc(100svh - 88px - var(--horizon));
+        --pitch: 46px;
+        /* From the middle of the road to the labels. */
+        --half: calc(var(--reach) * var(--pitch) + 56px);
+        --label: min(50cqw - var(--half) - 32px, 560px);
+        /* Pixels for each pixel of road. */
+        --stretch: 1px;
+        /* On the road: how far from the eye it starts, how far from Now it stops,
+           and how far ahead a label appears. */
+        --start: 350;
+        --stop: 800;
+        --ahead: 980;
+        --trip: calc(var(--length) - var(--stop) + var(--start));
+        height: calc(var(--screens) * 100svh);
+      }
+      .road-stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
+      }
+      .road-head {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+      }
+      .road-view {
+        position: absolute;
+        inset: 0;
+        width: auto;
+        max-width: none;
+        padding: 0;
+        overflow: clip;
+        perspective: var(--lens);
+        perspective-origin: var(--middle) var(--horizon);
+      }
+      /* Hides the far end. */
+      .road-view::after {
+        content: "";
+        position: absolute;
+        inset: calc(var(--horizon) - 1px) 0 auto;
+        height: 18svh;
+        background: linear-gradient(#000 35%, transparent);
+      }
+
+      /* The year being passed, over the horizon. */
+      .road-year {
+        --enter: calc((var(--from) + var(--start) - 170) / var(--trip) * 100%);
+        --leave: calc((var(--next, var(--last)) + var(--start) - 170) / var(--trip) * 100%);
+        --last: calc(var(--length) - var(--stop) + 90);
+        z-index: 1;
+        top: auto;
+        bottom: calc(100svh - var(--horizon) - 5svh);
+        left: var(--middle);
+        font-size: clamp(88px, 15svh, 150px);
+        transform: translateX(-50%);
+        animation:
+          year-in linear both,
+          year-out linear forwards;
+        animation-timeline: --deck;
+        animation-range:
+          contain calc(var(--enter) - 1.6%) contain calc(var(--enter) + 0.4%),
+          contain calc(var(--leave) - 1.6%) contain var(--leave);
+      }
+      .road-year:first-child {
+        animation-name: none, year-out;
+      }
+      .road-now {
+        --from: var(--last) !important;
+        animation-name: year-in;
+      }
+
+      .road-world {
+        position: absolute;
+        left: var(--middle);
+        top: calc(var(--horizon) + var(--eye));
+        width: 0;
+        height: 0;
+        transform-style: preserve-3d;
+        animation: travel linear both;
+        animation-timeline: --deck;
+        animation-range: contain;
+      }
+      .road-list,
+      .road-entry {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+      }
+      .road-entry {
+        --on: var(--side);
+        --x: calc(var(--lane) * var(--pitch));
+        --z: calc(var(--from) * var(--stretch) * -1);
+        /* When it reaches the eye. */
+        --at: calc((var(--from) + var(--start)) / var(--trip) * 100%);
+      }
+      .road-entry > * {
+        top: auto;
+        left: 0;
+      }
+      .road-line {
+        --wide: 26px;
+        width: var(--wide);
+        height: calc((var(--to) - var(--from)) * var(--stretch));
+        border-radius: 0;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          color-mix(in srgb, var(--color) 28%, transparent) 38%,
+          var(--color) 41% 59%,
+          color-mix(in srgb, var(--color) 28%, transparent) 62%,
+          transparent
+        );
+        transform-origin: 50% 0;
+        transform: translate3d(calc(var(--x) - var(--wide) / 2), 0, var(--z)) rotateX(-90deg);
+      }
+      /* What's still going on runs past Now, to the horizon. */
+      .road-entry[data-ongoing] .road-line {
+        height: calc((var(--to) - var(--from) + 5000) * var(--stretch));
+      }
+      /* They appear ahead, and fade as they reach the eye. The camera stops
+         before the last ones get there, so those never fade: past 100%, when the
+         section scrolls away, --late puts the end out of reach. */
+      .road-dot,
+      .road-arm,
+      .road-label {
+        --seen: calc(var(--at) - var(--ahead) / var(--trip) * 100%);
+        --near: calc(var(--at) - var(--ahead) / var(--trip) * 70%);
+        --late: max(0%, (var(--at) - 99%) * 1000);
+        bottom: 0;
+        animation:
+          appear linear both,
+          pass linear forwards;
+        animation-timeline: --deck;
+        animation-range:
+          contain var(--seen) contain var(--near),
+          contain calc(var(--at) - 0.5% + var(--late)) contain calc(var(--at) + 0.6% + var(--late));
+      }
+      /* One that can't be seen can't be clicked. */
+      .road-label {
+        animation:
+          appear linear both,
+          pass linear forwards,
+          reach linear both,
+          unreach linear forwards;
+        animation-timeline: --deck;
+        animation-range:
+          contain var(--seen) contain var(--near),
+          contain calc(var(--at) - 0.5% + var(--late)) contain calc(var(--at) + 0.6% + var(--late));
+      }
+      .road-dot {
+        --wide: 20px;
+        width: var(--wide);
+        height: var(--wide);
+        margin-bottom: calc(var(--wide) / -2);
+        transform: translate3d(calc(var(--x) - var(--wide) / 2), 0, var(--z));
+      }
+      /* From the dot, across the road, to the label. */
+      .road-arm {
+        display: block;
+        width: calc(var(--half) - var(--on) * var(--x));
+        height: 2px;
+        background: var(--color);
+        transform: translate3d(
+          calc((1 + var(--on)) / 2 * var(--x) - (1 - var(--on)) / 2 * var(--half)),
+          0,
+          var(--z)
+        );
+      }
+      .road-label {
+        right: auto;
+        width: max-content;
+        max-width: var(--label);
+        margin: 0 0 -14px;
+        transform: translate3d(
+          calc(var(--on) * (var(--half) + 12px) - (1 - var(--on)) / 2 * 100%),
+          0,
+          var(--z)
+        );
+      }
+      .road-title {
+        font-size: clamp(21px, 3svh, 27px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .road-when {
+        margin-top: 3px;
+        font-size: clamp(14px, 2svh, 18px);
+      }
+      @container page (min-width: 901px) {
+        .road-label[data-side="left"] {
+          text-align: right;
+        }
+      }
+      /* On tablets and phones the road is on the left, and every label to the
+         right of it. */
+      @container page (max-width: 900px) {
+        .road {
+          --middle: 24cqw;
+          --pitch: 28px;
+          --half: calc(var(--reach) * var(--pitch) + 24px);
+          --label: calc(100cqw - var(--middle) - var(--half) - 24px);
+          --stretch: 1.5px;
+          --ahead: 560;
+        }
+        .road-year {
+          left: theme(spacing.gutter);
+          transform: none;
+        }
+        .road-entry {
+          --on: 1;
+        }
+      }
+      @container page (max-width: 640px) {
+        .road {
+          --lens: 800px;
+          --middle: 17cqw;
+          --horizon: max(36svh, 290px);
+          --pitch: 13px;
+          --half: calc(var(--reach) * var(--pitch) + 14px);
+          --label: calc(100cqw - var(--middle) - var(--half) - 38px);
+          --stretch: 1.3px;
+          --ahead: 570;
+        }
+        .road-year {
+          font-size: 72px;
+        }
+        .road-line {
+          --wide: 16px;
+        }
+        .road-dot {
+          --wide: 12px;
+        }
+        .road-title {
+          font-size: clamp(15px, 4.5cqw, 20px);
+        }
+        .road-when {
+          font-size: clamp(12px, 3.6cqw, 14px);
+        }
+      }
+      /* A low eye sees the labels closer together, so these spread them out and
+         show fewer. Most phones are this short, with the browser's toolbars. */
+      @media (max-height: 760px) {
+        @container page (min-width: 901px) {
+          .road {
+            --stretch: 1.3px;
+            --ahead: 760;
+          }
+        }
+        @container page (max-width: 640px) {
+          .road {
+            --stretch: 2.2px;
+            --stop: 600;
+            --ahead: 380;
+          }
+        }
+      }
+    }
   }
 
   /* ---- Feedback -------------------------------------------------------- */
@@ -537,6 +813,47 @@
 @keyframes ahead {
   to {
     translate: 0 -84px;
+  }
+}
+/* Along the timeline's road. */
+@keyframes travel {
+  from {
+    transform: translateZ(calc(var(--start) * var(--stretch) * -1));
+  }
+  to {
+    transform: translateZ(calc((var(--length) - var(--stop)) * var(--stretch)));
+  }
+}
+@keyframes pass {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes reach {
+  from,
+  30% {
+    pointer-events: none;
+  }
+  31% {
+    pointer-events: auto;
+  }
+}
+@keyframes unreach {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+@keyframes year-in {
+  from {
+    opacity: 0;
+    scale: 0.55;
+  }
+}
+@keyframes year-out {
+  to {
+    opacity: 0;
+    scale: 1.7;
   }
 }
 @keyframes swap {

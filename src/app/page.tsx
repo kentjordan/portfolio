@@ -6,6 +6,7 @@ import Certificates from "@/components/home/certificates";
 import Experience from "@/components/home/experience";
 import Hero from "@/components/home/hero";
 import Intro from "@/components/home/intro";
+import Timeline from "@/components/home/timeline";
 import Work from "@/components/home/work";
 import JsonLd from "@/components/json-ld";
 import { homeData } from "@/lib/structured-data";
@@ -24,6 +25,7 @@ export default function Home() {
         <Work />
         <Certificates />
         <Experience />
+        <Timeline />
         <About />
       </main>
       <ContactFooter />

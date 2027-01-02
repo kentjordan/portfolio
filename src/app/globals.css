@@ -265,6 +265,106 @@
     transform-origin: left;
   }
 
+  /*
+   * The home page's timeline, lying flat: years, then parallel lines, then
+   * labels. motion.css stands it up in 3D. Positions come from lib/timeline.ts
+   * in pixels of road: --from and --to along it, --lane across it.
+   */
+  .road {
+    --scale: 0.5px;
+    --pitch: 14px;
+    --gap: 20px;
+    --years: 76px;
+    --road: calc((var(--reach) * 2 + 1) * var(--pitch));
+  }
+  .road-stage {
+    position: relative;
+  }
+  .road-head {
+    margin-bottom: 48px;
+  }
+  /* As tall as the timeline, so the button in it can stay at the bottom of the
+     window. */
+  .road-skip {
+    @apply pointer-events-none absolute inset-0 z-[2] flex items-end justify-end px-gutter pb-5;
+  }
+  .road-skip > a {
+    pointer-events: auto;
+    position: sticky;
+    bottom: 20px;
+  }
+  .road-view {
+    @apply relative mx-auto max-w-[1200px] pb-section;
+    width: calc(100% - 2 * theme(spacing.gutter));
+  }
+  .road-world {
+    position: relative;
+    height: calc(var(--length) * var(--scale) + 24px);
+  }
+  .road-year,
+  .road-entry > * {
+    position: absolute;
+    top: calc(var(--from) * var(--scale));
+  }
+  .road-year {
+    @apply font-semibold leading-none tracking-[-0.04em] text-night-text;
+    font-size: 28px;
+  }
+  .road-now {
+    color: #ffffff;
+  }
+  .road-line {
+    left: calc(var(--years) + (var(--lane) + var(--reach) + 0.5) * var(--pitch) - 2px);
+    width: 4px;
+    height: calc((var(--to) - var(--from)) * var(--scale));
+    border-radius: 2px;
+    background: var(--color);
+  }
+  .road-dot {
+    left: calc(var(--years) + (var(--lane) + var(--reach) + 0.5) * var(--pitch) - 6px);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color);
+  }
+  .road-arm {
+    display: none;
+  }
+  .road-label {
+    left: calc(var(--years) + var(--road) + var(--gap));
+    right: 0;
+    margin-top: -5px;
+    /* The same color as its line. */
+    color: var(--color);
+  }
+  .road-label::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+  .road-label:hover {
+    text-decoration: none;
+  }
+  .road-label:hover .road-title {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+  }
+  .road-chevron {
+    display: inline;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: -0.15em;
+    stroke-width: 3;
+    vertical-align: -0.06em;
+  }
+  .road-title {
+    @apply text-[17px] font-semibold leading-[1.25] tracking-[-0.018em];
+  }
+  .road-when {
+    @apply text-[15px] leading-[1.35];
+  }
+
   @container page (max-width: 640px) {
     /* A row to swipe through, out to the edges of the screen. --edge is the side
        padding of its section, so it stops in line with the rest of the page. */
@@ -298,6 +398,22 @@
     .row {
       grid-template-columns: minmax(0, 1fr);
       gap: 8px;
+    }
+    .road {
+      --pitch: 10px;
+      --gap: 14px;
+      --years: 52px;
+      /* Longer, because more labels wrap. */
+      --scale: 0.68px;
+    }
+    .road-year {
+      font-size: 20px;
+    }
+  }
+
+  @container page (max-width: 359px) {
+    .road {
+      --scale: 0.9px;
     }
   }
 }

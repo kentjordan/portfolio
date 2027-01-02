@@ -21,9 +21,9 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 
 ## Overview
 
-- One long home page (hero, skills, featured work with the Machine Learning and Applied AI/ML groups, certificates and awards, experience, about, contact), a page for each of the 21 projects, and a page for each of the eight certificates and awards with a picture.
+- One long home page (hero, skills, featured work with the Machine Learning and Applied AI/ML groups, certificates and awards, experience, timeline, about, contact), a page for each of the 21 projects, and a page for each of the eight certificates and awards with a picture.
 - **No backend.** There are no API routes, database, CMS, server actions or environment variables. All content is in the source, so changing it means editing code and redeploying.
-- **Every page is static.** They're all prerendered by `npm run build`. Only nine small pieces run in the browser: the hero's Liquid Chrome background, the home page's bar and its phone menu, the glass behind every bar, the loading skeletons, the scroll trigger for animations, the Copy email button, the Listen button and the binary search demo.
+- **Every page is static.** They're all prerendered by `npm run build`. Only ten small pieces run in the browser: the hero's Liquid Chrome background, the home page's bar and its phone menu, the glass behind every bar, the loading skeletons, the scroll trigger for animations, keyboard support for the timeline, the Copy email button, the Listen button and the binary search demo.
 - Deployed on Vercel, with Node.js pinned to 24.x.
 
 ### Tech stack
@@ -38,7 +38,7 @@ _Last reviewed 2026-12-30 against Next.js 16.3.2._
 | Animation | Plain CSS in `src/app/motion.css`, with one small script. No library. See [Motion](#motion). |
 | Loading bar | `nextjs-toploader`: the bar across the top of the screen while a route loads |
 | Link previews | `next/og` (`ImageResponse`) renders the Open Graph image at build time |
-| Icons | `lucide-react`, for the play and pause icons on the Listen button, the back arrow in the bar and the map pin in the hero |
+| Icons | The technology logos are SVG files in `src/assets/tech/`. `lucide-react` has the rest: the play and pause icons on the Listen button, the back arrow in the bar, the map pin in the hero, and the arrows in the timeline |
 | Fonts | San Francisco on Apple devices. Inter everywhere else, through `next/font/google`. |
 
 ## Getting started
@@ -83,6 +83,7 @@ src/
 │   ├── glass-surface.tsx       The glass behind a bar: bends the page at its edges, and switches between light and dark (browser)
 │   ├── liquid-chrome.tsx       The moving metal behind the hero, from React Bits, with its license beside it (browser)
 │   ├── scroll-motion.tsx       Starts each animation when it scrolls into view (browser)
+│   ├── timeline-focus.tsx      Lets a keyboard travel along the 3D timeline (browser)
 │   ├── lit-words.tsx           Text whose words light up as it scrolls in
 │   ├── contact-footer.tsx      The end of the home page: email address and social links
 │   ├── page-footer.tsx         The end of every other page: a large link to the next thing to see
@@ -91,24 +92,27 @@ src/
 │   ├── skeleton-image.tsx      next/image with a gray skeleton until the picture loads. Every picture uses it. (browser)
 │   ├── phone-frame.tsx         A phone drawn around an app screenshot
 │   ├── python-code.tsx         Python code with colors, on project pages
-│   ├── home/                   One component per home-page section, plus ai.tsx (two groups inside Work), card-styles.ts (what its cards share with Work's) and project-link.tsx ("View the project")
+│   ├── home/                   One component per home-page section, plus ai.tsx (two groups inside Work), timeline.tsx, card-styles.ts (what its cards share with Work's) and project-link.tsx ("View the project")
 │   ├── demos/                  binary-search.tsx (browser), and the panel it sits in
 │   └── illustrations/          Pictures for work with no screenshots: donuts, and line-chart.tsx (a small chart of a model's real output)
 ├── models/                     Content data, as plain arrays
 │   ├── projects.ts             Every project with a page
 │   ├── ml-from-scratch-code.ts The code shown on the Machine Learning from Scratch page
-│   └── certificates.ts         Every certificate page and its scans
+│   ├── certificates.ts         Every certificate page and its scans
+│   └── timeline.ts             Everything on the home page's timeline
 ├── types/projects.d.ts         Project, Picture, Code
 ├── lib/
 │   ├── contact.ts              Email address and social links
 │   ├── site.ts                 The site's address
 │   ├── structured-data.ts      What each page is about, for search engines
+│   ├── timeline.ts             Reads the timeline's dates, and gives each entry its place and lane
 │   ├── glass-map.ts            Draws the map that tells the glass which way to bend the page
 │   ├── backdrop-tone.ts        Measures how bright the page is behind an element
 │   └── utils.ts                cn()
 ├── assets/
 │   ├── work/                   Every picture the pages use, one folder per project, plus the hero portrait
 │   ├── certificates/           Certificate scans
+│   ├── tech/                   Technology logos, with their sources and licenses in LICENSES.md
 │   ├── logo/                   The logo as files, for use outside the site
 │   ├── fonts/                  Inter for opengraph-image.tsx, and its license
 │   ├── who-am-i.mp3            The recording
@@ -145,13 +149,14 @@ The last three are temporary so those addresses can become real pages later. Bro
 | Anchor | Component | Content |
 | --- | --- | --- |
 | `#top` | `home/hero.tsx` | Name, portrait, location and one-sentence introduction, over Liquid Chrome. The name sinks behind the portrait as the page scrolls. |
-| (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it |
+| (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it, with their logos |
 | `#work` | `home/work.tsx` | Featured work: Pahapos, LaSearch AI, wolab and Kleener in two columns, CLIEMB, Sent and COVID 19 Data Tracker in three, then the two groups below and the More projects list |
 | `#ai` | `home/ai.tsx` | The next two groups together, inside `#work`. The bar's AI & ML link goes here. |
 | `#machine-learning` | `home/ai.tsx` | Machine Learning, a group inside `#work`, in two rows of three: Digits Classification, Linear Regression Visualizer, ASL Letter Recognition; then Stock Price Forecasting, Autoencoders, Machine Learning from Scratch |
 | `#applied-ai` | `home/ai.tsx` | Applied AI/ML, a group inside `#work`, in two rows of two: Sentiment Analysis and Legality; then donut counting and ScanDish. LaSearch AI is with the two-column cards above instead. |
 | `#certificates` | `home/certificates.tsx` | Certificates and awards, with their scans, in three groups: Machine learning, Awards, and Graph data and generative AI. |
 | `#experience` | `home/experience.tsx` | Work and education |
+| `#timeline` | `home/timeline.tsx` | Everything with a date, from 2017 to now, as a road in 3D. See [Timeline](#timeline). |
 | `#about` | `home/about.tsx` | How Kent works, and the Listen button |
 | `#contact` | `contact-footer.tsx` | Email address, Copy email, social links |
 
@@ -232,6 +237,16 @@ The small cards are `machineLearning` and `applied` in `home/ai.tsx`, and the pa
 
 `src/models/certificates.ts` lists each page's title, introduction and scans. Titles, issuers and dates are the ones printed on the certificates. The home page's Certificates and awards section has its own short list, in `groups`, where a certificate with a `field` shows the first scan from that page and links to it. Each group is one row, and its `shape` is the proportions of its pictures. It trims the awards' scans a little, so the text under them lines up.
 
+### Timeline
+
+`src/models/timeline.ts` lists everything on the timeline, in any order. `src/lib/timeline.ts` sorts it and gives each entry its place. Both run when the site is built, so nothing is calculated in the browser.
+
+- **A project with a page** is added as `project("its-id")`. Its name and dates come from `projects.ts`, so they're never written twice.
+- **Dates** are written like `when` in `projects.ts`: "July 2023", "January to May 2024", "December 2023 to June 2024" or "December 2025 to present". Anything else stops the build with a message that names the date. A year without a month, like "2019" or "2017 to 2020", goes in the middle of that year.
+- **Lanes.** Two things that happened in the same month are never in the same lane, so they run side by side. Each takes the free lane nearest the middle.
+- **Distances.** A month is longer when more things start in it, which keeps the labels apart. So the road shows what overlapped, to the month, but a busy year is longer than a quiet one.
+- **Every label is a link,** at Kent's request. Projects, certificates and awards go to their own pages. Schools and jobs go to Experience, and the two things without a page go to where the home page lists them. A project or certificate page that doesn't exist stops the build.
+
 ### Naming clients
 
 Don't name the end clients of WrkPod, Stoop Studios or Kent's freelance work unless Kent says so. Describe them instead, as the Experience section does.
@@ -261,14 +276,18 @@ Don't name the end clients of WrkPod, Stoop Studios or Kent's freelance work unl
    },
    ```
 
+   Write `when` like the dates of the others, because the [timeline](#timeline) reads it.
+
 3. Link to it from the home page: add a row to `moreProjects` in `home/work.tsx`, or a card. Give a card the project's `id` as its own `id`, because the project page's back button goes to `/#<id>`.
-4. Open `/works/my-app` to check it.
+4. Add `project("my-app")` to `src/models/timeline.ts`.
+5. Open `/works/my-app` to check it.
 
 ### Add a certificate
 
 1. Put the scan in `src/assets/certificates/`.
 2. Add it to a page's `scans` in `src/models/certificates.ts`, or add a new page there. If the issuer has a page that proves it, put its address in `verify`.
 3. In `groups` at the top of `home/certificates.tsx`, add the certificate to a group, or give an existing one its page's `field` so it shows the picture and becomes a link.
+4. Add it to `src/models/timeline.ts` with its date.
 
 The Databricks certificate shows the issuer's name instead of a picture, and isn't a link, because the repo has no picture of it.
 
@@ -279,8 +298,9 @@ The Databricks certificate shows the issuer's name instead of a picture, and isn
 | Name and introduction | `src/components/home/hero.tsx` |
 | Portrait | `src/assets/work/portrait.webp`, a cleaned-up cutout of `src/assets/me.png`. The link preview uses the original. |
 | Phone screenshots | `app-*.webp` in `src/assets/work/pahapos/`, `cliemb/` and `covid-tracker/`. Every one gets the same iOS status bar, drawn on: 9:41, full signal, Wi-Fi and battery. The Pahapos screens are cut from the captures in the Pahapos marketing project. |
-| Services and technologies | `src/components/home/intro.tsx` |
-| Jobs and education | `src/components/home/experience.tsx` |
+| Services and technologies | `src/components/home/intro.tsx`. A new technology needs a logo in `src/assets/tech/`: add its source to `LICENSES.md` there, and check that it can be read at 22px. |
+| Timeline | `src/models/timeline.ts`. Its colors are in `kinds` in `src/components/home/timeline.tsx`. |
+| Jobs and education | `src/components/home/experience.tsx`, and their dates in `src/models/timeline.ts` too |
 | Certificates and awards | `src/components/home/certificates.tsx` |
 | About text | `src/components/home/about.tsx` |
 | Recording | `src/assets/who-am-i.mp3`. Replace the file to change it; the button reads its length. It's the longer version of the About text, so the two don't need to match word for word. |
@@ -302,7 +322,7 @@ The Databricks certificate shows the issuer's name instead of a picture, and isn
 
 ### Skeletons
 
-Use `SkeletonImage` instead of `next/image` for every picture. It takes the same props, and shows a gray skeleton with a light passing over it until the picture loads or fails. With reduced motion the skeleton is still.
+Use `SkeletonImage` instead of `next/image` for every picture. It takes the same props, and shows a gray skeleton with a light passing over it until the picture loads or fails. With reduced motion the skeleton is still. The technology logos are the exception: they're too small to need one.
 
 - The skeleton is the background of the `<img>`, set by `[data-loading]` in `globals.css`, so the `<img>` needs a size before its picture arrives. `w-full`, or `h-full w-auto` in a box with a set height, both work. `max-h-full w-auto` doesn't: it's 0 by 0 until the picture loads.
 - The light moves inside the SVG, not with `animation`, because many pictures already use that for their own motion.
@@ -336,7 +356,7 @@ The floating bars are made of glass like Apple's. A bar has the `.glass` class, 
 - **Only Chromium browsers bend the page at the edges.** Chrome, Edge and Brave can run an SVG filter on what's behind an element. Safari and Firefox can't, so they show plain frosted glass.
 - **Reduced transparency** makes the bars solid.
 - **Write `backdrop-filter` without `-webkit-`.** The build adds the prefix. If both are written, it drops the standard one and Chrome shows no blur.
-- **Don't name a variable `glass`.** Tailwind reads `!glass` in the code as a class name, and the build fails with "Invalid empty selector".
+- **Don't name a variable `glass`,** or after any other class in `globals.css`, like `road`. Tailwind reads `!glass` in the code as a class name, and the build fails with "Invalid empty selector".
 
 ## Motion
 
@@ -370,6 +390,16 @@ The home page is a stack of planes at different depths. Everything passes its de
 | `.behind`, `.ahead` | The hero's portrait and its text |
 
 A picture that has to reach the bottom of its card needs to be taller than the card by at least its `--depth`, or a gap opens under it.
+
+### The timeline's road
+
+The section is 6 screens tall, and its stage stays in place while it scrolls by. That scroll moves `.road-world` toward the viewer, from 2017 to now.
+
+- **There are two versions.** The flat one in `globals.css` is the default. The 3D one in `motion.css` replaces it where the browser can tie motion to the scroll, unless the visitor asks for reduced motion or the window is under 600px tall. Both use the same positions, so check both after a change.
+- **To adjust it,** change the variables at the top of `.road` in `motion.css`: `--screens` for how long it takes, `--ahead` for how early labels appear, `--pitch` for the space between lanes. Tablets and phones, where the road is on the left, have their own values at the end of that part.
+- **Labels fade out as they reach the viewer.** Past that point they'd be larger than their real size, and blurry.
+- **A label that can't be seen can't be clicked,** because `reach` in `motion.css` turns clicks off until it has faded in. With a keyboard, `timeline-focus.tsx` travels to the label that gets the focus. The Skip button, in the bottom right corner, comes before the labels in the code, so a keyboard doesn't have to go through them all.
+- **Each label has the color of its line,** at Kent's request. Keep new colors at 4.5:1 or more on black.
 
 ## Logo and icons
 

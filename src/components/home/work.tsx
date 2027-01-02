@@ -15,14 +15,17 @@ import AI from "./ai";
 import { card, links, smallRow, smallCard, swipe, underlined } from "./card-styles";
 import ProjectLink from "./project-link";
 
-/** The smaller projects. One without an `id` has no page of its own. */
+/**
+ * The smaller projects. One without an `id` has no page of its own, so the
+ * timeline links to its `anchor` here.
+ */
 const moreProjects = [
   { id: "go-explore", name: "Go Explore Batangas", year: 2023, text: "A guide to beaches, resorts, nature trips, and festivals." },
   { id: "ptd", name: "Peach Tree Designs", year: 2023, text: "A portfolio that a US level-design studio updates on its own." },
   { id: "kabsahi-cart", name: "Kabsahi Cart", year: 2023, text: "A concept ordering experience for a restaurant." },
   { id: "bs-visualizer", name: "Binary Search Visualizer", year: 2022, text: "See each step cut the list in half." },
   { id: "calculator", name: "Calculator", year: 2021, text: "Follows the order of operations, so 2 + 3 × 4 gives you 14." },
-  { name: "VR Campus Explorer", year: 2019, text: "A VR app for exploring the STI College Lipa campus." },
+  { anchor: "vr-campus-explorer", name: "VR Campus Explorer", year: 2019, text: "A VR app for exploring the STI College Lipa campus." },
 ];
 
 const rowOfTwo = `${swipe} grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-5`;
@@ -340,10 +343,10 @@ export default function Work() {
           <ul
             data-anim=''
             className='grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-14'>
-            {moreProjects.map(({ id, name, year, text }, i) => (
+            {moreProjects.map(({ id, anchor, name, year, text }, i) => (
               <li
                 key={name}
-                id={id}
+                id={id ?? anchor}
                 style={{ "--i": i } as CSSProperties}
                 className='rise relative scroll-mt-[40vh] border-t border-rule-soft py-3.5'>
                 <div className='flex justify-between gap-4'>
