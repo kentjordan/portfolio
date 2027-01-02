@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { MapPin } from "lucide-react";
 import Portrait from "@/assets/work/portrait.webp";
 import LiquidChrome from "@/components/liquid-chrome";
 import SkeletonImage from "@/components/skeleton-image";
@@ -9,13 +10,13 @@ export default function Hero() {
       id='top'
       // --portrait is the portrait's width. It shrinks in a short window, so the
       // buttons below it are on screen when the page opens: what's left of the
-      // window's height after the name, text and buttons, over the .605 of the
-      // width that shows above the text.
+      // window's height after the name, location, text and buttons, over the
+      // .605 of the width that shows above the text.
       style={
         {
           "--top": "clamp(84px, 12.5svh, 108px)",
           "--portrait":
-            "clamp(min(495px, 76svh), min(52.9cqw, (100svh - var(--top) - 6.2cqw - 142px) / .605), 1058px)",
+            "clamp(min(495px, 69svh), min(52.9cqw, (100svh - var(--top) - 6.2cqw - 174px) / .605), 1058px)",
         } as CSSProperties
       }
       className='relative overflow-hidden bg-black px-5 pb-14 pt-[--top] text-center text-paper'>
@@ -60,7 +61,13 @@ export default function Hero() {
       <div
         style={{ "--after": "650ms" } as CSSProperties}
         className='ahead relative mt-[calc(var(--portrait)*-.249)] flex flex-col items-center gap-5'>
-        <p className='enter max-w-[35em] text-balance text-[clamp(19px,1.55cqw,24px)] font-semibold leading-[1.2] tracking-[-0.025em]'>
+        <p className='enter -mb-2 flex items-center gap-1.5 text-[17px] leading-5 tracking-[-0.015em]'>
+          <MapPin aria-hidden className='size-[17px]' />
+          Bacolod City, Philippines
+        </p>
+        <p
+          style={{ "--i": 1 } as CSSProperties}
+          className='enter max-w-[35em] text-balance text-[clamp(19px,1.55cqw,24px)] font-semibold leading-[1.2] tracking-[-0.025em]'>
           A Filipino full-stack developer and AI engineer turning ideas into
           software customers love.{" "}
           <span className='text-night-text'>

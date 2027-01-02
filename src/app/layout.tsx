@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Kent John Jordan",
   },
   description:
-    "Kent John Jordan is a Filipino full-stack developer and AI engineer based in the Philippines. See the apps, machine learning projects, and award-winning AI thesis.",
+    "Kent John Jordan is a Filipino full-stack developer and AI engineer based in Bacolod City, Philippines. See the apps, machine learning projects, and award-winning AI thesis.",
   // Lets Google show a page's pictures large in its results.
   robots: { "max-image-preview": "large" },
   // Link previews show the name, on the image from opengraph-image.tsx. Pages

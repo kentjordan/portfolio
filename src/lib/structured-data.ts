@@ -36,7 +36,11 @@ export const homeData = {
         jobTitle: "Full-Stack Developer and AI Engineer",
         worksFor: { "@type": "Organization", name: "WrkPod Inc." },
         nationality: { "@type": "Country", name: "Philippines" },
-        address: { "@type": "PostalAddress", addressCountry: "PH" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bacolod City",
+          addressCountry: "PH",
+        },
         knowsAbout: [
           "Full-stack web development",
           "Mobile app development",

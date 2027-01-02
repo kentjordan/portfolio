@@ -144,7 +144,7 @@ The last three are temporary so those addresses can become real pages later. Bro
 
 | Anchor | Component | Content |
 | --- | --- | --- |
-| `#top` | `home/hero.tsx` | Name, portrait, one-sentence introduction, over Liquid Chrome. The name sinks behind the portrait as the page scrolls. |
+| `#top` | `home/hero.tsx` | Name, portrait, location and one-sentence introduction, over Liquid Chrome. The name sinks behind the portrait as the page scrolls. |
 | (none) | `home/intro.tsx` | What Kent builds, and the technologies behind it |
 | `#work` | `home/work.tsx` | Featured work: Pahapos, LaSearch AI, wolab and Kleener in two columns, CLIEMB, Sent and COVID 19 Data Tracker in three, then the two groups below and the More projects list |
 | `#machine-learning` | `home/ai.tsx` | Machine Learning, a group inside `#work`, in two rows of three: Digits Classification, Linear Regression Visualizer, ASL Letter Recognition; then Stock Price Forecasting, Autoencoders, Machine Learning from Scratch |
