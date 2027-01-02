@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
+import { Analytics } from "@vercel/analytics/next";
 import ScrollMotion from "@/components/scroll-motion";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -56,6 +57,8 @@ export default function RootLayout({
         />
         <div className='page'>{children}</div>
         <ScrollMotion />
+        {/* Vercel Web Analytics: counts visitors and page views. */}
+        <Analytics />
       </body>
     </html>
   );
